@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.icmsnetmanager_ai.twa",
+        "sha256_cert_fingerprints": ["E2:A1:6C:60:AE:36:A1:E0:0D:91:E2:AC:BE:6B:71:1F:B2:DD:98:9D:16:1B:F9:78:EC:35:43:C3:96:3C:86:60"]
+      }
+    }]
