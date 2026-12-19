@@ -77,28 +77,75 @@ header .sub{font-size:11px; opacity:.85}
 .model-chip.ok .dot{background:#4ade80}
 .model-chip.err .dot{background:#f87171}
 
-/* ===== Bottom nav ===== */
+/* ===== Bottom nav — فاز R1 (۰٫۳۰): چهار مقصد با آیکون خطی یکدست ===== */
 nav.bottom{
   position:fixed; bottom:0; left:0; right:0; z-index:60; max-width:560px; margin:0 auto;
   background:var(--card); border-top:1px solid var(--line);
-  display:grid; grid-template-columns:repeat(8,1fr);
-  padding:6px 2px calc(6px + env(safe-area-inset-bottom));
+  display:grid; grid-template-columns:repeat(4,1fr);
+  padding:5px 2px calc(5px + env(safe-area-inset-bottom));
 }
 @media(min-width:720px){ nav.bottom{max-width:760px} }
 nav.bottom button{
   background:none; border:0; cursor:pointer; color:var(--mut);
-  display:flex; flex-direction:column; align-items:center; gap:2px;
-  font-size:9px; padding:4px 0; border-radius:10px; min-height:48px; min-width:0;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  font-size:10.5px; padding:4px 0; border-radius:10px; min-height:50px; min-width:0;
 }
 nav.bottom button span{max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
-nav.bottom button .ic{font-size:19px; line-height:1; filter:grayscale(1) opacity(.55)}
+/* آیکون خطی SVG — مجموعه یکدست با ضخامت ۱٫۷ و گوشه گرد (طرح مینیمال) */
+nav.bottom button .nic{display:flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:9px}
+nav.bottom button .nic svg{width:21px; height:21px; opacity:.62}
 nav.bottom button.on{color:var(--pri); font-weight:700}
-nav.bottom button.on .ic{filter:none; transform:translateY(-1px)}
+nav.bottom button.on .nic{background:var(--pri-soft)}
+nav.bottom button.on .nic svg{opacity:1}
 nav.bottom .badge{
   position:absolute; top:0; margin-right:-6px; background:var(--danger); color:#fff;
   border-radius:99px; font-size:9px; padding:0 5px; line-height:1.5; font-weight:700;
 }
 nav.bottom button{position:relative}
+
+/* ===== خانه مینیمال — سلام روز، دسترسی سریع، خط آمار (فاز R1 — ۰٫۳۰) ===== */
+.greet{padding:4px 2px 10px}
+.greet-t{font-size:17px; font-weight:800; line-height:1.7}
+.greet-s{font-size:12px; color:var(--mut); margin-top:2px}
+.qgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+@media(min-width:420px){ .qgrid{gap:10px} }
+.qtile{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r-sm);
+  padding:12px 4px 10px; cursor:pointer; font-family:inherit; font-size:11px; font-weight:700;
+  color:var(--ink); display:flex; flex-direction:column; align-items:center; gap:6px; min-height:74px;
+}
+.qtile:active{transform:scale(.97)}
+.qtile .qic{display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:11px; background:var(--bg)}
+.qtile .qic svg{width:19px; height:19px}
+.statline{
+  margin:14px 2px 4px; padding:9px 12px; border:1px dashed var(--line); border-radius:var(--r-sm);
+  font-size:11.5px; color:var(--mut); text-align:center; font-weight:700;
+}
+/* بنر نگاشت نرم — «اکنون در دسترس از …» (فاز R1) */
+.softbar{
+  display:flex; align-items:flex-start; gap:8px; margin:0 0 10px;
+  background:var(--pri-soft); border:1px solid var(--pri-line); border-radius:var(--r-sm);
+  padding:9px 12px; font-size:11.5px; color:var(--pri); line-height:1.9;
+}
+.softbar .sbt{flex:1}
+.softbar .sbt b{font-weight:800}
+.softbar .sbx{background:none; border:0; color:var(--pri); cursor:pointer; font-size:13px; padding:2px 4px; flex:none}
+
+/* ===== شیت ثبت سریع — فاز R1 (۰٫۳۰) ===== */
+.quick-sheet{padding-top:10px}
+.quick-sheet h3{font-size:15.5px; margin:2px 0 10px}
+.qsh-handle{width:42px; height:4px; border-radius:99px; background:var(--line); margin:0 auto 10px}
+.agrid{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:12px}
+.atile{
+  background:var(--bg); border:1px solid var(--line); border-radius:var(--r); padding:12px;
+  cursor:pointer; font-family:inherit; text-align:right; color:var(--ink); display:flex; flex-direction:column; gap:2px; min-height:86px;
+}
+.atile:active{transform:scale(.97)}
+.atile b{font-size:13px; font-weight:800; margin-top:7px}
+.atile span{font-size:10.5px; color:var(--mut)}
+.atile .aico{width:34px; height:34px; border-radius:11px; background:var(--pri-soft); color:var(--pri); display:flex; align-items:center; justify-content:center}
+.atile .aico.acc-ic{background:var(--acc-soft); color:var(--acc)}
+.atile .aico svg{width:19px; height:19px}
 
 /* ===== Layout ===== */
 main{padding:14px 14px 10px}
@@ -301,9 +348,13 @@ html[dir=rtl] .msg.bot{align-self:flex-start}
 .thumb{width:52px; height:52px; border-radius:10px; object-fit:cover; border:1px solid var(--line); flex:none}
 .list-photo{display:flex; gap:10px; align-items:center; padding:8px 2px; border-bottom:1px dashed var(--line)}
 .list-photo:last-child{border-bottom:0}
+/* دکمه شناور — فاز R1 (۰٫۳۰): دایره سبز سراسری با آیکون +؛ شیت ثبت سریع را باز می‌کند */
 .fab{position:fixed; bottom:calc(var(--nav-h) + 14px); inset-inline-start:14px; z-index:55;
-  background:var(--acc); color:#fff; border:0; border-radius:99px; padding:12px 18px; font-size:13.5px; font-weight:800;
+  width:54px; height:54px; display:flex; align-items:center; justify-content:center;
+  background:var(--pri); color:#fff; border:0; border-radius:99px; padding:0;
   box-shadow:var(--shadow); cursor:pointer}
+.fab svg{width:24px; height:24px}
+.fab:active{transform:scale(.94)}
 
 /* ===== Sentinel ===== */
 .geo{display:grid; grid-template-columns:1fr 1fr auto auto; gap:8px}
@@ -568,6 +619,41 @@ body.web-viewer #webviewer{display:block}
 .flash-field{border-color:#2e9e5b!important;box-shadow:0 0 0 3px rgba(46,158,91,.28)!important;animation:flashField 2.2s ease 1}
 @keyframes flashField{0%{background:rgba(46,158,91,.22)}25%,65%{background:rgba(46,158,91,.10)}100%{background:transparent}}
 
+/* ================= ۰٫۳۱ (فاز R2) — «باغ من» یکپارچه + جزئیات گیاه و زمین ================= */
+.gard-tabs{display:flex;gap:8px;margin:2px 0 10px}
+.gtab{flex:1;padding:11px 8px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);
+  color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.gtab.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.gard-searchbar{display:flex;gap:8px;margin:0 0 8px}
+.gard-searchbar input{flex:1;min-width:0}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chiprow:empty{display:none}
+/* نوار مزرعه‌ها (پرو-۱۰) */
+.farm-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.farm-chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;
+  padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.farm-chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.farm-chip.add{padding:6px 12px;font-size:14.5px;line-height:1.4}
+.farm-chip.mgr{border-style:dashed;color:var(--mut)}
+.farm-pro-badge{font-size:12px;opacity:.85;cursor:pointer}
+.farm-cur{background:var(--pri-soft)}
+/* صفحات جزئیات گیاه/محصول و زمین */
+.pdet-top{margin:0 0 8px}
+.pdet-hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pdet-hd .big-emoji{font-size:30px}
+.pdet-hd h2{font-size:17px;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdet-sub{color:var(--mut);font-size:12px;margin:2px 0 0}
+.kpi3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 10px}
+.kpi3 .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center}
+.kpi3 .kpi .v{font-size:15px;font-weight:800;color:var(--pri)}
+.kpi3 .kpi .l{font-size:10.5px;color:var(--mut);margin-top:3px}
+.tilegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
+.atile2{display:flex;align-items:center;gap:10px;padding:12px 10px;border:1.5px solid var(--line);
+  border-radius:14px;background:var(--card);cursor:pointer;font-family:inherit;text-align:right;font-size:13px;font-weight:800;color:var(--ink)}
+.atile2 .t-ic{font-size:20px}
+.atile2 small{display:block;font-weight:400;color:var(--mut);font-size:10.5px;margin-top:2px}
+.pdet-sec{margin-top:10px}
+
 </style>
 </head>
 <body>
@@ -592,64 +678,60 @@ body.web-viewer #webviewer{display:block}
 
 <main>
 
-  <!-- ============ خانه ============ -->
+  <!-- ============ خانه «امروز» — فاز R1 (نسخه ۰٫۳۰ — بارش مینیمال) ============
+    طبق موکاپ تأییدشده: سلام و خلاصه روز ← کارت هوا با یادآور هواآگاه ← کارت‌های امروز ←
+    چهار دسترسی سریع ← یک خط آمار. کارهای ۷ روزه و وضعیت محصولات در «کارها» و «باغ من» است
+    و کارت «آخرین پایش‌ها» به بالای «باغ من» منتقل شد — هیچ قابلیتی حذف نشده است. -->
   <section class="tab on" id="tab-home">
     <div class="tab-helpbar"><button class="mact" data-help="home">؟ راهنمای همین بخش</button></div>
+    <div class="greet">
+      <div class="greet-t" id="greet-t">سلام</div>
+      <div class="greet-s" id="greet-s"></div>
+    </div>
+    <div id="home-wx"></div>
     <div id="rem-banner"></div>
     <div id="home-today"></div>
-    <div class="card" id="home-stats-card">
-      <div class="stats" id="home-stats"></div>
-      <div class="divider"></div>
-      <div class="row">
-        <button class="btn sec sm" id="hq-crops" data-go="crops">＋ محصول جدید</button>
-        <button class="btn sec sm" id="hq-log" data-go="log">📍 مکان‌ها و دفتر</button>
-        <button class="btn sec sm" data-go="photo">📷 بررسی برگ</button>
-        <button class="btn sec sm" id="hq-sat" data-go="sat">🛰️ تصویر ماهواره‌ای</button>
-        <button class="btn sec sm" id="hq-web">🌐 پایش وب</button>
-      </div>
+    <div id="home-farm-bar" style="display:none"></div>
+
+    <div class="sec-title">دسترسی سریع</div>
+    <div class="qgrid">
+      <button class="qtile" onclick="go('photo')"><span class="qic" style="color:var(--acc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.5-2h5L16 7h2.5A1.5 1.5 0 0 1 20 8.5V17a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17z"/><circle cx="12" cy="12.5" r="3.2"/></svg></span><span>بررسی برگ</span></button>
+      <button class="qtile" onclick="go('sat')"><span class="qic" style="color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 10-4 4 6 6 4-4"/><path d="M10 12 5 7l3-3 5 5"/><path d="M14 6c2 0 4 2 4 4"/><path d="M15 3c3.3 0 6 2.7 6 6"/></svg></span><span>ماهواره</span></button>
+      <button class="qtile" onclick="goWx()"><span class="qic" style="color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.6 3.8 3.8 0 0 1 17 18z"/></svg></span><span>آب‌وهوا</span></button>
+      <button class="qtile" onclick="goFin()"><span class="qic" style="color:var(--pri)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="13" rx="2.5"/><path d="M4 10h16"/><path d="M15 14.5h2"/></svg></span><span>هزینه و درآمد</span></button>
     </div>
 
-    <div class="sec-title" id="home-upcoming-title">⏰ کارهای ۷ روز آینده</div>
-    <div class="card" id="home-upcoming"></div>
-
-    <div class="sec-title" id="home-crops-title">🌱 وضعیت محصولات</div>
-    <div id="home-crops"></div>
-
-    <div class="sec-title">📊 آخرین پایش‌ها</div>
-    <div class="card" id="home-monitor"></div>
+    <div class="statline" id="home-statline"></div>
   </section>
 
   <!-- ============ محصولات / گیاهان (دو حالت برنامه — نسخه ۰٫۱۰) ============ -->
   <section class="tab" id="tab-crops">
     <div class="tab-helpbar"><button class="mact" data-help="crops">؟ راهنمای همین بخش</button></div>
-    <div class="mode-hint" id="crops-mode-hint" style="display:none">
-      <div class="mh-item" id="mh-farm" onclick="setSeg('farm')"><span class="mh-ic">🚜</span><span class="mh-t">زمین و مزرعه دارم</span><span class="mh-s">قطعه، هکتار، برنامه کشاورزی</span><i class="mh-arrow"></i></div>
-      <div class="mh-item" id="mh-home" onclick="setSeg('home')"><span class="mh-ic">🪴</span><span class="mh-t">گلدان و گیاه خانه</span><span class="mh-s">آپارتمان، بالکن، حیاط</span><i class="mh-arrow"></i></div>
+    <!-- ============ ۰٫۳۱ (فاز R2): «باغ من» یکپارچه — دو زبانه «گیاهان / زمین‌ها» ============
+         سوئیچ حالت و چهار لایه توضیح آن حذف شد؛ حالت کاربر از خود داده‌ها مشخص است.
+         مکان‌ها از تب «دفتر» به همین‌جا منتقل شدند و جزئیات کامل هر گیاه/زمین در صفحه خودش باز می‌شود. -->
+    <div class="gard-tabs" id="gard-tabs">
+      <button class="gtab on" id="gtab-plants" onclick="gardSet('plants')">🪴 گیاهان</button>
+      <button class="gtab" id="gtab-lands" onclick="gardSet('lands')">🌍 زمین‌ها</button>
     </div>
-    <div class="seg" id="crops-seg" style="display:none">
-      <button id="seg-farm" onclick="setSeg('farm')">🌱 کشاورزی</button>
-      <button id="seg-home" onclick="setSeg('home')">🪴 باغبانی خانگی</button>
+    <div class="gard-searchbar">
+      <input type="text" id="gard-q" placeholder="🔍 جست‌وجوی نام در باغ من…" oninput="gardQ(this.value)">
     </div>
+    <div class="chiprow" id="gard-chips"></div>
 
-    <div id="crops-mode-guide" class="mode-guide" style="display:none">
-      <div class="mg-hd"><span><b>🧭 کدام را انتخاب کنم؟</b> — دو حالت برنامه</span><button class="btn ghost sm" id="btn-mode-guide-close">متوجه شدم، ببند</button></div>
-      <div class="mg-grid">
-        <div class="mg-item"><b>🌱 کشاورزی — زمین دارم</b>قطعه/مزرعه با مساحت (متر یا هکتار): برنامه رشد، آبیاری و سم‌پاشی خودکار، هزینه و درآمد و رصد ماهواره‌ای Sentinel برای هر قطعه.</div>
-        <div class="mg-item"><b>🪴 باغبانی خانگی — گلدان دارم</b>گیاهان خانه، بالکن و حیاط: کارت نگهداری ساده برای هر گلدان + یادآور خودکار آبیاری، کوددهی، هرس و تعویض گلدان.</div>
+    <!-- زبانه گیاهان: محصولات زمین + گیاهان خانه — در حالت «هر دو» هر دو بخش یک‌جا دیده می‌شوند -->
+    <div id="gard-plants-pane">
+      <div class="sec-title">📊 آخرین پایش‌ها</div>
+      <div class="card" id="home-monitor"></div>
+      <div id="crops-farm-view">
+        <div id="farm-bar"></div>
+        <div class="sec-title">🌱 محصولات زمین <span class="sp"></span><button class="btn sm" id="btn-add-crop">＋ افزودن</button></div>
+        <div id="crops-list"></div>
       </div>
-      <div class="tiny" style="margin-top:8px">💡 خلاصه: زمین و هکتار ← «کشاورزی» · گلدان و آپارتمان ← «باغبانی خانگی». اگر هر دو را دارید، حالت «هر دو» در تنظیمات، این دو دکمه را بالای همین صفحه نگه می‌دارد تا هر وقت خواستید جابه‌جا شوید.</div>
-    </div>
-    <div style="margin:0 0 10px"><button class="btn ghost sm" id="btn-mode-guide-open" style="display:none">🧭 راهنمای انتخاب حالت</button></div>
-    <div id="crops-farm-view">
-      <div class="hint">حدود ۱۱ محصول رایج به‌صورت پیش‌فرض تعریف شده است؛ مرحله‌های رشد، آبیاری و برنامه سمپاشی هر کدام قابل تنظیم و ویرایش است. همه داده‌ها فقط روی همین گوشی ذخیره می‌شود.</div>
-      <div class="sec-title">فهرست قطعه‌ها و باغ‌ها <span class="sp"></span><button class="btn sm" id="btn-add-crop">＋ افزودن</button></div>
-      <div id="crops-list"></div>
-    </div>
-    <div id="crops-home-view" style="display:none">
-      <div class="hint">شروع ساده: «＋ افزودن گیاه جدید» را بزنید، گیاه را از گیاه‌نامه انتخاب یا جست‌وجو کنید و همین — کارت نگهداری و یادآور آبیاری/کوددهی/هرس خودکار ساخته می‌شود. گیاه‌نامه ۱۳۷ گیاه خانه، باغچه و بالکن دارد؛ برای هر گیاه «محل»، «📏 ثبت رشد» و «📄 کارنامه» هم داریم (جزئیات کامل: «؟ راهنمای همین بخش» بالای صفحه).</div>
-      <button class="btn hero-add" id="btn-add-plant-hero">➕ افزودن گیاه جدید</button>
-      <div class="sec-title" style="margin-top:12px">🪴 گیاهان من <span class="sp"></span><button class="btn sec sm" id="btn-home-lib">📚 گیاه‌نامه</button><button class="btn sm" id="btn-add-plant">＋ افزودن گیاه</button></div>
-      <div id="plants-list"></div>
+      <div id="crops-home-view" style="display:none">
+        <button class="btn hero-add" id="btn-add-plant-hero">➕ افزودن گیاه جدید</button>
+        <div class="sec-title" style="margin-top:12px">🪴 گیاهان خانه <span class="sp"></span><button class="btn sec sm" id="btn-home-lib">📚 گیاه‌نامه</button><button class="btn sm" id="btn-add-plant">＋ افزودن گیاه</button></div>
+        <div id="plants-list"></div>
       <details class="adv-sec" style="margin-top:12px">
         <summary>🧰 امکانات بیشتر — مثل یک باغبان یا حرفه‌ای ▾</summary>
         <div class="tiny" style="margin:8px 2px 0;color:var(--pri);font-weight:800">🌱 مثل یک باغبان</div>
@@ -664,6 +746,14 @@ body.web-viewer #webviewer{display:block}
         </div>
         <div class="tiny" style="margin-top:6px">پیشنهاد کاشت: با ۸ سؤال محیط، گیاهان مناسب شما با درصد سازگاری · تقویم هرس: کارهای هرس هر ماه شمسی · محاسبه‌گر آب و کود (تازه ۰٫۲۸): حجم آب هر آبیاری و دوز کود بر اساس حجم گلدان · عیاریاب: از روی علائم، علت و راه‌حل را رتبه‌بندی می‌کند.</div>
       </details>
+    </div>
+    </div><!-- /gard-plants-pane -->
+
+    <!-- زبانه زمین‌ها — از تب «دفتر» به باغ من منتقل شد (فاز R2)؛ جزئیات هر زمین در صفحه خودش باز می‌شود -->
+    <div id="gard-lands-pane" style="display:none">
+      <div class="hint">زمین‌ها (مزرعه، گلخانه، حیاط) با موقعیت GPS؛ مختصات آن‌ها در ماهواره و آب‌وهوا خودکار استفاده می‌شود. روی «📄 جزئیات» هر زمین بزنید: ماهواره، مرز GPS، آبیاری، مالی و رویدادها همه درباره همان زمین.</div>
+      <div class="sec-title">🌍 زمین‌ها <span class="tiny" id="fields-count"></span><span class="sp"></span><button class="btn sm" id="btn-add-field">＋ مکان جدید</button></div>
+      <div id="fields-list"></div>
     </div>
   </section>
 
@@ -700,6 +790,8 @@ body.web-viewer #webviewer{display:block}
   <!-- ============ تصویر / برگ ============ -->
   <section class="tab" id="tab-photo">
     <div class="tab-helpbar"><button class="mact" data-help="photo">؟ راهنمای همین بخش</button></div>
+    <!-- نگاشت نرم — فاز R1: بنر مقصد جدید؛ با ✕ بسته می‌شود و دیگر نشان داده نمی‌شود -->
+    <div class="softbar" id="softbar-photo" hidden><span class="sbt"><b>بررسی برگ</b> اکنون از «خانه ← دسترسی سریع» یا دکمه (+) باز می‌شود — در نسخه‌های بعدی به «ابزارها» منتقل می‌شود.</span><button class="sbx" data-softdismiss="photo" title="بستن">✕</button></div>
     <div class="card">
       <h3>📷 عکس برگ یا بوته بگیرید (تا ۱۰ عکس)</h3>
       <div class="muted" style="margin-bottom:10px">عکس را در نور یکنواخت و با فاصله مناسب بگیرید؛ چند زاویه (کل بوته، نزدیک برگ، لکه) تشخیص را دقیق‌تر می‌کند — برنامه رنگ‌های برگ همه عکس‌ها را تحلیل و نتیجه را تجمیع می‌کند: احتمال کمبود عناصر، تنش آب یا بیماری قارچی.</div>
@@ -737,27 +829,11 @@ body.web-viewer #webviewer{display:block}
   <!-- ============ دفتر و مکان‌ها ============ -->
   <section class="tab" id="tab-log">
     <div class="tab-helpbar"><button class="mact" data-help="log">؟ راهنمای همین بخش</button></div>
-    <div class="hint">دو ابزار پایه مزرعه: <b>مکان‌ها</b> (زمین کشاورزی، گلخانه، مزرعه) با موقعیت GPS — که مختصات آن‌ها در بخش ماهواره به‌صورت خودکار استفاده می‌شود — و <b>دفتر رویدادها</b> برای ثبت عملیات واقعی (کاشت، کوددهی، سمپاشی، برداشت…) با تاریخ شمسی.</div>
-    <div class="card">
-      <h3>📍 مکان‌ها و زمین‌ها <span class="sp"></span><span class="tiny" id="fields-count"></span><button class="btn sm" id="btn-add-field">＋ مکان جدید</button></h3>
-      <div class="tiny" style="margin:2px 0 4px">🏷 گروه‌بندی: هر مکان را به یک مزرعه/شهرستان نسبت دهید تا فهرست، آب‌وهوا و ماهواره بر اساس گروه فیلتر شود.</div>
-      <div id="field-group-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px"></div>
-      <div id="fields-list"></div>
-      <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)">
-        <div class="hdrow" style="margin-bottom:4px"><h4 style="font-size:13.5px;margin:0">🏷 مدیریت گروه‌ها (مزرعه/شهرستان)</h4><button class="btn sec sm" id="btn-add-group">＋ گروه جدید</button></div>
-        <div class="tiny" style="line-height:2;margin-top:4px">
-          <b>گروه چیست؟</b> دسته‌بندی مکان‌ها و گیاهان با یک نام (مثلاً «مزرعه شمال»، «شهرستان رشت» یا محل گیاه مثل «اتاق» و «بالکن»). با گروه‌بندی:<br>
-          ۱) چیپ‌های بالای همین فهرست فقط مکان‌های همان گروه را نشان می‌دهد؛<br>
-          ۲) «فیلتر گروه» در بخش آب‌وهوا و ماهواره روی همان گروه کار می‌کند؛<br>
-          ۳) در گیاهان خانگی، «محل» هر گیاه هم از همین گروه‌ها انتخاب می‌شود.<br>
-          <b>نکته:</b> حذف گروه، مکان‌ها و گیاهان را حذف نمی‌کند — فقط «بدون گروه» می‌شوند و هر وقت خواستید می‌توانید دوباره گروه بدهید.
-        </div>
-        <div id="groups-list" style="margin-top:6px"></div>
-      </div>
-    </div>
+    <!-- نگاشت نرم — فاز R1 -->
+    <div class="softbar" id="softbar-log" hidden><span class="sbt"><b>دفتر</b> از «خانه ← دسترسی سریع» در دسترس است؛ <b>مکان‌ها و زمین‌ها</b> به «باغ من ← زمین‌ها» منتقل شدند (۰٫۳۱).</span><button class="sbx" data-softdismiss="log" title="بستن">✕</button></div>
+    <div class="hint">دفتر رویدادها: عملیات واقعی مزرعه (کاشت، کوددهی، سمپاشی، برداشت…) را با تاریخ شمسی ثبت کنید تا تاریخچه کامل اینجا جمع شود. مکان‌ها و زمین‌ها اکنون در «باغ من ← زمین‌ها» هستند.</div>
     <div class="sec-title">📒 دفتر رویدادهای مزرعه</div>
     <div id="log-list"></div>
-    <button class="fab" id="btn-add-log">＋ رویداد</button>
 
     <!-- هزینه و درآمد محصول — سود هر هکتار (نسخه ۰٫۱۲) -->
     <div class="card sat-farm-only" id="fin-card">
@@ -771,6 +847,8 @@ body.web-viewer #webviewer{display:block}
   <!-- ============ ماهواره / آب‌وهوا ============ -->
   <section class="tab" id="tab-sat">
     <div class="tab-helpbar"><button class="mact" data-help="sat">؟ راهنمای همین بخش</button></div>
+    <!-- نگاشت نرم — فاز R1 -->
+    <div class="softbar" id="softbar-sat" hidden><span class="sbt"><b>ماهواره و آب‌وهوا</b> اکنون از «خانه ← دسترسی سریع» باز می‌شود؛ در نسخه‌های بعدی «ابزارها» و جزئیات هر زمین است.</span><button class="sbx" data-softdismiss="sat" title="بستن">✕</button></div>
     <div class="hint sat-farm-only">رصد ماهواره‌ای دو روش دارد: ۱) «📡 ماهواره Sentinel-2» — صحنه‌های واقعی ماهواره برای مختصات مزرعه (روش اصلی؛ فقط مکان، بازه و «🔍 جست‌وجو» کافی است)؛ ۲) ثبت تصویر دستی (Google Earth، پهپاد…) در بخش بازشدنی «🖼️ ثبت تصویر دستی». بزرگ‌نمایی با دو انگشت، شاخص‌ها، نقشه وضعیت رشد و آب‌وهوای مکان‌ها هم در همین صفحه است؛ همه تحلیل‌ها روی همین دستگاه انجام می‌شود.</div>
     <details class="adv-sec" id="sat-manual-wrap" style="margin-top:12px">
       <summary>🖼️ ثبت تصویر دستی — Google Earth، پهپاد و… ▾</summary>
@@ -977,11 +1055,12 @@ body.web-viewer #webviewer{display:block}
     <div class="row nowrap" id="plan-filters"></div>
     <div class="sec-title">برنامه کارها (تقویم شمسی)</div>
     <div class="card" id="plan-list"></div>
-    <button class="fab" id="btn-add-task">＋ کار</button>
   </section>
 
   <!-- ============ راهنما ============ -->
   <section class="tab" id="tab-help">
+    <!-- نگاشت نرم — فاز R1 -->
+    <div class="softbar" id="softbar-help" hidden><span class="sbt"><b>راهنما</b> اکنون از «تنظیمات ← راهنما و پرسش‌ها» باز می‌شود؛ «؟» هر صفحه هم خلاصه همان بخش را می‌دهد.</span><button class="sbx" data-softdismiss="help" title="بستن">✕</button></div>
     <div class="card" id="help-intro"></div>
     <div class="sec-title">📖 راهنمای بخش‌ها — روی هر بخش بزنید تا خلاصه و نحوه کار را ببینید</div>
     <div id="help-list"></div>
@@ -994,16 +1073,35 @@ body.web-viewer #webviewer{display:block}
 
 </main>
 
+<!-- ============ ناوبری مینیمال ۴تایی — فاز R1 (نسخه ۰٫۳۰) ============
+  طبق طرح «بارش مینیمال»: ۸ تب به ۴ مقصد وظیفه‌محور؛ تب‌های حذف‌شده (تصویر، ماهواره،
+  دفتر، راهنما) با «نگاشت نرم» از خانه (دسترسی سریع) و تنظیمات در دسترس می‌مانند. -->
 <nav class="bottom" id="nav">
-  <button data-tab="home" class="on"><span class="ic">🏠</span>خانه</button>
-  <button data-tab="crops"><span class="ic">🌱</span>محصولات</button>
-  <button data-tab="assist"><span class="ic">🤖</span>دستیار</button>
-  <button data-tab="photo"><span class="ic">📷</span>تصویر</button>
-  <button data-tab="sat"><span class="ic">🛰️</span>ماهواره</button>
-  <button data-tab="plan" id="nav-plan"><span class="ic">📅</span>زمان‌بندی</button>
-  <button data-tab="log"><span class="ic">📒</span>دفتر</button>
-  <button data-tab="help"><span class="ic">📖</span>راهنما</button>
+  <button data-tab="home" class="on"><span class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg></span><span>خانه</span></button>
+  <button data-tab="crops"><span class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18C6 10 11 6 19 5c1 8-3 13-11 13H6z"/><path d="M6 18c2-4 5-7 9-9"/></svg></span><span>باغ من</span></button>
+  <button data-tab="plan" id="nav-plan"><span class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.4 2.4L16 9.2"/></svg></span><span>کارها</span></button>
+  <button data-tab="assist"><span class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4.5 3.5V6z"/></svg></span><span>دستیار</span></button>
 </nav>
+
+<!-- دکمه شناور سراسری «ثبت سریع» — فاز R1 (نسخه ۰٫۳۰) -->
+<button class="fab" id="btn-quick" title="ثبت سریع" aria-label="ثبت سریع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+
+<!-- ============ شیت «ثبت سریع» — فاز R1 (نسخه ۰٫۳۰) ============
+  چهار ثبت پرتکرار بدون ترک صفحه: کار جدید، رویداد دفتر، هزینه و درآمد، عکس برگ.
+  همه گزینه‌ها همان مودال‌های موجود را باز می‌کنند — بدون تغییر موتور داده. -->
+<div class="modal" id="modal-quick">
+  <div class="sheet quick-sheet">
+    <div class="qsh-handle"></div>
+    <h3>ثبت سریع</h3>
+    <div class="agrid">
+      <button class="atile" id="qa-task"><span class="aico acc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.4 2.4L16 9.2"/></svg></span><b>کار جدید</b><span>یادآور با تاریخ شمسی</span></button>
+      <button class="atile" id="qa-log"><span class="aico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 2-2h12v16H7a2 2 0 0 0-2 2z"/><path d="M5 19a2 2 0 0 1 2-2h12"/></svg></span><b>رویداد دفتر</b><span>کاشت، کود، سم، برداشت</span></button>
+      <button class="atile" id="qa-fin"><span class="aico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="13" rx="2.5"/><path d="M4 10h16"/><path d="M15 14.5h2"/></svg></span><b>هزینه و درآمد</b><span>ثبت مالی زمین یا گیاه</span></button>
+      <button class="atile" id="qa-photo"><span class="aico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.5-2h5L16 7h2.5A1.5 1.5 0 0 1 20 8.5V17a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17z"/><circle cx="12" cy="12.5" r="3.2"/></svg></span><b>عکس برگ</b><span>بررسی سلامت گیاه</span></button>
+    </div>
+    <button class="btn ghost block" data-close>انصراف</button>
+  </div>
+</div>
 
 <!-- ============ مودال محصول ============ -->
 <div class="modal" id="modal-crop">
@@ -1198,12 +1296,19 @@ body.web-viewer #webviewer{display:block}
 <div class="modal" id="modal-set">
   <div class="sheet">
     <div class="hd"><h3>تنظیمات و راهنما</h3><button class="x" data-close>✕</button></div>
-    <div class="tiny" id="set-appname" style="text-align:center;opacity:.7;padding:1px 0 4px;user-select:none;cursor:pointer">بارش ۰٫۲۹</div>
+    <div class="tiny" id="set-appname" style="text-align:center;opacity:.7;padding:1px 0 4px;user-select:none;cursor:pointer">بارش ۰٫۳۱</div>
 
     <div class="set-row"><div class="b"><div class="t">🪴 حالت برنامه</div><div class="d">کشاورزی، باغبانی خانگی یا هر دو — تب‌ها و فهرست‌ها بر همین اساس تنظیم می‌شوند (نسخه ۰٫۱۰)</div></div>
       <select id="set-mode" style="width:auto;flex:none;min-width:110px;min-height:38px"><option value="farm">🌱 کشاورزی</option><option value="home">🪴 باغبانی خانگی</option><option value="both">هر دو</option></select></div>
+    <div class="set-row"><div class="b"><div class="t">🌾 مزرعه‌ها (تازه ۰٫۳۱)</div><div class="d">افزودن، نام‌گذاری، حذف و جابه‌جایی بین مزرعه‌ها — داده‌های هر مزرعه جدا نگه‌داری می‌شود؛ مزرعه‌های نامحدود ویژه «💎 نسخه حرفه‌ای» است</div></div>
+      <button class="btn sec sm" id="btn-farm-mgr">مدیریت مزرعه‌ها</button></div>
+    <div class="set-row"><div class="b"><div class="t">💎 نسخه برنامه</div><div class="d" id="set-lic-desc">نسخه رایگان — ۱ مزرعه؛ امکانات حرفه‌ای با کد فعال‌سازی</div></div>
+      <span class="badge-k" id="set-lic-badge">رایگان</span></div>
     <div class="set-row"><div class="b"><div class="t">🧭 راهنمای شروع برنامه</div><div class="d">همان پنجره اولین باز شدن: معرفی حالت‌ها و انتخاب مجدد — کاربر تازه‌کار آن را خودکار می‌بیند</div></div>
       <button class="btn sec sm" id="btn-wiz-show">نمایش مجدد</button></div>
+    <!-- ۰٫۳۰ (فاز R1 — نگاشت نرم): تب «راهنما» از ناوبری اصلی خارج شد؛ مسیر آن از تنظیمات -->
+    <div class="set-row"><div class="b"><div class="t">📖 راهنما و پرسش‌های پرتکرار</div><div class="d">راهنمای کامل بخش‌ها، پرسش‌های رایج و نقشه راه برنامه — «؟» بالای هر صفحه هم خلاصه همان بخش را می‌دهد</div></div>
+      <button class="btn sec sm" id="btn-help-open">باز کردن</button></div>
 
     <div class="set-row"><div class="b"><div class="t">🌙 حالت شب</div><div class="d">مناسب کار در فضای باز و صرفه‌جویی باتری OLED</div></div>
       <label class="switch"><input type="checkbox" id="sw-theme"><i></i></label></div>
@@ -1417,15 +1522,58 @@ body.web-viewer #webviewer{display:block}
 </div>
 
 <!-- ============ حالت دیباگ (نسخه ۰٫۲۴ — توسعه-۹) ============ -->
+<!-- ============ مودال مدیریت مزرعه‌ها — ۰٫۳۱ (پرو-۱۰ — ویژه نسخه PRO) ============ -->
+<div class="modal" id="modal-farm">
+  <div class="sheet">
+    <div class="hd"><h3>🌾 مزرعه‌ها</h3><button class="x" data-close>✕</button></div>
+    <div class="tiny" style="margin-bottom:6px">هر مزرعه فضای داده مستقل دارد: محصولات، مکان‌ها، گروه‌ها، دفتر رویدادها، پایش ماهواره‌ای و کارهای آن. با «فعال‌سازی» جابه‌جا شوید؛ داده‌های مزرعه‌های دیگر دست‌نخورده می‌مانند. گیاهان خانگی، گفتگوها و ژورنال رشد بین مزرعه‌ها مشترک است و یادآورها همه مزرعه‌ها را پوشش می‌دهند.</div>
+    <div id="farm-list"></div>
+    <div class="row" style="margin-top:12px;align-items:flex-end">
+      <div style="flex:1"><label class="fl">نام مزرعه جدید</label><input type="text" id="farm-name" placeholder="مثلاً: مزرعه شمال — دیم‌کار"></div>
+      <button class="btn block" id="btn-farm-add" style="flex:none">＋ افزودن</button>
+    </div>
+    <div class="tiny" id="farm-pro-hint" style="margin-top:8px"></div>
+  </div>
+</div>
+
+<!-- ============ مودال نسخه حرفه‌ای — ۰٫۳۱ ============ -->
+<div class="modal" id="modal-pro">
+  <div class="sheet">
+    <div class="hd"><h3>💎 نسخه حرفه‌ای بارش</h3><button class="x" data-close>✕</button></div>
+    <div class="hint" id="pro-ctx" style="line-height:2"></div>
+    <div class="sec-title">امکانات نسخه حرفه‌ای</div>
+    <div style="font-size:13.2px;line-height:2.1">
+      <div>🌾 افزودن و مدیریت مزرعه‌های نامحدود با جداسازی کامل داده‌ها (تازه ۰٫۳۱ — پرو-۱۰)</div>
+      <div>💎 سایر امکانات «پرو-۱ تا ۹» نقشه راه فاز ۶ — به‌ترتیب در نسخه‌های بعدی اضافه می‌شود</div>
+    </div>
+    <div class="tiny" id="pro-status" style="margin-top:8px"></div>
+    <div class="tiny" style="margin-top:6px">فعال‌سازی نسخه حرفه‌ای با «کد فعال‌سازی» آفلاین انجام می‌شود (فاز ۱ درآمدزایی — در حال آماده‌سازی). برای آزمون همین حالا: تنظیمات ← ۳ ضربه روی «بارش ۰٫۳۱» ← دکمه «💎 فعال‌سازی آزمایشی».</div>
+    <div class="row" style="margin-top:12px"><button class="btn block" data-close>متوجه شدم</button></div>
+  </div>
+</div>
+
+<!-- ============ صفحه جزئیات گیاه/محصول — ۰٫۳۱ (فاز R2) ============ -->
+<section class="tab" id="tab-pdetail">
+  <div class="pdet-top"><button class="btn ghost sm" onclick="pdetBack()">‹ بازگشت به باغ من</button></div>
+  <div id="pdet-body"></div>
+</section>
+
+<!-- ============ صفحه جزئیات زمین — ۰٫۳۱ (فاز R2) ============ -->
+<section class="tab" id="tab-fdetail">
+  <div class="pdet-top"><button class="btn ghost sm" onclick="fdetBack()">‹ بازگشت به باغ من</button></div>
+  <div id="fdet-body"></div>
+</section>
+
 <div class="modal" id="modal-debug">
   <div class="sheet">
     <div class="hd"><h3>🛠 حالت دیباگ</h3><button class="x" data-close>✕</button></div>
-    <div class="tiny" style="margin-bottom:6px">این پنل برای عیب‌یابی است و با ۳ ضربه روی «بارش ۰٫۲۹» بالای تنظیمات باز می‌شود؛ هیچ داده‌ای بدون اجازه شما جایی ارسال نمی‌شود. برای مشکل اعلان‌ها، اول کارت «اجازه اعلان» و «سرویس‌ورکر» را ببینید، بعد «آزمون اعلان» را بزنید.</div>
+    <div class="tiny" style="margin-bottom:6px">این پنل برای عیب‌یابی است و با ۳ ضربه روی «بارش ۰٫۳۱» بالای تنظیمات باز می‌شود؛ هیچ داده‌ای بدون اجازه شما جایی ارسال نمی‌شود. برای مشکل اعلان‌ها، اول کارت «اجازه اعلان» و «سرویس‌ورکر» را ببینید، بعد «آزمون اعلان» را بزنید.</div>
     <div id="dbg-status"></div>
     <div class="row" style="margin-top:10px">
       <button class="btn sec sm" id="btn-dbg-notify">🔔 آزمون اعلان</button>
       <button class="btn sec sm" id="btn-dbg-export">📤 خروجی لاگ</button>
       <button class="btn sec sm" id="btn-dbg-drive-log">☁️ لاگ به Drive</button>
+      <button class="btn sec sm" id="btn-dbg-pro">💎 فعال‌سازی آزمایشی PRO</button>
       <button class="btn ghost sm" id="btn-dbg-clear">🧹 پاک‌کردن لاگ</button>
     </div>
     <div class="sec-title">📋 آخرین رویدادها و خطاها</div>
@@ -2148,7 +2296,8 @@ function confirmBox(title,text,yesLabel,cb,safe){
 const LS_KEY='agriLite.v1';
 let DB=null;
 function defaultDB(){
-  return { v:1, crops:[], plants:[], tasks:[], photos:[], sat:[], chats:[], chatFolders:[], chatCur:'', fields:[], groups:[], logs:[], settings:{theme:'light',adv:false,remind:true,mode:'farm'} };
+  /* ۰٫۳۱ (پرو-۱۰): farms/curFarm/license — مدل چند مزرعه */
+  return { v:1, farms:[], curFarm:'', license:null, crops:[], plants:[], tasks:[], photos:[], sat:[], chats:[], chatFolders:[], chatCur:'', fields:[], groups:[], logs:[], settings:{theme:'light',adv:false,remind:true,mode:'farm'} };
 }
 /* نرمال‌سازی و مهاجرت ساختار داده‌ها (نسخه ۰٫۱۰: باغبانی خانگی + حالت برنامه) */
 function normalizeDB(){
@@ -2166,10 +2315,21 @@ function normalizeDB(){
   if(typeof s.wxSlide!=='number') s.wxSlide=0;
   if([7,10,14,16].indexOf(+s.wxDays)<0) s.wxDays=7;    /* طول پیش‌بینی آب‌وهوا (حد سرویس ۱۶ روز) */
   if(typeof s.fldGroup!=='string') s.fldGroup='';      /* فیلتر گروه در فهرست مکان‌ها */
+  if(!s.softBar||typeof s.softBar!=='object') s.softBar={}; /* بنرهای نگاشت نرم بسته‌شده — ۰٫۳۰ */
   if(typeof s.wxGroup!=='string') s.wxGroup='';        /* فیلتر گروه آب‌وهوا */
   if(typeof s.sentGroup!=='string') s.sentGroup='';    /* فیلتر گروه ماهواره */
   if(typeof s.mapCustom!=='string') s.mapCustom='';    /* منبع نقشه دلخواه (قالب {z}/{x}/{y}) */
   if(s.mapLayerSel===undefined) s.mapLayerSel=false;   /* آیا کاربر خودش منبع نقشه را عوض کرده؟ */
+  /* ---------- چند مزرعه — ۰٫۳۱ (پرو-۱۰): مهاجرت به «مزرعه اصلی» ---------- */
+  if(!Array.isArray(DB.farms)) DB.farms=[];
+  if(typeof DB.curFarm!=='string') DB.curFarm='';
+  if(!DB.license||typeof DB.license!=='object') DB.license={pro:false,code:'',at:null,method:''};
+  if(!DB.farms.length) DB.farms.push({id:uid(),name:'مزرعه اصلی',note:'',createdAt:Date.now()});
+  if(!DB.farms.some(f=>f.id===DB.curFarm)) DB.curFarm=DB.farms[0].id;
+  /* داده‌های موجود بدون شناسه مزرعه به نخستین مزرعه (مزرعه اصلی) نسبت داده می‌شوند — داده کاربر دست‌نخورده می‌ماند */
+  const FDFID=DB.farms[0].id;
+  ['crops','fields','groups','sat','logs'].forEach(k=>{ (DB[k]||[]).forEach(it=>{ if(it&&it.farmId==null) it.farmId=FDFID; }); });
+
   /* مهاجرت گفتگوی قدیمی تک‌گفتگو به مدل چند گفتگو با پوشه */
   if(Array.isArray(DB.chat)){
     const legacy=DB.chat.filter(m=>m&&m.role);
@@ -2203,15 +2363,69 @@ function saveDB(){
 function getCrop(id){ return DB.crops.find(c=>c.id===id); }
 function presetOf(c){ return PRESETS[c.preset]||PRESETS.wheat; }
 
+/* ================= چند مزرعه — ۰٫۳۱ (پرو-۱۰ — ویژه نسخه PRO) =================
+   هر مزرعه فضای داده مستقل دارد: محصولات، مکان‌ها، گروه‌ها، دفتر رویدادها،
+   پایش ماهواره‌ای و کارهای مرتبط با محصولات همان مزرعه. گیاهان خانگی، گفتگوها،
+   تصاویر شناسایی، ژورنال رشد و نقاط آب‌وهوا مشترک می‌مانند. یادآورها همه
+   مزرعه‌ها را پوشش می‌دهند. نسخه رایگان: ۱ مزرعه — نسخه حرفه‌ای: نامحدود. */
+const FARM_FREE_LIMIT=1;
+function isPro(){ return !!(DB.license&&DB.license.pro); }
+function curFarmId(){ const f=(DB.farms||[]).find(x=>x.id===DB.curFarm); return f?f.id:(DB.farms[0]||{}).id||''; }
+function curFarm(){ return (DB.farms||[]).find(x=>x.id===curFarmId())||DB.farms[0]||null; }
+function farmName(id){ const f=(DB.farms||[]).find(x=>x.id===id); return f?f.name:'—'; }
+function inFarm(it){ return !it||!it.farmId||it.farmId===curFarmId(); }
+function farmCrops(){ return DB.crops.filter(inFarm); }
+function farmFields(){ return DB.fields.filter(inFarm); }
+function farmGroups(){ return DB.groups.filter(inFarm); }
+function farmSat(){ return DB.sat.filter(inFarm); }
+function farmLogs(){ return DB.logs.filter(inFarm); }
+function taskInFarm(t){
+  if(t.hp) return (typeof homeViewOn==='function')?homeViewOn():false; /* کارهای گیاه خانگی فقط در زمینه خانه */
+  if(t.cropId){ const c=getCrop(t.cropId); return c?inFarm(c):true; } /* کار محصول: از مزرعه محصول پیروی می‌کند */
+  return true;                                              /* کارهای هواشناسی/عمومی: همه مزرعه‌ها */
+}
+function farmTasks(){ return DB.tasks.filter(taskInFarm); }
+function farmLimitReached(){ return !isPro()&&DB.farms.length>=FARM_FREE_LIMIT; }
+function ownFarm(o){ o.farmId=curFarmId(); return o; }
+
 /* ---------- مسیریابی تب‌ها ---------- */
 let CUR_TAB='home';
+/* نگاشت نرم — فاز R1 (نسخه ۰٫۳۰): تب‌های حذف‌شده از ناوبری، همچنان با همان go() باز
+   می‌شوند (هیچ لینک و عادتی نمی‌شکند) و بنر کوتاه «اکنون در دسترس از …» را می‌دهند. */
+const SOFT_TABS={photo:1,sat:1,log:1,help:1};
+function renderSoftBar(tab){
+  const sb=$('softbar-'+tab); if(!sb) return;
+  if(!DB.settings.softBar||typeof DB.settings.softBar!=='object') DB.settings.softBar={};
+  sb.hidden=!!DB.settings.softBar[tab];
+}
+function dismissSoftBar(tab){
+  if(!DB.settings.softBar||typeof DB.settings.softBar!=='object') DB.settings.softBar={};
+  DB.settings.softBar[tab]=1; saveDB();
+  const sb=$('softbar-'+tab); if(sb) sb.hidden=true;
+}
+/* پرش ابزارمحور از دسترسی سریع خانه: آب‌وهوا (داخل ماهواره) و هزینه و درآمد (داخل دفتر) */
+function goWx(){
+  go('sat');
+  setTimeout(()=>{ const el=$('wx-slide'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },160);
+}
+function goFin(){
+  go('log');
+  setTimeout(()=>{ const el=$('fin-card'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },160);
+}
 function go(tab){
   CUR_TAB=tab;
   document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+tab));
-  document.querySelectorAll('nav.bottom button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  /* ۰٫۳۱ (فاز R2): صفحات جزئیات، «باغ من» را در نوار پایین روشن نگه می‌دارند */
+  const navTab=(tab==='pdetail'||tab==='fdetail')?'crops':tab;
+  document.querySelectorAll('nav.bottom button').forEach(b=>b.classList.toggle('on',b.dataset.tab===navTab));
   window.scrollTo({top:0});
+  /* دکمه (+) در تب دستیار مخفی می‌شود تا با کادر گفتگو تداخل نکند (طرح مینیمال) */
+  const fq=$('btn-quick'); if(fq) fq.style.display=(tab==='assist')?'none':'flex';
+  if(SOFT_TABS[tab]) renderSoftBar(tab);
   if(tab==='home') renderHome();
-  if(tab==='crops') renderCrops();
+  if(tab==='crops'){ if(typeof renderGard==='function') renderGard(); else renderCrops(); }
+  if(tab==='pdetail'&&typeof renderPlantPage==='function') renderPlantPage();
+  if(tab==='fdetail'&&typeof renderFieldPage==='function') renderFieldPage();
   if(tab==='assist') renderChat();
   if(tab==='photo') renderPhotoHistory();
   if(tab==='sat') renderSat();
@@ -2222,6 +2436,8 @@ function go(tab){
 function bindNav(){
   document.querySelectorAll('nav.bottom button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
   document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+  /* بستن بنر نگاشت نرم — انتخاب کاربر ذخیره می‌شود تا دیگر نشان داده نشود */
+  document.querySelectorAll('[data-softdismiss]').forEach(b=>b.addEventListener('click',()=>dismissSoftBar(b.dataset.softdismiss)));
 }
 
 /* ---------- انتخابگر تاریخ شمسی ---------- */
@@ -4620,14 +4836,18 @@ function stageInfo(crop){
 
 /* ---------- رندر محصولات ---------- */
 function renderCrops(){
-  /* در حالت باغبانی خانگی (یا سوییچ خانگی در حالت دوگانه) فهرست گیاهان رندر می‌شود — نسخه ۰٫۱۰ */
-  if(typeof homeViewOn==='function'&&homeViewOn()){ renderPlants(); return; }
-  const el=$('crops-list');
-  if(!DB.crops.length){
-    el.innerHTML='<div class="card empty"><div class="big">🌱</div>هنوز محصولی ثبت نشده است.<br>با دکمه «افزودن» اولین قطعه را بسازید تا برنامه رشد و سمپاشی خودکار ساخته شود.</div>';
+  /* ۰٫۳۱ (فاز R2): فهرست محصولات زمین — مستقل از حالت؛ ناوبری با renderGard است.
+     در حالت باغبانی خانگی این بخش پنهان است و فقط گیاهان خانه رندر می‌شوند. */
+  const el=$('crops-list'); if(!el) return;
+  if(typeof renderFarmBars==='function') renderFarmBars(); /* ۰٫۳۱ نوار مزرعه */
+  const m=(typeof appMode==='function')?appMode():'farm';
+  if(m==='home'){ el.innerHTML=''; return; }
+  const crops=(typeof farmCrops==='function'?farmCrops():DB.crops).filter(c=>gardMatch(c.name,(typeof presetOf==='function'&&presetOf(c).name)||''));
+  if(!crops.length){
+    el.innerHTML='<div class="card empty"><div class="big">🌱</div>'+(GARD.q?'چیزی با این نام پیدا نشد.':"هنوز محصولی ثبت نشده است.<br>با دکمه «افزودن» اولین قطعه را بسازید تا برنامه رشد و سمپاشی خودکار ساخته شود.")+'</div>';
     return;
   }
-  el.innerHTML=DB.crops.map(c=>{
+  el.innerHTML=crops.map(c=>{
     const pr=presetOf(c), st=stageInfo(c);
     let prog='';
     if(st){
@@ -4641,11 +4861,11 @@ function renderCrops(){
       '<div class="muted">'+(c.area?faDec(c.area)+' هکتار · ':'')+(c.fieldId&&typeof getField==='function'&&getField(c.fieldId)?'📍 '+esc(getField(c.fieldId).name)+' · ':'')+J_MONTHS[c.planted.jm-1]+' '+faNum(c.planted.jd)+(pr.type==='annual'?' (کاشت)':' (برنامه '+faNum(todayJ().jy)+')')+'</div>'+
       prog+
       '<div class="row" style="margin-top:10px">'+
-      '<button class="btn sec sm" onclick="toggleDetail(\''+c.id+'\')">جزئیات و برنامه</button>'+
+      '<button class="btn sec sm" onclick="openPlantPage(\''+c.id+'\',\'crop\')">📄 جزئیات</button>'+
       '<button class="btn sec sm" onclick="openReport(\''+c.id+'\')">📄 کارنامه</button>'+
       '<button class="btn ghost sm" onclick="editCrop(\''+c.id+'\')">ویرایش</button>'+
       '<button class="btn warn sm" onclick="delCrop(\''+c.id+'\')">حذف</button>'+
-      '</div><div id="det-'+c.id+'" style="display:none;margin-top:10px">'+cropDetailHTML(c)+'</div></div>';
+      '</div></div>';
   }).join('');
 }
 function cropDetailHTML(c){
@@ -4736,7 +4956,7 @@ function saveCrop(){
     regenAutoTasks(c);
     toast('محصول ویرایش و برنامه بازسازی شد');
   } else {
-    const c=Object.assign({id:uid(),createdAt:Date.now()},data);
+    const c=ownFarm(Object.assign({id:uid(),createdAt:Date.now()},data));
     DB.crops.push(c);
     DB.tasks=DB.tasks.concat(genTasksFor(c));
     toast('محصول ثبت شد و '+genTasksFor(c).length+' کار به برنامه اضافه گردید');
@@ -4763,14 +4983,14 @@ function nextYearPlan(id){
 function taskDayNum(t){ return j2d(t.jy,t.jm,t.jd); }
 function renderPlan(){
   const tj=todayJ(), tn=jToDayNum(tj);
-  const all=DB.tasks.slice().sort((a,b)=>taskDayNum(a)-taskDayNum(b));
+  const all=(typeof farmTasks==='function'?farmTasks():DB.tasks).slice().sort((a,b)=>taskDayNum(a)-taskDayNum(b)); /* ۰٫۳۱: کارهای مزرعه فعال */
   /* 🏷 دسته‌بندی + جست‌وجو (نسخه ۰٫۲۰): فیلتر روی همه فهرست‌های زیر اعمال می‌شود */
   const q=(PLAN_Q||'').trim().toLowerCase();
   const catEl=$('plan-cats');
   if(catEl){
     const counts={};
-    DB.tasks.forEach(t=>{ const k=taskCat(t); counts[k]=(counts[k]||0)+1; });
-    let chips='<button class="chip '+(PLAN_CAT===''?'on':'')+'" data-c="">همه ('+faNum(DB.tasks.length)+')</button>';
+    all.forEach(t=>{ const k=taskCat(t); counts[k]=(counts[k]||0)+1; });
+    let chips='<button class="chip '+(PLAN_CAT===''?'on':'')+'" data-c="">همه ('+faNum(all.length)+')</button>';
     Object.keys(PLAN_CATS_LABEL).forEach(k=>{ if(counts[k]) chips+='<button class="chip '+(PLAN_CAT===k?'on':'')+'" data-c="'+k+'">'+PLAN_CATS_LABEL[k]+' ('+faNum(counts[k])+')</button>'; });
     catEl.innerHTML=chips;
     catEl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ PLAN_CAT=b.dataset.c; renderPlan(); }));
@@ -4868,64 +5088,55 @@ function saveTaskModal(){
 }
 function fillCropSelect(selId,withEmpty){
   const el=$(selId); if(!el) return;
-  const opts=(withEmpty?'<option value="">— عمومی / بدون قطعه —</option>':'')+DB.crops.map(c=>'<option value="'+c.id+'">'+presetOf(c).emoji+' '+esc(c.name)+'</option>').join('');
+  const opts=(withEmpty?'<option value="">— عمومی / بدون قطعه —</option>':'')+(typeof farmCrops==='function'?farmCrops():DB.crops).map(c=>'<option value="'+c.id+'">'+presetOf(c).emoji+' '+esc(c.name)+'</option>').join('');
   el.innerHTML=opts;
 }
 
-/* ---------- داشبورد ---------- */
+/* ---------- داشبورد — بازطراحی مینیمال خانه «امروز» (فاز R1 — نسخه ۰٫۳۰) ----------
+   طبق موکاپ تأییدشده: سلام روز + خلاصه ← کارت هوا ← کارت‌های امروز (renderTodayBoard)
+   ← دسترسی سریع (استاتیک در HTML) ← خط آمار. کارهای ۷ روزه در «کارها»، وضعیت محصولات در
+   «باغ من» و آخرین پایش‌ها بالای «باغ من» — هیچ قابلیتی حذف نشده، فقط جای‌شان عوض شد. */
 function renderHome(){
   const tj=todayJ(), tn=jToDayNum(tj);
   const isHome=(typeof appMode==='function')&&appMode()==='home';
   $('hdr-date').textContent=jWeekday(tj)+' · '+jStr(tj)+' · '+seasonName(tj.jm);
-  if(typeof renderTodayBoard==='function') renderTodayBoard(); /* ۰٫۲۹ (توسعه-۱۲): داشبورد امروز */
+  if(typeof renderTodayBoard==='function') renderTodayBoard(); /* داشبورد «امروز» */
+  if(typeof renderFarmBars==='function') renderFarmBars(); /* ۰٫۳۱ نوار مزرعه */
   const rb=$('rem-banner'); if(rb) rb.innerHTML=(typeof remBannerHTML==='function')?remBannerHTML():'';
-  const today=DB.tasks.filter(t=>!t.done&&taskDayNum(t)===tn).length;
-  const od=DB.tasks.filter(t=>!t.done&&taskDayNum(t)<tn).length;
-  const lastSat=DB.sat.length?DB.sat.reduce((a,b)=>jToDayNum(b.date)>jToDayNum(a.date)?b:a):null;
-  const lastPh=DB.photos.length?DB.photos[DB.photos.length-1]:null;
+  /* سلام روز + یک خط خلاصه */
+  const gt=$('greet-t'), gs=$('greet-s');
+  if(gt) gt.textContent='سلام؛ '+jWeekday(tj)+' '+jStrShort(tj);
+  const ftasks=(typeof farmTasks==='function')?farmTasks():DB.tasks; /* ۰٫۳۱: کارهای مزرعه فعال */
+  const today=ftasks.filter(t=>!t.done&&taskDayNum(t)===tn).length;
+  const od=ftasks.filter(t=>!t.done&&taskDayNum(t)<tn).length;
   const wkWater=DB.tasks.filter(t=>!t.done&&t.hp&&t.kind==='irrigation'&&taskDayNum(t)>=tn&&taskDayNum(t)<=tn+7).length;
-  $('home-stats').innerHTML= isHome?
-    '<div class="stat"><div class="v">'+faNum(DB.plants.length)+'</div><div class="l">گیاه فعال</div></div>'+
-    '<div class="stat"><div class="v">'+faNum(today)+'</div><div class="l">کار امروز</div></div>'+
-    '<div class="stat '+(od?'warn':'')+'"><div class="v">'+faNum(od)+'</div><div class="l">عقب‌افتاده</div></div>'+
-    '<div class="stat"><div class="v">'+faNum(wkWater)+'</div><div class="l">آبیاری ۷ روز آینده</div></div>':
-    '<div class="stat"><div class="v">'+faNum(DB.crops.length)+'</div><div class="l">محصول فعال</div></div>'+
-    '<div class="stat"><div class="v">'+faNum(today)+'</div><div class="l">کار امروز</div></div>'+
-    '<div class="stat '+(od?'warn':'')+'"><div class="v">'+faNum(od)+'</div><div class="l">عقب‌افتاده</div></div>'+
-    '<div class="stat"><div class="v">'+(lastSat?faDec(lastSat.vari):'—')+'</div><div class="l">آخرین شاخص پوشش</div></div>';
-  // کارهای ۷ روز
-  const up=DB.tasks.filter(t=>!t.done&&taskDayNum(t)>=tn&&taskDayNum(t)<=tn+7).sort((a,b)=>taskDayNum(a)-taskDayNum(b));
-  const late=DB.tasks.filter(t=>!t.done&&taskDayNum(t)<tn).sort((a,b)=>taskDayNum(a)-taskDayNum(b)).slice(0,3);
-  const ue=$('home-upcoming');
-  if(!up.length&&!late.length) ue.innerHTML='<div class="empty"><div class="big">🌤️</div>کار نزدیکی ثبت نشده — وقت آزاد است!</div>';
-  else ue.innerHTML=(late.map(t=>taskHTML(t,true)).join('')||'')+up.slice(0,6).map(t=>taskHTML(t,false)).join('');
-  // کارت محصولات / گیاهان (بسته به حالت برنامه — نسخه ۰٫۱۰)
-  const hct=$('home-crops-title'); if(hct) hct.textContent=isHome?'🪴 وضعیت گیاهان':'🌱 وضعیت محصولات';
-  const hc=$('home-crops');
-  if(isHome){
-    if(!DB.plants.length) hc.innerHTML='<div class="card empty"><div class="big">🪴</div>اولین گیاه را از تب «گیاهان» و کتابخانه گیاه‌نامه اضافه کنید.</div>';
-    else hc.innerHTML=DB.plants.map(p=>{
-      const pr=HOME_PRESETS[p.hp]||{emoji:'🪴',name:'گیاه',light:'mid'};
-      const lt=HP_LIGHT[pr.light]||HP_LIGHT.mid;
-      const nx=nextWaterTask(p.id);
-      const done=DB.tasks.filter(t=>t.cropId===p.id&&t.hp&&t.done).length, total=DB.tasks.filter(t=>t.cropId===p.id&&t.hp).length;
-      return '<div class="card" style="padding:12px 14px"><div style="display:flex;align-items:center;gap:9px"><span style="font-size:23px">'+pr.emoji+'</span><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:13.5px">'+esc(p.name)+'</div><div class="tiny">'+esc(pr.name)+(p.groupId&&getGroup(p.groupId)?' · 🏷 '+esc(getGroup(p.groupId).name):'')+(total?' · '+faNum(done)+'/'+faNum(total)+' کار انجام‌شده':'')+'</div></div>'+(nx?'<span class="badge-k blue">💧 '+jStrShort(nx)+'</span>':(inGrow(pr,tj.jm)?'':'<span class="badge-k gray">خارج فصل</span>'))+'</div></div>';
-    }).join('');
-    renderMonitor(lastPh,lastSat);
-    if(typeof wxHomeHTML==='function'){ const wx=wxHomeHTML(); const hme=$('home-monitor'); if(wx&&hme) hme.innerHTML+='<div class="divider"></div>'+wx; }
-    return;
+  if(gs){
+    const parts=[];
+    if(today+od>0) parts.push((od?faNum(today)+' کار در انتظار و '+faNum(od)+' عقب‌افتاده':faNum(today)+' کار در انتظار'));
+    if(wkWater>0) parts.push(faNum(wkWater)+' یادآور آبیاری');
+    gs.textContent=parts.length?(parts.join(' · ')+' — همه‌چیز زیر کنترل است.'):'کار معوقی ندارید — روز خوبی داشته باشید.';
   }
-  if(!DB.crops.length) hc.innerHTML='<div class="card empty"><div class="big">🌱</div>اولین محصول را از تب «محصولات» اضافه کنید.</div>';
-  else hc.innerHTML=DB.crops.map(c=>{
-    const pr=presetOf(c), st=stageInfo(c);
-    const done=DB.tasks.filter(t=>t.cropId===c.id&&t.done).length, total=DB.tasks.filter(t=>t.cropId===c.id).length;
-    return '<div class="card" style="padding:12px 14px"><div style="display:flex;align-items:center;gap:9px"><span style="font-size:23px">'+pr.emoji+'</span><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:13.5px">'+esc(c.name)+'</div><div class="tiny">'+pr.name+(c.area?' · '+faDec(c.area)+' هکتار':'')+(total?' · '+faNum(done)+'/'+faNum(total)+' کار انجام‌شده':'')+'</div></div>'+(st?'<span class="badge-k">'+esc(st.name)+'</span>':'')+'</div>'+
-      (st?'<div class="pbar" style="margin-top:8px"><i style="width:'+st.pct+'%"></i></div>':'')+'</div>';
-  }).join('');
-  // پایش‌ها
-  const hm=$('home-monitor');
-  renderMonitor(lastPh,lastSat);
-  if(typeof wxHomeHTML==='function'){ const wx=wxHomeHTML(); if(wx) hm.innerHTML+='<div class="divider"></div>'+wx; }
+  /* کارت هوا در خانه (همان موتور آب‌وهوا — یادآور هواآگاه در بنر زیر کارت) */
+  const hw=$('home-wx');
+  if(hw) hw.innerHTML=(typeof wxHomeHTML==='function')?(wxHomeHTML()||''):'';
+  /* خط آمار پایین خانه */
+  const sl=$('home-statline');
+  if(sl){
+    const fcrops=(typeof farmCrops==='function')?farmCrops():DB.crops;   /* ۰٫۳۱ مزرعه فعال */
+    const ffields=(typeof farmFields==='function')?farmFields():DB.fields;
+    const w7=ftasks.filter(t=>!t.done&&taskDayNum(t)>=tn&&taskDayNum(t)<=tn+7).length;
+    const seg=[];
+    if(isHome||DB.plants.length) seg.push(faNum(DB.plants.length)+' گیاه');
+    if(fcrops.length) seg.push(faNum(fcrops.length)+' محصول');
+    if(ffields.length) seg.push(faNum(ffields.length)+' مکان');
+    seg.push(faNum(w7)+' یادآور فعال در ۷ روز');
+    sl.textContent=seg.join(' · ');
+  }
+  /* کارت «آخرین پایش‌ها» — اکنون بالای «باغ من» (همان id قبلی home-monitor) */
+  const fsat=(typeof farmSat==='function')?farmSat():DB.sat;
+  const lastSat=fsat.length?fsat.reduce((a,b)=>jToDayNum(b.date)>jToDayNum(a.date)?b:a):null;
+  const lastPh=DB.photos.length?DB.photos[DB.photos.length-1]:null;
+  if($('home-monitor')) renderMonitor(lastPh,lastSat);
 }
 /* کارت آخرین پایش‌ها (مشترک دو حالت) */
 function renderMonitor(lastPh,lastSat){
@@ -4944,11 +5155,130 @@ function taskHTML(t,late){
   '<div class="act"><button class="tdone" onclick="toggleTask(\''+t.id+'\')">✔</button></div></div>';
 }
 function refreshAll(){
-  renderHome(); renderCrops(); renderPlan(); (typeof fillRefSelect==='function')?fillRefSelect('photo-crop-sel'):fillCropSelect('photo-crop-sel'); fillCropSelect('sat-crop-sel'); fillCropSelect('sent-crop-sel',true);
+  if(typeof renderFarmBars==='function') renderFarmBars(); /* ۰٫۳۱ نوار مزرعه */
+  renderHome(); if(typeof renderGard==='function'){ renderGard(); } else { renderCrops(); } renderPlan(); (typeof fillRefSelect==='function')?fillRefSelect('photo-crop-sel'):fillCropSelect('photo-crop-sel'); fillCropSelect('sat-crop-sel'); fillCropSelect('sent-crop-sel',true);
   renderPhotoHistory(); renderSat(); updateNavBadge();
-  if(typeof renderFields==='function'){ renderFields(); renderLog(); }
+  if(typeof renderLog==='function'){ renderLog(); } /* فهرست مکان‌ها با renderGard رندر می‌شود (فاز R2) */
   if(typeof renderFin==='function'&&$('fin-list')) renderFin();
   if(typeof renderChat==='function'&&CUR_TAB==='assist') renderChat();
+}
+
+</script>
+<script>
+'use strict';
+/* ================= مدیریت مزرعه‌ها — ۰٫۳۱ (پرو-۱۰ — ویژه نسخه PRO) =================
+   نوار چیپ جابه‌جایی مزرعه در «باغ من» و خانه + مودال مدیریت کامل (افزودن/نام/حذف)
+   + دروازه نسخه حرفه‌ای (۱ مزرعه رایگان / نامحدود حرفه‌ای). هسته داده در 40_core.js. */
+
+function farmBarHTML(){
+  if((typeof appMode==='function')&&appMode()==='home') return '';
+  const cur=curFarmId();
+  let h='<div class="farm-bar" id="farm-bar-inner">';
+  DB.farms.forEach(f=>{
+    h+='<button class="farm-chip'+(f.id===cur?' on':'')+'" onclick="switchFarm(\''+f.id+'\')">'+(f.id===cur?'✓ ':'')+esc(f.name)+'</button>';
+  });
+  h+='<button class="farm-chip add" onclick="openFarmAdd()" title="مزرعه جدید">＋</button>';
+  h+='<button class="farm-chip mgr" onclick="openFarmModal()">⚙ مدیریت</button>';
+  if(!isPro()) h+='<span class="farm-pro-badge" onclick="openProModal(\'farm\')" title="نسخه حرفه‌ای">💎</span>';
+  h+='</div>';
+  return h;
+}
+function renderFarmBars(){
+  const a=$('farm-bar'); if(a) a.innerHTML=farmBarHTML();
+  const b=$('home-farm-bar');
+  if(b){ const h=farmBarHTML(); b.innerHTML=h; b.style.display=h?'block':'none'; }
+  paintLicUI();
+}
+function paintLicUI(){
+  const d=$('set-lic-desc'), b=$('set-lic-badge');
+  if(b) b.textContent=isPro()?'💎 حرفه‌ای':'رایگان';
+  if(d) d.textContent=isPro()
+    ?'نسخه حرفه‌ای فعال است — مزرعه‌های نامحدود'
+    :'نسخه رایگان — ۱ مزرعه؛ مزرعه‌های نامحدود و امکانات حرفه‌ای با کد فعال‌سازی';
+}
+function switchFarm(id){
+  if(DB.curFarm===id) return;
+  DB.curFarm=id; saveDB();
+  refreshAll();
+  toast('🌾 مزرعه «'+farmName(id)+'» فعال شد');
+}
+let FARM_RENAME=null;
+function openFarmModal(){ FARM_RENAME=null; renderFarmModal(); openModal('modal-farm'); }
+function openFarmAdd(){
+  if(farmLimitReached()){ openProModal('farm'); return; }
+  openFarmModal();
+  setTimeout(()=>{ try{ $('farm-name').focus(); }catch(e){} },150);
+}
+function renderFarmModal(){
+  const el=$('farm-list'); if(!el) return;
+  const cur=curFarmId();
+  el.innerHTML=DB.farms.map(f=>{
+    const nc=DB.crops.filter(c=>c.farmId===f.id).length;
+    const nf=DB.fields.filter(x=>x.farmId===f.id).length;
+    const nmRow=(FARM_RENAME===f.id)
+      ?'<div class="row" style="margin-top:6px"><input type="text" id="farm-rename-'+f.id+'" value="'+esc(f.name)+'" style="flex:1"><button class="btn sec sm" onclick="farmRenameSave(\''+f.id+'\')">💾</button></div>'
+      :'';
+    return '<div class="chat-row'+(f.id===cur?' farm-cur':'')+'"><span class="cnm">'+(f.id===cur?'✓ ':'')+'🌾 '+esc(f.name)+
+      ' <span class="badge-k gray">'+faNum(nc)+' محصول · '+faNum(nf)+' مکان</span>'+(f.id===cur?' <span class="badge-k">فعال</span>':'')+'</span>'+
+      '<span class="act">'+(f.id===cur?'':'<button class="btn sec sm" onclick="switchFarm(\''+f.id+'\')">فعال‌سازی</button>')+
+      '<button class="btn ghost sm" onclick="renameFarm(\''+f.id+'\')">✏️ نام</button>'+
+      (DB.farms.length>1?'<button class="btn warn sm" onclick="delFarm(\''+f.id+'\')">🗑</button>':'')+'</span>'+nmRow+'</div>';
+  }).join('');
+  const hint=$('farm-pro-hint');
+  if(hint) hint.innerHTML=isPro()
+    ?'💎 نسخه حرفه‌ای فعال است — افزودن مزرعه‌های نامحدود.'
+    :'نسخه رایگان به ۱ مزرعه محدود است؛ برای مزرعه‌های بیشتر «💎 نسخه حرفه‌ای» لازم است — روی نشان 💎 در نوار مزرعه یا این پیام بزنید.';
+}
+function addFarm(){
+  const inp=$('farm-name'); const nm=(inp?inp.value:'').trim();
+  if(!nm){ toast('نام مزرعه را بنویسید'); return; }
+  if(farmLimitReached()){ openProModal('farm'); return; }
+  const f={id:uid(),name:nm,note:'',createdAt:Date.now()};
+  DB.farms.push(f); DB.curFarm=f.id;
+  if(inp) inp.value='';
+  saveDB(); renderFarmModal(); renderFarmBars(); refreshAll();
+  toast('🌾 مزرعه «'+nm+'» ساخته و فعال شد');
+}
+function renameFarm(id){ FARM_RENAME=id; renderFarmModal(); setTimeout(()=>{ try{ const i=$('farm-rename-'+id); if(i) i.focus(); }catch(e){} },60); }
+function farmRenameSave(id){
+  const i=$('farm-rename-'+id); if(!i) return;
+  const v=i.value.trim();
+  if(!v){ toast('نام نمی‌تواند خالی باشد'); return; }
+  const f=DB.farms.find(x=>x.id===id); if(f) f.name=v;
+  FARM_RENAME=null;
+  saveDB(); renderFarmModal(); renderFarmBars(); refreshAll();
+  toast('نام مزرعه بروز شد ✔');
+}
+function delFarm(id){
+  const f=DB.farms.find(x=>x.id===id); if(!f) return;
+  if(DB.farms.length<=1){ toast('حداقل یک مزرعه لازم است — به‌جای حذف، نامش را تغییر دهید'); return; }
+  const nc=DB.crops.filter(c=>c.farmId===id).length;
+  const nf=DB.fields.filter(x=>x.farmId===id).length;
+  confirmBox('حذف مزرعه','مزرعه «'+f.name+'» با '+faNum(nc)+' محصول و '+faNum(nf)+' مکان و همه کارها، پایش‌ها و رویدادهای آن‌ها حذف شود؟ این عمل بازگشت‌پذیر نیست.','بله، حذف کن',()=>{
+    const ids=DB.crops.filter(c=>c.farmId===id).map(c=>c.id);
+    DB.crops=DB.crops.filter(c=>c.farmId!==id);
+    DB.fields=DB.fields.filter(x=>x.farmId!==id);
+    DB.groups=DB.groups.filter(g=>g.farmId!==id);
+    DB.logs=DB.logs.filter(l=>l.farmId!==id);
+    DB.sat=DB.sat.filter(s=>s.farmId!==id);
+    DB.tasks=DB.tasks.filter(t=>!(t.cropId&&ids.indexOf(t.cropId)>=0));
+    if(DB.settings.sentField&&!getField(DB.settings.sentField)) DB.settings.sentField='';
+    DB.farms=DB.farms.filter(x=>x.id!==id);
+    if(DB.curFarm===id||!DB.farms.some(x=>x.id===DB.curFarm)) DB.curFarm=DB.farms[0].id;
+    saveDB(); renderFarmModal(); renderFarmBars(); refreshAll();
+    toast('مزرعه حذف شد');
+  });
+}
+function openProModal(ctx){
+  const m=$('pro-ctx');
+  if(m) m.innerHTML=ctx==='farm'
+    ?'قابلیت «🌾 افزودن و مدیریت چند مزرعه» از امکانات نسخه حرفه‌ای است: هر مزرعه محصولات، مکان‌ها، دفتر رویدادها، پایش ماهواره‌ای و برنامه کار جداگانه خودش را دارد و با یک لمس جابه‌جا می‌شوید.'
+    :'این قابلیت از امکانات نسخه حرفه‌ای است.';
+  const st=$('pro-status');
+  if(st) st.innerHTML=isPro()
+    ?'وضعیت: 💎 نسخه حرفه‌ای فعال است.'
+    :'وضعیت: نسخه رایگان — مزرعه‌های شما: '+faNum(DB.farms.length)+' از سقف ۱';
+  openModal('modal-pro');
 }
 
 </script>
@@ -5068,11 +5398,12 @@ function jrnlCompare(pid){
 function renderTodayBoard(){
   const box=$('home-today'); if(!box) return;
   const tj=todayJ(), tn=jToDayNum(tj);
-  const today=DB.tasks.filter(t=>!t.done&&taskDayNum(t)===tn);
-  const late=DB.tasks.filter(t=>!t.done&&taskDayNum(t)<tn).sort((a,b)=>taskDayNum(a)-taskDayNum(b));
-  const tomo=DB.tasks.filter(t=>!t.done&&taskDayNum(t)===tn+1);
+  const ftasks=(typeof farmTasks==='function')?farmTasks():DB.tasks; /* ۰٫۳۱: کارهای مزرعه فعال */
+  const today=ftasks.filter(t=>!t.done&&taskDayNum(t)===tn);
+  const late=ftasks.filter(t=>!t.done&&taskDayNum(t)<tn).sort((a,b)=>taskDayNum(a)-taskDayNum(b));
+  const tomo=ftasks.filter(t=>!t.done&&taskDayNum(t)===tn+1);
   /* هشدارهای هواآگاه (۰٫۲۸ توسعه-۱۰): کارهای موکول‌شده/ساخته‌شده به‌خاطر بارش یا سرما */
-  const wxT=DB.tasks.filter(t=>!t.done&&(String(t.title||'').indexOf('سرما')>=0||String(t.note||'').indexOf('بارش')>=0));
+  const wxT=ftasks.filter(t=>!t.done&&(String(t.title||'').indexOf('سرما')>=0||String(t.note||'').indexOf('بارش')>=0));
   const isHome=(typeof appMode==='function')&&appMode()==='home';
   /* گیاه‌های خانگی که آبیاری امروز/فردای آن‌ها رسیده */
   let waterToday=[];
@@ -5089,27 +5420,26 @@ function renderTodayBoard(){
     '<div class="act"><button class="tdone" onclick="toggleTask(\''+t.id+'\')" title="انجام شد">✔</button></div></div>';
   };
   let h='<div class="card" id="today-board">';
-  h+='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:13.5px">📋 داشبورد امروز</b><span class="badge-k '+(today.length?'blue':'gray')+'">'+faNum(today.length)+' کار امروز</span>'+
+  /* ۰٫۳۰ (فاز R1): عنوان مینیمال «کارهای امروز» — مانند موکاپ تأییدشده */
+  h+='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:13.5px">کارهای امروز</b><span class="badge-k '+(today.length?'blue':'gray')+'">'+faNum(today.length)+' کار</span>'+
     (late.length?'<span class="badge-k red">'+faNum(late.length)+' عقب‌افتاده</span>':'')+
     (tomo.length?'<span class="badge-k gray">فردا: '+faNum(tomo.length)+'</span>':'')+'</div>';
   if(today.length||late.length){
     h+='<div style="margin-top:6px">'+late.slice(0,2).map(t=>mini(t)).join('')+today.slice(0,3).map(t=>mini(t)).join('')+'</div>';
-    if(today.length+late.length>5) h+='<button class="btn ghost sm" data-go="plan" style="margin-top:4px">همه کارها در زمان‌بندی ←</button>';
+    if(today.length+late.length>5) h+='<button class="btn ghost sm" data-go="plan" style="margin-top:4px">همه کارها در «کارها» ←</button>';
   }else{
     h+='<div class="tiny" style="margin-top:6px">✔ امروز کار معوقی ندارید — وقت آزاد است!</div>';
   }
-  if(wxT.length) h+='<div class="tiny" style="margin-top:6px">🌦 <b>هشدار هوا:</b> '+faNum(wxT.length)+' کار مرتبط با بارش/سرما در زمان‌بندی است (آبیاری‌های موکول‌شده یا هشدار سرمازدگی).</div>';
+  if(wxT.length) h+='<div class="tiny" style="margin-top:6px">🌦 <b>هشدار هوا:</b> '+faNum(wxT.length)+' کار مرتبط با بارش/سرما در «کارها» است (آبیاری‌های موکول‌شده یا هشدار سرمازدگی).</div>';
   if(waterToday.length){
     h+='<div class="tiny" style="margin-top:6px">💧 آبیاری امروز/فردا: '+waterToday.map(p=>{
       const pr=HOME_PRESETS[p.hp]||{emoji:'🪴'};
       return pr.emoji+' '+esc(p.name);
     }).join(' · ')+'</div>';
   }
-  h+='<div class="row" style="margin-top:10px">'+
-     '<button class="btn sec sm" data-go="photo">📷 شناسایی گیاه</button>'+
-     '<button class="btn sec sm" onclick="'+(isHome?'openPlantModal()':'openCropModal()')+'">＋ '+(isHome?'گیاه جدید':'محصول جدید')+'</button>'+
-     '<button class="btn ghost sm" data-go="plan">🗓 زمان‌بندی</button>'+
-     '</div>';
+  /* ۰٫۳۰ (فاز R1): افزودن گیاه/محصول، ثبت سریع (+) و دسترسی سریع خانه پوشش می‌دهند —
+     سه دکمه قبلی حذف شد تا کارت امروز فقط «کارها» را نشان دهد (طبق موکاپ). */
+  h+='<button class="btn ghost sm" data-go="plan" style="margin-top:8px">نمایش همه کارها در «کارها» ←</button>';
   h+='</div>';
   box.innerHTML=h;
   /* دکمه‌های data-go در محتوا اضافه‌شده باید به ناوبری وصل شوند */
@@ -5220,13 +5550,13 @@ function ensureGroup(name){
   if(!nm) return null;
   const ex=DB.groups.find(g=>g.name===nm);
   if(ex) return ex.id;
-  const g={id:uid(),name:nm,createdAt:Date.now()};
+  const g=ownFarm({id:uid(),name:nm,createdAt:Date.now()});
   DB.groups.push(g);
   return g.id;
 }
 function fillGroupSelect(selId,cur){
   const el=$(selId); if(!el) return;
-  el.innerHTML='<option value="">— بدون گروه —</option>'+DB.groups.map(g=>'<option value="'+g.id+'">'+esc(g.name)+' ('+faNum(DB.fields.filter(f=>f.groupId===g.id).length)+' مکان)</option>').join('')+'<option value="__new">➕ گروه جدید…</option>';
+  el.innerHTML='<option value="">— بدون گروه —</option>'+(typeof farmGroups==='function'?farmGroups():DB.groups).map(g=>'<option value="'+g.id+'">'+esc(g.name)+' ('+faNum((typeof farmFields==='function'?farmFields():DB.fields).filter(f=>f.groupId===g.id).length)+' مکان)</option>').join('')+'<option value="__new">➕ گروه جدید…</option>';
   if(cur) el.value=cur;
   if(el.value!==cur) el.value='';
 }
@@ -5288,28 +5618,32 @@ function renderGroupsList(){
   }).join('');
 }
 function renderFieldGroupChips(){
-  const el=$('field-group-chips'); if(!el) return;
+  const el=$('field-group-chips')||$('gard-chips'); if(!el) return;
   const cur=DB.settings.fldGroup||'';
-  let h='<button class="chip '+(cur===''?'on':'')+'" data-g="">همه ('+faNum(DB.fields.length)+')</button>';
-  h+=DB.groups.map(g=>'<button class="chip '+(cur===g.id?'on':'')+'" data-g="'+g.id+'">🏷 '+esc(g.name)+' ('+faNum(DB.fields.filter(f=>f.groupId===g.id).length)+')</button>').join('');
-  if(DB.fields.some(f=>!f.groupId)) h+='<button class="chip '+(cur==='__none'?'on':'')+'" data-g="__none">بدون گروه ('+faNum(DB.fields.filter(f=>!f.groupId).length)+')</button>';
+  const allf=(typeof farmFields==='function')?farmFields():DB.fields;
+  const fgroups=(typeof farmGroups==='function')?farmGroups():DB.groups;
+  let h='<button class="chip '+(cur===''?'on':'')+'" data-g="">همه ('+faNum(allf.length)+')</button>';
+  h+=fgroups.map(g=>'<button class="chip '+(cur===g.id?'on':'')+'" data-g="'+g.id+'">🏷 '+esc(g.name)+' ('+faNum(allf.filter(f=>f.groupId===g.id).length)+')</button>').join('');
+  if(allf.some(f=>!f.groupId)) h+='<button class="chip '+(cur==='__none'?'on':'')+'" data-g="__none">بدون گروه ('+faNum(allf.filter(f=>!f.groupId).length)+')</button>';
   h+='<button class="chip acc" data-g="__add">＋ گروه جدید</button>';
+  if(cur&&cur!=='__none'&&typeof getGroup==='function'&&getGroup(cur)) h+='<button class="chip" data-g="__edit">✏️ «'+esc(getGroup(cur).name)+'»</button>';
   el.innerHTML=h;
   el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
     const g=b.dataset.g;
     if(g==='__add'){ openGroupModal(null,'chips'); return; }
+    if(g==='__edit'){ openGroupModal(cur,'chips'); return; }
     DB.settings.fldGroup=g; saveDB(); renderFields();
   }));
 }
 
-/* ---------- انتخابگر مکان (برای ماهواره و مودال محصول) ---------- */
+/* ---------- انتخابگر مکان (برای ماهواره و مودال محصول) ---------- *//* ---------- انتخابگر مکان (برای ماهواره و مودال محصول) ---------- */
 function fieldCoordStr(f,nd){
   if(f.lat==null||f.lat===''||f.lon==null||f.lon==='') return '';
   return (+f.lat).toFixed(nd||4)+'، '+(+f.lon).toFixed(nd||4);
 }
 function fillFieldSelect(elId,withEmpty){
   const el=$(elId); if(!el) return;
-  fillFieldSelectList(elId,DB.fields,withEmpty);
+  fillFieldSelectList(elId,(typeof farmFields==='function')?farmFields():DB.fields,withEmpty);
 }
 /* نسخه با فهرست ازپیش‌فیلترشده (فیلتر گروه ماهواره — نسخه ۰٫۹) */
 function fillFieldSelectList(elId,list,withEmpty){
@@ -5368,7 +5702,7 @@ function saveField(){
     Object.assign(getField(EDIT_FLD),data);
     toast('مکان ویرایش شد');
   }else{
-    DB.fields.push(Object.assign({id:uid(),createdAt:Date.now()},data));
+    DB.fields.push(ownFarm(Object.assign({id:uid(),createdAt:Date.now()},data)));
     toast('مکان ثبت شد'+(lat!=null?' — مختصات آن در بخش ماهواره به‌صورت خودکار در دسترس است':''));
   }
   saveDB(); closeModal('modal-field'); refreshAll();
@@ -5420,30 +5754,40 @@ function fieldMapView(id){
 function renderFields(){
   const el=$('fields-list'); if(!el) return;
   renderFieldGroupChips();
-  renderGroupsList();
   const n=$('fields-count');
   const fg=DB.settings.fldGroup||'';
-  const list=DB.fields.filter(f=>fg===''?true:(fg==='__none'?!f.groupId:f.groupId===fg));
-  if(n) n.textContent=DB.fields.length?(fg===''?faNum(DB.fields.length)+' مکان':faNum(list.length)+' از '+faNum(DB.fields.length)+' مکان'):'';
-  if(!DB.fields.length){
-    el.innerHTML='<div class="empty"><div class="big">📍</div>هنوز مکان‌ای ثبت نشده است.<br>زمین کشاورزی، گلخانه یا مزرعه را با موقعیت GPS ثبت کنید تا در بخش ماهواره فقط با انتخاب نام آن، طول و عرض خودکار پر شود.</div>';
+  const allf=(typeof farmFields==='function')?farmFields():DB.fields; /* ۰٫۳۱ مزرعه فعال */
+  let list=allf.filter(f=>fg===''?true:(fg==='__none'?!f.groupId:f.groupId===fg));
+  if(typeof GARD!=='undefined'&&GARD.q) list=list.filter(f=>gardMatch(f.name,(typeof FIELD_TYPES!=='undefined'&&FIELD_TYPES[f.type])||''));
+  if(n) n.textContent=allf.length?(fg===''?faNum(allf.length)+' مکان':faNum(list.length)+' از '+faNum(allf.length)+' مکان'):'';
+  if(!allf.length){
+    el.innerHTML='<div class="empty"><div class="big">📍</div>'+(GARD.q?'چیزی با این نام پیدا نشد.':'هنوز مکان‌ای ثبت نشده است.<br>زمین کشاورزی، گلخانه یا مزرعه را با موقعیت GPS ثبت کنید تا در بخش ماهواره فقط با انتخاب نام آن، طول و عرض خودکار پر شود.')+'</div>';
     return;
   }
   if(!list.length){
-    el.innerHTML='<div class="empty"><div class="big">🏷</div>در این گروه مکان‌ای نیست.<br>از مودال «ویرایش» مکان، گروه آن را تغییر دهید یا فیلتر را روی «همه» بگذارید.</div>';
+    el.innerHTML='<div class="empty"><div class="big">🏷</div>با این فیلتر یا جست‌وجو مکان‌ای نیست.<br>فیلتر گروه را روی «همه» بگذارید یا عبارت جست‌وجو را پاک کنید.</div>';
     return;
   }
+  const tn=jToDayNum(todayJ());
   el.innerHTML=list.map(f=>{
     const ic=FIELD_EMO[f.type]||'📍';
     const co=fieldCoordStr(f,5)?'<span class="coords" dir="ltr">'+fieldCoordStr(f,5)+'</span>':'<span class="tiny">GPS ثبت نشده</span>';
     const geo=(f.geo&&f.geo.length>=3)?'<span class="badge-k blue">🧭 مرز · '+faDec(geoAreaM2(f.geo)/10000)+' هکتار</span>':'';
+    /* KPI زمین (فاز R2): شاخص پوشش، روز از آخرین عملیات، تعداد رویداد */
+    const cids=DB.crops.filter(c=>c.fieldId===f.id&&(typeof inFarm!=='function'||inFarm(c))).map(c=>c.id);
+    const fl=(typeof farmLogs==='function'?farmLogs():DB.logs).filter(l=>l.cropId&&cids.indexOf(l.cropId)>=0);
+    const lastOp=fl.length?tn-Math.max.apply(null,fl.map(l=>jToDayNum(l))):null;
+    const fs2=(typeof farmSat==='function'?farmSat():DB.sat).filter(s=>s.cropId&&cids.indexOf(s.cropId)>=0&&typeof s.vari==='number');
+    const lastN=fs2.length?fs2.reduce((a,b)=>jToDayNum(b.date)>jToDayNum(a.date)?b:a):null;
     return '<div class="task"><div class="ic" style="background:var(--blue-soft)">'+ic+'</div>'+
     '<div class="bd"><div class="tt">'+esc(f.name)+'</div>'+
     '<div class="mt"><span class="badge-k gray">'+(FIELD_TYPES[f.type]||'مکان')+'</span>'+
     (f.groupId&&getGroup(f.groupId)?'<span class="badge-k blue">🏷 '+esc(getGroup(f.groupId).name)+'</span>':'')+
     (f.area?'<span class="badge-k">'+faDec(f.area)+' '+(f.unit==='m2'?'متر مربع':'هکتار')+'</span>':'')+geo+co+'</div>'+
+    '<div class="mt" style="margin-top:4px"><span class="tiny">NDVI: <b>'+(lastN?faDec(lastN.vari):'—')+'</b> · از آخرین عملیات: <b>'+(lastOp!=null?faNum(lastOp)+' روز':'—')+'</b> · رویدادها: <b>'+faNum(fl.length)+'</b> · محصولات: <b>'+faNum(cids.length)+'</b></span></div>'+
     (f.note?'<div class="tiny">'+esc(f.note)+'</div>':'')+'</div>'+
-    '<div class="act"><button class="btn sec sm" onclick="fieldMapView(\''+f.id+'\')" title="نمایش روی نقشه واضح با زوم آزاد">🗺 نقشه</button>'+
+    '<div class="act"><button class="btn sec sm" onclick="openFieldPage(\''+f.id+'\')" title="صفحه کامل زمین: ماهواره، مرز، آبیاری، مالی و رویدادها">📄 جزئیات</button>'+
+    '<button class="btn sec sm" onclick="fieldMapView(\''+f.id+'\')" title="نمایش روی نقشه واضح با زوم آزاد">🗺 نقشه</button>'+
     '<button class="btn sec sm" onclick="openGeo(\''+f.id+'\')" title="ثبت مرز مکان با GPS یا نقشه">🧭 مرز</button>'+
     '<button class="btn sec sm" onclick="goSatField(\''+f.id+'\')">🛰 ماهواره</button>'+
     '<button class="btn ghost sm" onclick="editField(\''+f.id+'\')">ویرایش</button>'+
@@ -5477,7 +5821,7 @@ function saveLog(){
   const title=$('l-title').value.trim();
   if(!title){ toast('عنوان یا خلاصه رویداد را بنویسید'); return; }
   const j=readJDate('l-d','l-m','l-y');
-  const rec={id:uid(),kind:$('l-kind').value,cropId:$('l-crop').value||null,title:title,note:$('l-note').value.trim(),jy:j.jy,jm:j.jm,jd:j.jd,createdAt:Date.now()};
+  const rec={id:uid(),farmId:curFarmId(),kind:$('l-kind').value,cropId:$('l-crop').value||null,title:title,note:$('l-note').value.trim(),jy:j.jy,jm:j.jm,jd:j.jd,createdAt:Date.now()};
   DB.logs.push(rec);
   const phi=parseInt($('l-phi').value)||0;
   if(rec.kind==='spray'&&phi>0){
@@ -5499,11 +5843,11 @@ function delLog(id){
 }
 function renderLog(){
   const el=$('log-list'); if(!el) return;
-  if(!DB.logs.length){
+  if(!(typeof farmLogs==='function'?farmLogs():DB.logs).length){
     el.innerHTML='<div class="empty"><div class="big">📒</div>دفتر خالی است.<br>عملیات واقعی مزرعه — کاشت، آبیاری، کوددهی، سمپاشی، برداشت — را ثبت کنید تا تاریخچه کامل مزرعه اینجا جمع شود.</div>';
     return;
   }
-  el.innerHTML=DB.logs.slice().sort((a,b)=>b.createdAt-a.createdAt).map(g=>{
+  el.innerHTML=(typeof farmLogs==='function'?farmLogs():DB.logs).slice().sort((a,b)=>b.createdAt-a.createdAt).map(g=>{
     const k=LOG_KINDS[g.kind]||LOG_KINDS.other;
     const r=refOf(g.cropId);
     const c=g.cropId?getCrop(g.cropId):null;
@@ -5904,51 +6248,33 @@ function regenPlantAsk(pid){
 
 /* ---------- حالت برنامه و ناوبری ---------- */
 function applyMode(){
-  const m=appMode();
-  const satBtn=document.querySelector('nav.bottom button[data-tab="sat"]');
-  if(satBtn){ satBtn.style.display=(m==='home')?'none':''; satBtn.innerHTML=(m==='home')?'<span class="ic">🌦️</span>آب‌وهوا':'<span class="ic">🛰️</span>ماهواره'; }
-  const cb=document.querySelector('nav.bottom button[data-tab="crops"]');
-  if(cb) cb.innerHTML=(m==='home')?'<span class="ic">🪴</span>گیاهان':'<span class="ic">🌱</span>محصولات';
+  /* ۰٫۳۱ (فاز R2): حالت برنامه فقط نمایانگر بخش‌های داخل «باغ من» است؛
+     سوئیچ حالت و لایه‌های توضیح حذف شده‌اند. */
+  const m=(typeof appMode==='function')?appMode():'farm';
   document.querySelectorAll('.sat-farm-only').forEach(el=>{ el.style.display=(m==='home')?'none':''; });
-  const hq1=$('hq-crops'); if(hq1) hq1.textContent=(m==='home')?'＋ گیاه جدید':'＋ محصول جدید';
-  const hq2=$('hq-log'); if(hq2) hq2.textContent=(m==='home')?'📍 محل‌ها و دفتر':'📍 مکان‌ها و دفتر';
-  const hq3=$('hq-sat'); if(hq3) hq3.style.display=(m==='home')?'none':'';
-  const seg=$('crops-seg'); if(seg) seg.style.display=(m==='both')?'flex':'none';
-  /* ۰٫۲۶ (اصلاح-۱۰): راهنمای خطی انتخاب — همیشه بالای دکمه‌ها در حالت «هر دو» */
-  const mhn=$('crops-mode-hint'); if(mhn) mhn.style.display=(m==='both')?'grid':'none';
-  const mgd=$('crops-mode-guide'), mgo=$('btn-mode-guide-open');
-  if(mgd){ const gv=(m==='both')&&!DB.settings.modeGuideOff; mgd.style.display=gv?'':'none'; if(mgo) mgo.style.display=((m==='both')&&!!DB.settings.modeGuideOff)?'':'none'; }
   const sm=$('set-mode'); if(sm) sm.value=m;
   applySegView();
   if(m==='home'&&CUR_TAB==='sat') go('home');
 }
-function homeViewOn(){ const m=appMode(); return m==='home'||(m==='both'&&DB.settings.cropsSeg==='home'); }
-function applySegView(){
-  const home=homeViewOn();
-  const fv=$('crops-farm-view'), hv=$('crops-home-view');
-  if(fv) fv.style.display=home?'none':'';
-  if(hv) hv.style.display=home?'':'none';
-  const sf=$('seg-farm'), sh=$('seg-home');
-  if(sf) sf.classList.toggle('on',!home);
-  if(sh) sh.classList.toggle('on',home);
-  /* ۰٫۲۶: هایلایت راهنمای خطی بر اساس انتخاب فعلی */
-  const mf=$('mh-farm'), mh2=$('mh-home');
-  if(mf) mf.classList.toggle('on',!home);
-  if(mh2) mh2.classList.toggle('on',home);
-}
-function setSeg(s){ DB.settings.cropsSeg=s; saveDB(); applySegView(); renderCrops(); }
-function dismissModeGuide(){ DB.settings.modeGuideOff=1; saveDB(); applyMode(); }
-function openModeGuide(){ DB.settings.modeGuideOff=0; saveDB(); applyMode(); }
+/* homeViewOn و applySegView در 66b_gard.js تعریف شده‌اند */
 
-/* ---------- فهرست «گیاهان من» ---------- */
+/* ---------- فهرست «گیاهان من» ---------- *//* ---------- فهرست «گیاهان من» ---------- */
 function renderPlants(){
   const el=$('plants-list'); if(!el) return;
   if(!DB.plants.length){
-    el.innerHTML='<div class="card empty"><div class="big">🪴</div>هنوز گیاهی ثبت نشده است.<br>از «📚 گیاه‌نامه» گیاه مناسب را پیدا کنید یا «＋ افزودن گیاه» را بزنید تا کارت نگهداری و یادآور آبیاری آن ساخته شود.</div>';
+    el.innerHTML='<div class="card empty"><div class="big">🪴</div>'+(GARD.q?'چیزی با این نام پیدا نشد.':'هنوز گیاهی ثبت نشده است.<br>از «📚 گیاه‌نامه» گیاه مناسب را پیدا کنید یا «＋ افزودن گیاه» را بزنید تا کارت نگهداری و یادآور آبیاری آن ساخته شود.')+'</div>';
     return;
   }
   const tj=todayJ(), tn=jToDayNum(tj);
-  el.innerHTML=DB.plants.map(p=>{
+  const grp=DB.settings.plantGrp||'';
+  let list=DB.plants;
+  if(grp) list=list.filter(p=>grp==='__none'?!p.groupId:p.groupId===grp);
+  if(typeof GARD!=='undefined'&&GARD.q) list=list.filter(p=>gardMatch(p.name,(HOME_PRESETS[p.hp]||{}).name,p.csci));
+  if(!list.length){
+    el.innerHTML='<div class="card empty"><div class="big">🪴</div>با این فیلتر گیاهی نیست — فیلتر گروه/محل یا جست‌وجو را پاک کنید.</div>';
+    return;
+  }
+  el.innerHTML=list.map(p=>{
     const pr=HOME_PRESETS[p.hp]||{emoji:'🪴',name:'گیاه',light:'mid'};
     const lt=HP_LIGHT[pr.light]||HP_LIGHT.mid;
     const nx=nextWaterTask(p.id);
@@ -5958,15 +6284,15 @@ function renderPlants(){
     if(!season) water='<div class="tiny" style="margin-top:6px">😴 خارج از فصل رشد ('+pr.grow+' ماه شمسی) — یادآور آبیاری موقتاً ساخته نمی‌شود.</div>';
     else if(nx) water='<div class="tiny" style="margin-top:6px">💧 آبیاری بعدی: <b style="color:var(--pri)">'+jStr(nx)+'</b>'+(od?' · <span class="overdue">⚠ '+faNum(od)+' کار عقب‌افتاده</span>':'')+'</div>';
     else water='<div class="tiny" style="margin-top:6px">یادآور آبیاری فعال نیست — «بروزرسانی یادآورها» را در جزئیات بزنید.</div>';
-    return '<div class="card"><h3><span>'+pr.emoji+'</span><span>'+esc(p.name)+'</span><span class="sp"></span><span class="badge-k">'+esc(p.hp==='custom'?(p.csci||'گیاه دلخواه'):pr.name)+'</span></h3>'+
+    return '<div class="card" onclick="openPlantPage(\''+p.id+'\')" style="cursor:pointer"><h3><span>'+pr.emoji+'</span><span>'+esc(p.name)+'</span><span class="sp"></span><span class="badge-k">'+esc(p.hp==='custom'?(p.csci||'گیاه دلخواه'):pr.name)+'</span></h3>'+
       '<div class="muted">'+(p.groupId&&getGroup(p.groupId)?'🏷 '+esc(getGroup(p.groupId).name)+' · ':'')+'🪴 '+faNum(p.n||1)+' عدد · '+lt.e+' '+lt.l+
       (pr.toxic?' · <span class="badge-k red">⚠ سمی</span>':'')+'</div>'+water+
-      '<div class="row" style="margin-top:10px">'+
+      '<div class="row" style="margin-top:10px" onclick="event.stopPropagation()">'+
       (season?'<button class="btn sec sm" onclick="waterNow(\''+p.id+'\')">💧 ثبت آبیاری</button>':'')+
-      '<button class="btn sec sm" onclick="toggleDetail(\''+p.id+'\')">کارت نگهداری</button>'+
+      '<button class="btn sec sm" onclick="openPlantPage(\''+p.id+'\')">📄 جزئیات</button>'+
       '<button class="btn ghost sm" onclick="openPlantModal(null,\''+p.id+'\')">✏️</button>'+
       '<button class="btn warn sm" onclick="delPlant(\''+p.id+'\')">🗑</button>'+
-      '</div><div id="det-'+p.id+'" style="display:none;margin-top:10px">'+plantDetailHTML(p)+'</div></div>';
+      '</div></div>';
   }).join('');
 }
 function plantDetailHTML(p){
@@ -6196,16 +6522,288 @@ function delPlant(id){
 function fillRefSelect(selId,withEmpty){
   const el=$(selId); if(!el) return;
   const m=appMode();
-  const cOpts=()=>DB.crops.map(c=>'<option value="'+c.id+'">'+presetOf(c).emoji+' '+esc(c.name)+'</option>').join('');
+  const cOpts=()=>(typeof farmCrops==='function'?farmCrops():DB.crops).map(c=>'<option value="'+c.id+'">'+presetOf(c).emoji+' '+esc(c.name)+'</option>').join('');
   const pOpts=()=>DB.plants.map(p=>'<option value="'+p.id+'">'+(HOME_PRESETS[p.hp]||{emoji:'🪴'}).emoji+' '+esc(p.name)+'</option>').join('');
   let opts=withEmpty?'<option value="">'+(m==='home'?'— عمومی / بدون گیاه —':'— عمومی / بدون انتخاب —')+'</option>':'';
   if(m==='home') opts+=pOpts();
   else if(m==='farm') opts+=cOpts();
   else{
-    if(DB.crops.length) opts+='<optgroup label="🌱 کشاورزی">'+cOpts()+'</optgroup>';
+    if(farmCrops().length) opts+='<optgroup label="🌱 کشاورزی">'+cOpts()+'</optgroup>';
     if(DB.plants.length) opts+='<optgroup label="🪴 باغبانی خانگی">'+pOpts()+'</optgroup>';
   }
   el.innerHTML=opts;
+}
+
+</script>
+<script>
+'use strict';
+/* ================= ۰٫۳۱ (فاز R2) — «باغ من» یکپارچه + جزئیات گیاه و زمین =================
+   دو زبانه «گیاهان / زمین‌ها» با جست‌وجو و فیلتر گروه بالای فهرست؛ سوئیچ حالت و
+   چهار لایه توضیح آن حذف شد (حالت کاربر از خود داده‌ها مشخص است). هر گیاه/محصول
+   و هر زمین یک صفحه جزئیات دارد: وضعیت نگهداری و «انجام شد»، برنامه، رشد،
+   رویدادها، مالی و کاشی‌های اقدام — بدون هیچ تغییر در موتور داده. */
+
+let GARD={tab:'plants',q:''};
+let PDET={id:null,kind:'plant',back:'crops'};
+let FDET={id:null};
+
+/* ---------- ناوبری زبانه‌های باغ من ---------- */
+function gardSet(tab){
+  GARD.tab=(tab==='lands')?'lands':'plants';
+  DB.settings.gardTab=GARD.tab; saveDB();
+  renderGard();
+}
+function gardQ(v){ GARD.q=(v||'').trim(); renderGard(); }
+/* تطبیق جست‌وجوی باغ من با هر یک از نام‌های داده‌شده */
+function gardMatch(){
+  if(!GARD.q) return true;
+  const q=GARD.q.toLowerCase();
+  for(let i=0;i<arguments.length;i++){
+    const s=String(arguments[i]||'').toLowerCase();
+    if(s&&s.indexOf(q)>=0) return true;
+  }
+  return false;
+}
+
+/* برگه چینی نهایی زبانه گیاهان: محصولات زمین / گیاهان خانه بر اساس حالت برنامه */
+function applySegView(){
+  const m=(typeof appMode==='function')?appMode():'farm';
+  const fv=$('crops-farm-view'), hv=$('crops-home-view');
+  if(fv) fv.style.display=(m==='home')?'none':'';
+  if(hv) hv.style.display=(m==='farm')?'none':'';
+}
+/* سازگاری با کدهای قدیمی — سوئیچ حالت حذف شده است (فاز R2) */
+function setSeg(){ applySegView(); }
+function homeViewOn(){ const m=(typeof appMode==='function')?appMode():'farm'; return m!=='farm'; }
+function dismissModeGuide(){}
+function openModeGuide(){}
+
+/* ---------- رندر کلی «باغ من» ---------- */
+function renderGard(){
+  /* بازگشت به زبانه ذخیره‌شده کاربر (فقط در شروع نشست) */
+  if(GARD._boot!==1){ GARD._boot=1; if(DB.settings&&DB.settings.gardTab==='lands') GARD.tab='lands'; }
+  const tp=$('gtab-plants'), tl=$('gtab-lands');
+  if(tp) tp.classList.toggle('on',GARD.tab==='plants');
+  if(tl) tl.classList.toggle('on',GARD.tab==='lands');
+  const pp=$('gard-plants-pane'), lp=$('gard-lands-pane');
+  if(pp) pp.style.display=(GARD.tab==='plants')?'':'none';
+  if(lp) lp.style.display=(GARD.tab==='lands')?'':'none';
+  applySegView();
+  const q=$('gard-q'); if(q&&q.value!==(GARD.q||'')) q.value=GARD.q||'';
+  /* هر دو فهرست رندر می‌شوند تا refreshAll هرجا صدا زده شود داده‌ها تازه باشند */
+  renderCrops(); renderPlants(); renderFields();
+  renderGardChips();
+}
+
+/* ---------- چیپ فیلتر گروه/محل (به‌جای صفحه مدیریت گروه — فاز R2) ---------- */
+function renderGardChips(){
+  if(GARD.tab==='lands'){ if(typeof renderFieldGroupChips==='function') renderFieldGroupChips(); return; }
+  const el=$('gard-chips'); if(!el) return;
+  const cur=DB.settings.plantGrp||'';
+  let h='<button class="chip '+(cur===''?'on':'')+'" data-g="">همه ('+faNum(DB.plants.length)+')</button>';
+  h+=(typeof farmGroups==='function'?farmGroups():DB.groups).map(g=>'<button class="chip '+(cur===g.id?'on':'')+'" data-g="'+g.id+'">🏷 '+esc(g.name)+' ('+faNum(DB.plants.filter(p=>p.groupId===g.id).length)+')</button>').join('');
+  if(DB.plants.some(p=>!p.groupId)) h+='<button class="chip '+(cur==='__none'?'on':'')+'" data-g="__none">بدون گروه ('+faNum(DB.plants.filter(p=>!p.groupId).length)+')</button>';
+  h+='<button class="chip acc" data-g="__add">＋ گروه جدید</button>';
+  if(cur&&cur!=='__none'&&typeof getGroup==='function'&&getGroup(cur)) h+='<button class="chip" data-g="__edit">✏️ «'+esc(getGroup(cur).name)+'»</button>';
+  el.innerHTML=h;
+  el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    const g=b.dataset.g;
+    if(g==='__add'){ openGroupModal(null,'chips'); return; }
+    if(g==='__edit'){ openGroupModal(cur,'chips'); return; }
+    DB.settings.plantGrp=g; saveDB(); renderGard();
+  }));
+}
+
+/* ================= صفحه جزئیات گیاه / محصول ================= */
+function openPlantPage(id,kind){
+  PDET={id:id,kind:(kind==='crop')?'crop':'plant',back:(CUR_TAB&&CUR_TAB!=='pdetail')?CUR_TAB:'crops'};
+  go('pdetail');
+}
+function pdetBack(){ const b=PDET.back||'crops'; if(b!=='crops'&&b!=='pdetail'&&b!=='fdetail') GARD.tab='plants'; go(b); }
+
+function pdetTaskRows(id){
+  const tn=jToDayNum(todayJ());
+  const ts=DB.tasks.filter(t=>t.cropId===id&&!t.done).sort((a,b)=>taskDayNum(a)-taskDayNum(b));
+  if(!ts.length) return '<div class="tiny">✔ کار بازی ندارید — همه یادآورهای این مورد انجام شده‌اند.</div>';
+  return ts.slice(0,8).map(t=>{
+    const k=(typeof KINDS!=='undefined'&&(KINDS[t.kind]||KINDS.custom))||{e:'📌'};
+    const r=refOf(t.cropId); const late=taskDayNum(t)<tn;
+    return '<div class="task"><div class="ic" style="background:var(--pri-soft)">'+k.e+'</div>'+
+      '<div class="bd"><div class="tt">'+(late?'<span class="overdue">⚠ </span>':'')+esc(t.title)+'</div>'+
+      '<div class="mt"><span class="'+(late?'overdue':'')+'">'+jStr(t)+'</span>'+(r&&r.id!==id?'<span class="badge-k gray">'+esc(r.name)+'</span>':'')+'</div></div>'+
+      '<div class="act"><button class="tdone" onclick="pdetDone(\''+t.id+'\')" title="انجام شد">✔</button></div></div>';
+  }).join('')+(ts.length>8?'<div class="tiny" style="margin-top:4px">و '+faNum(ts.length-8)+' کار دیگر — در تب «کارها»</div>':'');
+}
+function pdetDone(tid){ if(typeof toggleTask==='function') toggleTask(tid); if(CUR_TAB==='pdetail') renderPlantPage(); }
+
+function pdetLogs(id,limit){
+  const ls=(typeof farmLogs==='function'?farmLogs():DB.logs).filter(l=>l.cropId===id).sort((a,b)=>b.createdAt-a.createdAt).slice(0,limit||5);
+  if(!ls.length) return '<div class="tiny">هنوز رویدادی در دفتر ثبت نشده است.</div>';
+  return ls.map(g=>{
+    const k=(typeof LOG_KINDS!=='undefined'&&LOG_KINDS[g.kind])||{e:'📝',l:'رویداد'};
+    return '<div class="task"><div class="ic">'+k.e+'</div><div class="bd"><div class="tt">'+esc(g.title)+'</div>'+
+    '<div class="mt"><span>'+jStr(g)+'</span><span class="badge-k gray">'+k.l+'</span></div></div></div>';
+  }).join('')+'<button class="btn ghost sm" data-go="log" style="margin-top:6px">دفتر کامل ←</button>';
+}
+
+function renderPlantPage(){
+  const el=$('pdet-body'); if(!el) return;
+  if(PDET.kind==='crop'){ renderCropPageInto(el); return; }
+  const p=typeof getPlant==='function'?getPlant(PDET.id):DB.plants.find(x=>x.id===PDET.id);
+  if(!p){ el.innerHTML='<div class="card empty"><div class="big">🪴</div>این گیاه پیدا نشد — شاید حذف شده است.</div>'; return; }
+  const pr=(typeof HOME_PRESETS!=='undefined'&&HOME_PRESETS[p.hp])||{emoji:'🪴',name:'گیاه'};
+  const grs=(typeof growRecs==='function')?growRecs(p.id):[];
+  const tn=jToDayNum(todayJ());
+  const od=DB.tasks.filter(t=>t.cropId===p.id&&!t.done&&taskDayNum(t)<tn).length;
+  let h='<div class="card"><div class="pdet-hd"><span class="big-emoji">'+pr.emoji+'</span><h2>'+esc(p.name)+'</h2>'+
+    '<button class="btn ghost sm" onclick="openPlantModal(null,\''+p.id+'\')">✏️</button>'+
+    '<button class="btn warn sm" onclick="delPlant(\''+p.id+'\')">🗑</button></div>'+
+    '<div class="pdet-sub">'+esc(p.hp==='custom'?(p.csci||'گیاه دلخواه'):pr.name)+
+    (p.groupId&&typeof getGroup==='function'&&getGroup(p.groupId)?' · 🏷 '+esc(getGroup(p.groupId).name):'')+
+    ' · 🪴 '+faNum(p.n||1)+' عدد'+(od?' · <span class="overdue">⚠ '+faNum(od)+' کار عقب‌افتاده</span>':'')+'</div></div>';
+  h+='<div class="pdet-sec"><div class="sec-title">✅ وضعیت نگهداری — «انجام شد» با یک ضربه</div><div class="card">'+pdetTaskRows(p.id)+
+    '<div class="row" style="margin-top:8px"><button class="btn sec sm" onclick="askAboutPlant(\''+p.id+'\')">🤖 تحلیل این گیاه با دستیار</button>'+
+    '<button class="btn ghost sm" onclick="openIdPlant()">📷 شناسایی با عکس</button></div></div></div>';
+  h+='<div class="pdet-sec"><div class="sec-title">🌿 برنامه نگهداری</div><div class="card">'+(typeof careCardHTML==='function'?careCardHTML(p.hp):'')+'</div></div>';
+  h+='<div class="pdet-sec"><div class="sec-title">📈 رشد و کارنامه</div><div class="card">'+
+    '<div class="tiny" style="line-height:2">'+(grs.length?('آخرین ثبت رشد: <b>'+faNum(Math.round(grs[grs.length-1].h*10)/10)+' cm</b> در '+jStrShort(grs[grs.length-1])+' · '+faNum(grs.length)+' اندازه‌گیری'):'هنوز اندازه‌گیری رشدی ثبت نشده — برای سبزیجات گلدانی هر ۱ تا ۲ هفته ارتفاع را ثبت کنید.')+'</div>'+
+    '<div class="row" style="margin-top:8px">'+
+    '<button class="btn sec sm" onclick="openGrow(\''+p.id+'\')">📏 ثبت رشد / منحنی</button>'+
+    '<button class="btn sec sm" onclick="openReport(\''+p.id+'\')">📄 کارنامه نگهداری</button>'+
+    '<button class="btn sec sm" onclick="waterNow(\''+p.id+'\')">💧 ثبت آبیاری</button>'+
+    '<button class="btn sec sm" onclick="regenPlantAsk(\''+p.id+'\')">🔄 بروزرسانی یادآورها</button></div></div></div>';
+  h+='<div class="pdet-sec"><div class="sec-title">📸 ژورنال تصویری رشد</div><div class="card">'+(typeof jrnlHTML==='function'?jrnlHTML(p.id):'')+'</div></div>';
+  h+='<div class="pdet-sec"><div class="sec-title">📒 رویدادهای اخیر</div><div class="card">'+pdetLogs(p.id)+'</div></div>';
+  if(p.note) h+='<div class="pdet-sec"><div class="sec-title">📝 یادداشت</div><div class="card"><div class="tiny">'+esc(p.note)+'</div></div></div>';
+  el.innerHTML=h;
+  el.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+}
+/* نسخه محصول زمین — خط زمانی/سمپاشی از cropDetailHTML + پایش ماهواره + مالی */
+function renderCropPageInto(el){
+  const c=typeof getCrop==='function'?getCrop(PDET.id):DB.crops.find(x=>x.id===PDET.id);
+  if(!c){ el.innerHTML='<div class="card empty"><div class="big">🌱</div>این محصول پیدا نشد — شاید حذف شده است.</div>'; return; }
+  const pr=(typeof presetOf==='function')?presetOf(c):{emoji:'🌱',name:'محصول'};
+  const fld=c.fieldId&&typeof getField==='function'?getField(c.fieldId):null;
+  const fin=DB.finance.filter(x=>x.cropId===c.id);
+  const cost=fin.filter(x=>x.kind==='cost').reduce((s,x)=>s+(+x.amount||0),0);
+  const income=fin.filter(x=>x.kind==='income').reduce((s,x)=>s+(+x.amount||0),0);
+  const sat=(typeof farmSat==='function'?farmSat():DB.sat).filter(s=>s.cropId===c.id).sort((a,b)=>jToDayNum(b.date)-jToDayNum(a.date));
+  let h='<div class="card"><div class="pdet-hd"><span class="big-emoji">'+pr.emoji+'</span><h2>'+esc(c.name)+'</h2>'+
+    '<button class="btn ghost sm" onclick="editCrop(\''+c.id+'\')">✏️</button>'+
+    '<button class="btn warn sm" onclick="delCrop(\''+c.id+'\')">🗑</button></div>'+
+    '<div class="pdet-sub">'+esc(pr.name)+(fld?' · 📍 '+esc(fld.name):'')+
+    (c.area?' · '+faDec(c.area)+' هکتار':'')+
+    (c.planted?' · کاشت: '+J_MONTHS[c.planted.jm-1]+' '+faNum(c.planted.jd):'')+'</div></div>';
+  h+='<div class="pdet-sec"><div class="sec-title">✅ وضعیت نگهداری — «انجام شد» با یک ضربه</div><div class="card">'+pdetTaskRows(c.id)+'</div></div>';
+  h+='<div class="pdet-sec"><div class="sec-title">🌿 جزئیات و برنامه</div><div class="card">'+(typeof cropDetailHTML==='function'?cropDetailHTML(c):'')+'</div></div>';
+  h+='<div class="pdet-sec"><div class="sec-title">🛰 پایش ماهواره‌ای</div><div class="card">'+
+    '<div class="tiny" style="line-height:2">'+(sat.length?('آخرین شاخص پوشش: <b>'+faDec(sat[0].vari)+'</b> در '+jStr(sat[0].date)+' · '+faNum(sat.length)+' رکورد'):'هنوز پایشی ثبت نشده — از ماهواره Sentinel یا ثبت دستی استفاده کنید.')+'</div>'+
+    '<div class="row" style="margin-top:8px"><button class="btn sec sm" data-go="sat">🛰 ماهواره و روند</button>'+
+    (fld?'<button class="btn sec sm" onclick="openFieldPage(\''+fld.id+'\')">📍 جزئیات زمین</button>':'')+'</div></div></div>';
+  h+='<div class="pdet-sec"><div class="sec-title">💰 مالی این محصول</div><div class="card">'+
+    '<div class="tiny" style="line-height:2">هزینه: <b>'+faNum(cost)+'</b> · درآمد: <b>'+faNum(income)+'</b> · سود: <b style="color:'+(income-cost>=0?'var(--pri)':'var(--acc)')+'">'+faNum(income-cost)+'</b>'+(c.area?' · سود هر هکتار: '+faNum((income-cost)/c.area):'')+'</div>'+
+    '<div class="row" style="margin-top:8px"><button class="btn sec sm" onclick="openFinCrop(\''+c.id+'\')">＋ هزینه / درآمد</button>'+
+    '<button class="btn sec sm" onclick="openReport(\''+c.id+'\')">📄 کارنامه</button></div></div></div>';
+  h+='<div class="pdet-sec"><div class="sec-title">📒 رویدادهای اخیر</div><div class="card">'+pdetLogs(c.id)+'</div></div>';
+  el.innerHTML=h;
+  el.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+}
+
+/* ================= صفحه جزئیات زمین ================= */
+function openFieldPage(id){ FDET.id=id; GARD.tab='lands'; go('fdetail'); }
+function fdetBack(){ GARD.tab='lands'; if(typeof DB!=='undefined'&&DB.settings){ DB.settings.gardTab='lands'; saveDB(); } go('crops'); }
+function goWeatherField(id){
+  const f=typeof getField==='function'?getField(id):null; if(!f) return;
+  DB.settings.wxGroup=''; saveDB(); go('sat');
+  setTimeout(()=>{ const c=$('wx-card'); if(c) c.scrollIntoView({behavior:'smooth',block:'start'}); },180);
+  toast('🌦 آب‌وهوای «'+f.name+'» — روی روزها ضربه بزنید برای جزئیات');
+}
+function goIrrigField(id){
+  const f=typeof getField==='function'?getField(id):null; if(!f) return;
+  go('sat');
+  setTimeout(()=>{ const c=$('wx-card'); if(c) c.scrollIntoView({behavior:'smooth',block:'start'}); if(typeof openIrrPlanner==='function') openIrrPlanner(); },220);
+}
+/* باز کردن مودال مالی با پیش‌انتخاب محصول (صفحه جزئیات محصول) */
+function openFinCrop(cid){
+  if(typeof openFinModal==='function') openFinModal();
+  setTimeout(()=>{ const s=$('f-fin-crop'); if(s&&cid) s.value=cid; },80);
+}
+function renderFieldPage(){
+  const el=$('fdet-body'); if(!el) return;
+  const f=typeof getField==='function'?getField(FDET.id):DB.fields.find(x=>x.id===FDET.id);
+  if(!f){ el.innerHTML='<div class="card empty"><div class="big">📍</div>این مکان پیدا نشد — شاید حذف شده است.</div>'; return; }
+  const ic=(typeof FIELD_EMO!=='undefined'&&FIELD_EMO[f.type])||'📍';
+  const tn=jToDayNum(todayJ());
+  const crops=(typeof farmCrops==='function'?farmCrops():DB.crops).filter(c=>c.fieldId===f.id);
+  const cids=crops.map(c=>c.id);
+  const logs=(typeof farmLogs==='function'?farmLogs():DB.logs).filter(l=>l.cropId&&cids.indexOf(l.cropId)>=0).sort((a,b)=>b.createdAt-a.createdAt);
+  const lastOp=logs.length?tn-jToDayNum(logs[0]):null;
+  const sat=(typeof farmSat==='function'?farmSat():DB.sat).filter(s=>s.cropId&&cids.indexOf(s.cropId)>=0&&typeof s.vari==='number').sort((a,b)=>jToDayNum(b.date)-jToDayNum(a.date));
+  const fin=DB.finance.filter(x=>x.cropId&&cids.indexOf(x.cropId)>=0);
+  const cost=fin.filter(x=>x.kind==='cost').reduce((s,x)=>s+(+x.amount||0),0);
+  const income=fin.filter(x=>x.kind==='income').reduce((s,x)=>s+(+x.amount||0),0);
+  let h='<div class="card"><div class="pdet-hd"><span class="big-emoji">'+ic+'</span><h2>'+esc(f.name)+'</h2>'+
+    '<button class="btn ghost sm" onclick="editField(\''+f.id+'\')">✏️</button>'+
+    '<button class="btn warn sm" onclick="delField(\''+f.id+'\')">🗑</button></div>'+
+    '<div class="pdet-sub">'+((typeof FIELD_TYPES!=='undefined'&&FIELD_TYPES[f.type])||'مکان')+
+    (f.groupId&&typeof getGroup==='function'&&getGroup(f.groupId)?' · 🏷 '+esc(getGroup(f.groupId).name):'')+
+    (f.area?' · '+faDec(f.area)+' '+(f.unit==='m2'?'متر مربع':'هکتار'):'')+
+    (typeof fieldCoordStr==='function'&&fieldCoordStr(f,5)?' · <span dir="ltr">'+fieldCoordStr(f,5)+'</span>':' · GPS ثبت نشده')+
+    ((f.geo&&f.geo.length>=3)?' · 🧭 مرز '+faDec(geoAreaM2(f.geo)/10000)+' هکتار':'')+'</div>'+
+    '<div class="kpi3">'+
+    '<div class="kpi"><div class="v">'+(sat.length?faDec(sat[0].vari):'—')+'</div><div class="l">شاخص پوشش (NDVI)</div></div>'+
+    '<div class="kpi"><div class="v">'+(lastOp!=null?faNum(lastOp)+' روز':'—')+'</div><div class="l">از آخرین عملیات</div></div>'+
+    '<div class="kpi"><div class="v">'+faNum(logs.length)+'</div><div class="l">رویداد ثبت‌شده</div></div>'+
+    '</div></div>';
+  h+='<div class="pdet-sec"><div class="sec-title">⚡ اقدام‌های این زمین</div><div class="tilegrid">'+
+    '<button class="atile2" onclick="goSatField(\''+f.id+'\')"><span class="t-ic">🛰</span><span>ماهواره<small>Sentinel، روند و لایه NDVI</small></span></button>'+
+    '<button class="atile2" onclick="goWeatherField(\''+f.id+'\')"><span class="t-ic">🌦</span><span>آب‌وهوا<small>پیش‌بینی و هشدار هواآگاه</small></span></button>'+
+    '<button class="atile2" onclick="openGeo(\''+f.id+'\')"><span class="t-ic">🧭</span><span>مرز GPS<small>ثبت و ویرایش مرز زمین</small></span></button>'+
+    '<button class="atile2" onclick="goIrrigField(\''+f.id+'\')"><span class="t-ic">💧</span><span>آبیاری<small>برنامه هفته از پیش‌بینی</small></span></button>'+
+    '</div>'+
+    '<div class="row"><button class="btn sec sm" onclick="fieldMapView(\''+f.id+'\')">🗺 نقشه</button>'+
+    '<button class="btn sec sm" data-go="log">📒 دفتر رویدادها</button></div></div>';
+  h+='<div class="pdet-sec"><div class="sec-title">🌱 محصولات این زمین</div><div class="card">'+
+    (crops.length?crops.map(c=>{
+      const pr=(typeof presetOf==='function')?presetOf(c):{emoji:'🌱'};
+      const st=(typeof stageInfo==='function')?stageInfo(c):null;
+      return '<div class="task"><div class="ic">'+pr.emoji+'</div><div class="bd"><div class="tt">'+esc(c.name)+'</div>'+
+      '<div class="mt"><span>'+(st?('مرحله: '+esc(st.name)):(pr.name||'محصول'))+'</span></div></div>'+
+      '<div class="act"><button class="btn sec sm" onclick="openPlantPage(\''+c.id+'\',\'crop\')">📄 جزئیات</button></div></div>';
+    }).join(''):'<div class="tiny">هنوز محصولی روی این زمین ثبت نشده — از «باغ من ← گیاهان ← ＋ افزودن» بسازید و همین مکان را انتخاب کنید.</div>')+'</div></div>';
+  h+='<div class="pdet-sec"><div class="sec-title">💰 خلاصه مالی</div><div class="card">'+
+    '<div class="tiny" style="line-height:2">هزینه: <b>'+faNum(cost)+'</b> · درآمد: <b>'+faNum(income)+'</b> · سود: <b style="color:'+(income-cost>=0?'var(--pri)':'var(--acc)')+'">'+faNum(income-cost)+'</b></div>'+
+    '<div class="row" style="margin-top:8px"><button class="btn sec sm" onclick="openFinCrop()">＋ هزینه / درآمد</button><button class="btn sec sm" data-go="log">دفتر کامل ←</button></div></div></div>';
+  h+='<div class="pdet-sec"><div class="sec-title">📒 رویدادهای اخیر زمین</div><div class="card">'+
+    (logs.length?logs.slice(0,6).map(g=>{
+      const k=(typeof LOG_KINDS!=='undefined'&&LOG_KINDS[g.kind])||{e:'📝',l:'رویداد'};
+      const cr=g.cropId&&typeof getCrop==='function'?getCrop(g.cropId):null;
+      return '<div class="task"><div class="ic">'+k.e+'</div><div class="bd"><div class="tt">'+esc(g.title)+'</div>'+
+      '<div class="mt"><span>'+jStr(g)+'</span>'+(cr?'<span class="badge-k gray">'+esc(cr.name)+'</span>':'')+'</div></div></div>';
+    }).join(''):'<div class="tiny">هنوز رویدادی برای محصولات این زمین ثبت نشده است.</div>')+'</div></div>';
+  el.innerHTML=h;
+  el.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+}
+
+/* ---------- پشتیبان خودکار محلی پیش از بروزرسانی ۰٫۳۱ (مهاجرت R2) ----------
+   پیش از نخستین اجرای نسخه جدید، یک تصویر سبک از داده‌ها (بدون عکس‌ها و کش‌ها)
+   در حافظه دستگاه ذخیره می‌شود تا داده کاربر در هر شرایطی قابل بازگشت باشد. */
+function autoBackupR31(){
+  try{
+    if(DB.settings.r31bak===1) return;
+    const snap=JSON.parse(JSON.stringify(DB));
+    snap.photos=[];
+    snap.journal=(snap.journal||[]).map(x=>{ const c=Object.assign({},x); delete c.img; return c; });
+    snap.chats=(snap.chats||[]).map(c=>{ const cc=Object.assign({},c); cc.msgs=(cc.msgs||[]).map(m=>{ const mm=Object.assign({},m); if(typeof mm.img==='string'&&mm.img.length>2) mm.img=''; return mm; }); return cc; });
+    snap.sat=(snap.sat||[]).map(x=>{ const c=Object.assign({},x); delete c.img; return c; });
+    try{
+      localStorage.setItem('barash_autobackup_r31',JSON.stringify({at:Date.now(),fa:'۰٫۳۱',db:snap}));
+      if(typeof dbgLog==='function') dbgLog('info','پشتیبان خودکار پیش از بروزرسانی ۰٫۳۱ ذخیره شد');
+    }catch(e){
+      if(typeof dbgLog==='function') dbgLog('warn','پشتیبان خودکار در حافظه جا نشد — حجم داده زیاد است (پشتیبان فایل از تنظیمات در دسترس است)');
+    }
+    DB.settings.r31bak=1; saveDB();
+  }catch(e){}
 }
 
 </script>
@@ -6895,7 +7493,7 @@ function finTotals(cropId){
 function finAreaHa(){
   const ids={}; DB.finance.forEach(f=>{ if(f.cropId) ids[f.cropId]=1; });
   let a=Object.keys(ids).reduce((s,id)=>{ const c=getCrop(id); return s+(c&&c.area?+c.area:0); },0);
-  if(!a) a=DB.crops.reduce((s,c)=>s+(c.area?+c.area:0),0);
+  if(!a) a=(typeof farmCrops==='function'?farmCrops():DB.crops).reduce((s,c)=>s+(c.area?+c.area:0),0);
   return a;
 }
 function openFinModal(){
@@ -6940,7 +7538,7 @@ function renderFin(){
     '<div class="stat '+(t.profit<0?'warn':'')+'"><div class="v" style="font-size:13px">'+(t.profit<0?'−':'')+t.fmt(Math.abs(t.profit))+'</div><div class="l">سود</div></div>'+
     '<div class="stat"><div class="v" style="font-size:13px">'+(areaHa?faDec(t.profit/areaHa,0)+' ت':'—')+'</div><div class="l">سود هر هکتار</div></div></div>';
   /* جدول تفکیکی هر محصول */
-  const withFin=DB.crops.filter(c=>DB.finance.some(f=>f.cropId===c.id));
+  const withFin=(typeof farmCrops==='function'?farmCrops():DB.crops).filter(c=>DB.finance.some(f=>f.cropId===c.id));
   let tbl='';
   if(withFin.length){
     tbl='<div class="sec-title">📊 تفکیک هر محصول</div><div style="overflow-x:auto"><table class="fin-tb"><tr><th>محصول</th><th>هزینه</th><th>درآمد</th><th>سود</th><th>سود/هکتار</th></tr>'+
@@ -7985,7 +8583,7 @@ function satSave(){
   const cv=$('sat-canvas'), tc=document.createElement('canvas'); tc.width=tc.height=120;
   const s=Math.min(cv.width,cv.height);
   tc.getContext('2d').drawImage(cv,(cv.width-s)/2,(cv.height-s)/2,s,s,0,0,120,120);
-  DB.sat.push({id:uid(),cropId:cropId,date:readJDate('sat-d','sat-m','sat-y'),vari:+r.vari.toFixed(3),gli:+r.gli.toFixed(3),exg:+r.exg.toFixed(3),cov:Math.round(cov),note:$('sat-note').value.trim(),thumb:tc.toDataURL('image/jpeg',0.6)});
+  DB.sat.push({id:uid(),farmId:curFarmId(),cropId:cropId,date:readJDate('sat-d','sat-m','sat-y'),vari:+r.vari.toFixed(3),gli:+r.gli.toFixed(3),exg:+r.exg.toFixed(3),cov:Math.round(cov),note:$('sat-note').value.trim(),thumb:tc.toDataURL('image/jpeg',0.6)});
   saveDB(); refreshAll(); toast('رکورد ماهواره‌ای ثبت شد');
 }
 function delSat(id){ DB.sat=DB.sat.filter(s=>s.id!==id); saveDB(); renderSat(); renderHome(); toast('حذف شد'); }
@@ -7997,8 +8595,8 @@ function renderSat(){
   if(typeof wxRender==='function'&&$('wx-slide')) wxRender();
   if(typeof cmpRender==='function') cmpRender();
   const el=$('sat-history');
-  if(!DB.sat.length){ el.innerHTML='<div class="empty">هنوز رکوردی ثبت نشده است.</div>'; return; }
-  el.innerHTML=DB.sat.slice().reverse().map(s=>{
+  if(!(typeof farmSat==='function'?farmSat():DB.sat).length){ el.innerHTML='<div class="empty">هنوز رکوردی ثبت نشده است.</div>'; return; }
+  el.innerHTML=(typeof farmSat==='function'?farmSat():DB.sat).slice().reverse().map(s=>{
     const c=s.cropId?getCrop(s.cropId):null;
     return '<div class="list-photo"><img class="thumb" src="'+s.thumb+'" alt="تصویر ماهواره‌ای">'+
     '<div style="flex:1;min-width:0"><div style="font-size:12.5px;font-weight:700">شاخص پوشش: '+faDec(s.vari)+' · GLI: '+faDec(s.gli)+(s.cov!=null?' · پوشش سبز '+faNum(s.cov)+'٪':'')+'</div>'+
@@ -8009,7 +8607,7 @@ function renderSat(){
 function renderSatChart(){
   const card=$('sat-chart-card');
   const selCrop=$('sat-crop-sel').value||null;
-  const recs=DB.sat.filter(s=>!selCrop||s.cropId===selCrop).slice().sort((a,b)=>jToDayNum(a.date)-jToDayNum(b.date));
+  const recs=(typeof farmSat==='function'?farmSat():DB.sat).filter(s=>!selCrop||s.cropId===selCrop).slice().sort((a,b)=>jToDayNum(a.date)-jToDayNum(b.date));
   if(recs.length<1){ card.innerHTML='<div class="empty"><div class="big">📈</div>با ثبت دو تصویر در دو تاریخ، روند رشد اینجا رسم می‌شود.</div>'; return; }
   const W=340,H=170,px=34,py=16;
   const xs=recs.length>1?i=>px+(W-px-12)*i/(recs.length-1):()=>px;
@@ -8186,7 +8784,7 @@ function renderSent(){
   const gs=$('sent-group');
   if(gs){
     const cur=DB.settings.sentGroup||'';
-    gs.innerHTML='<option value="">🏷 فیلتر گروه: همه مکان‌ها</option>'+DB.groups.map(g=>{
+    gs.innerHTML='<option value="">🏷 فیلتر گروه: همه مکان‌ها</option>'+(typeof farmGroups==='function'?farmGroups():DB.groups).map(g=>{
       const n=DB.fields.filter(f=>f.groupId===g.id).length;
       return '<option value="'+g.id+'">فقط گروه: '+esc(g.name)+(n?' ('+faNum(n)+' مکان)':'')+'</option>';
     }).join('');
@@ -8194,7 +8792,7 @@ function renderSent(){
     if(gs.value!==cur) gs.value='';
   }
   const grp=DB.settings.sentGroup||'';
-  const list=DB.fields.filter(f=>!grp||f.groupId===grp);
+  const list=(typeof farmFields==='function'?farmFields():DB.fields).filter(f=>!grp||f.groupId===grp);
   fillFieldSelectList('sent-field',list);
   const sel=$('sent-field');
   const id=DB.settings.sentField||'';
@@ -8615,7 +9213,7 @@ function sentRegister(){
   const s=Math.min(cv.width,cv.height);
   tc.getContext('2d').drawImage(cv,(cv.width-s)/2,(cv.height-s)/2,s,s,0,0,120,120);
   const j=isoToJ(p.datetime)||todayJ();
-  DB.sat.push({id:uid(),cropId:cropId,date:j,vari:+r.vari.toFixed(3),gli:+r.gli.toFixed(3),exg:+r.exg.toFixed(3),cov:Math.round(cov),note:'Sentinel-2 · '+(p['grid:code']||'')+' · ابر '+faNum(Math.round(p['eo:cloud_cover']||0))+'%',thumb:tc.toDataURL('image/jpeg',0.6)});
+  DB.sat.push({id:uid(),farmId:curFarmId(),cropId:cropId,date:j,vari:+r.vari.toFixed(3),gli:+r.gli.toFixed(3),exg:+r.exg.toFixed(3),cov:Math.round(cov),note:'Sentinel-2 · '+(p['grid:code']||'')+' · ابر '+faNum(Math.round(p['eo:cloud_cover']||0))+'%',thumb:tc.toDataURL('image/jpeg',0.6)});
   saveDB(); refreshAll(); toast('رکورد Sentinel-2 در روند رشد ثبت شد ✔');
 }
 async function sentAI(i){
@@ -8810,7 +9408,7 @@ let CMP={busy:false};
 function cmpPts(){ return DB.settings.cmpPts; }
 function cmpFillFieldSel(){
   const el=$('cmp-field-add'); if(!el) return;
-  const opts=DB.fields.map(f=>'<option value="'+f.id+'">'+(FIELD_EMO[f.type]||'📍')+' '+esc(f.name)+(f.lat!=null?'':' — بدون GPS')+'</option>').join('');
+  const opts=(typeof farmFields==='function'?farmFields():DB.fields).map(f=>'<option value="'+f.id+'">'+(FIELD_EMO[f.type]||'📍')+' '+esc(f.name)+(f.lat!=null?'':' — بدون GPS')+'</option>').join('');
   el.innerHTML=opts?'<option value="">— مکان را انتخاب کنید —</option>'+opts:'<option value="">— اول مکان ثبت کنید (تب دفتر) —</option>';
 }
 function cmpAddField(){
@@ -11996,12 +12594,13 @@ const HELP={
       'دکمه‌های میان‌بر (محصول جدید، مکان‌ها و دفتر، بررسی برگ، تصویر ماهواره‌ای) شما را مستقیم به همان بخش می‌برد.',
       'اگر هشدار آب‌وهوایی یا یادآور مهمی باشد، بنر آن بالای همین صفحه ظاهر می‌شود.'],
     tips:['بنر یادآور فقط وقتی «یادآور کارها» در تنظیمات روشن باشد نمایش داده می‌شود.']},
-  crops:{icon:'🌱',name:'محصولات',go:'crops',
-    one:'ثبت و مدیریت محصول‌ها با مرحله‌های رشد، آبیاری، برنامه سمپاشی و کارنامه.',
+  crops:{icon:'🏡',name:'باغ من',go:'crops',
+    one:'همه‌چیز در یک مقصد: زبانه «گیاهان» (محصولات زمین + گیاهان خانه) و زبانه «زمین‌ها» با صفحه جزئیات کامل.',
     steps:[
-      'اگر برنامه دو حالته است (حالت «هر دو» در تنظیمات)، بالای تب دو دکمه دارید: «کشاورزی» برای زمین و مزرعه (قطعه، هکتار، برنامه سم‌پاشی، ماهواره) و «باغبانی خانگی» برای گلدان و گیاهان خانه و بالکن — کارت راهنمای «🧭 کدام را انتخاب کنم؟» بالای همین دکمه‌ها تفاوت را کوتاه می‌گوید و با «متوجه شدم» بسته می‌شود (بازکردن دوباره با «🧭 راهنمای انتخاب حالت»).',
+      'باغ من دو زبانه دارد (۰٫۳۱): «🪴 گیاهان» برای محصولات زمین و گیاهان خانه و «🌍 زمین‌ها» برای مکان‌های دارای GPS. جست‌وجو و چیپ فیلتر گروه/محل بالای فهرست است — سوئیچ حالت حذف شده و هر آن‌چه ثبت کرده باشید در همین دو زبانه دیده می‌شود.',
       'دکمه «＋ افزودن» را بزنید، نوع محصول را از آیکون‌ها انتخاب کنید، نام و تاریخ کاشت را وارد و ذخیره کنید.',
       'حدود ۱۱ محصول رایج پیش‌فرض دارد؛ هر کدام زمان‌بندی مرحله‌های رشد، آبیاری و سمپاشی را خودکار می‌سازد و همه قابل ویرایش است.',
+      'دکمه «📄 جزئیات» هر محصول/گیاه، صفحه کامل آن را باز می‌کند: وضعیت نگهداری با تیک «انجام شد»، برنامه نگهداری، رشد و کارنامه، ژورنال عکس، رویدادها و (برای محصول زمین) پایش ماهواره و مالی — همه درباره همان یک مورد.',
       'روی هر محصول بزنید تا مرحله فعلی، کارهای آن و دکمه‌های ویرایش/حذف را ببینید؛ حذف با تأیید دو مرحله‌ای انجام می‌شود.',
       'دکمه «📄 کارنامه» هر محصول، گزارش کامل (مرحله رشد، کارها، رویدادها، عکس‌ها، پایش ماهواره و هزینه/درآمد) را می‌سازد و خروجی PNG دارد.',
       'محصول‌ها مبنای «روند رشد» و ثبت پایش‌های ماهواره‌ای و برگ هستند — اول محصول بسازید، بعد در سایر بخش‌ها فقط نامش را انتخاب می‌کنید.'],
@@ -12009,7 +12608,7 @@ const HELP={
   plants:{icon:'🪴',name:'باغبانی خانگی',go:'crops',
     one:'گیاه‌نامه ۱۳۰ گیاه خانه، باغچه و بالکن + کارت نگهداری ساده + یادآور خودکار آبیاری و نگهداری.',
     steps:[
-      'ابتدا در تنظیمات «حالت برنامه» را روی «باغبانی خانگی» یا «هر دو» بگذارید — تب محصولات به «گیاهان» تبدیل می‌شود و بخش‌های مزرعه‌ای ماهواره پنهان و فقط آب‌وهوا نمایش داده می‌شود.',
+      'گیاهان خانه در «باغ من ← گیاهان» بخش «🪴 گیاهان خانه» هستند؛ اگر حالت برنامه را «باغبانی خانگی» بگذارید بخش محصولات مزرعه پنهان و بخش‌های مزرعه‌ای ماهواره پنهان می‌شود.',
       '«📚 گیاه‌نامه» را باز کنید؛ گیاه را از سه دسته (آپارتمانی/سبزی گلدانی/درخت باغچه) انتخاب و کارت نگهداری آن را بخوانید: نور، آبیاری، رطوبت، دما، خاک، کود، هرس، سمی بودن و مشکلات رایج.',
       'با «➕ افزودن به گیاهان من» گیاه را با نام دلخواه و «محل» (اتاق، بالکن، حیاط) ثبت کنید — یادآور آبیاری، کوددهی، هرس و تعویض گلدان خودکار در زمان‌بندی ساخته می‌شود.',
       'افزودن ساده‌شده (۰٫۲۵): دکمه بزرگ «➕ افزودن گیاه جدید» بالای تب؛ ابزارها (پیشنهاد کاشت، تقویم هرس، عیاریاب) در بخش بازشدنی «🧰 امکانات بیشتر — مثل یک باغبان یا حرفه‌ای» انتهای همین تب جمع شده‌اند؛ داخل فرم هم دو گام «۱ · کدام گیاه؟ / ۲ · کجا و چه‌جور؟» و بخش بازشدنی «⚙️ حرفه‌ای» برای فاصله آبیاری دستی و یادداشت هست.',
@@ -12067,12 +12666,12 @@ const HELP={
       'کار عقب‌افتاده با علامت ⚠ مشخص می‌شود؛ با ✔ آن را انجام‌شده کنید.',
       'هشدارهای آب‌وهوایی بخش ماهواره هم با دکمه «＋ ثبت در زمان‌بندی» همین‌جا به کار تبدیل می‌شوند.'],
     tips:['یادآور اعلان گوشی فقط محلی است و با اجازه شما فعال می‌شود.']},
-  log:{icon:'📒',name:'دفتر و مکان‌ها',go:'log',
-    one:'ثبت مکان‌های فیزیکی با GPS و مرز، گروه‌بندی، دفتر رویدادها و هزینه/درآمد محصول.',
+  log:{icon:'📒',name:'دفتر رویدادها',go:'log',
+    one:'تاریخچه عملیات واقعی مزرعه با تاریخ شمسی + هزینه و درآمد محصول. مکان‌ها اکنون در «باغ من ← زمین‌ها» هستند.',
     steps:[
-      '«＋ مکان جدید» را بزنید؛ نوع (زمین، باغ، گلخانه…)، نام، مساحت و «گروه» (مزرعه/شهرستان) را وارد کنید.',
+      'مکان‌ها و زمین‌ها (۰٫۳۱) به «باغ من ← زمین‌ها» منتقل شدند؛ این صفحه فقط دفتر رویدادها و مالی است. «＋ رویداد» را از دکمه (+) سراسری یا دفتر باز کنید.',
       '🧭 مرز مکان: در هر مکان دکمه «مرز» را بزنید — یا پیاده دور ملک راه بروید تا GPS گوشی رأس‌ها را ثبت کند، یا رأس‌ها را روی نقشه بزنید؛ مساحت تقریبی محاسبه و می‌تواند مستقیم «مساحت مکان» شود.',
-      'گروه‌بندی: در مودال مکان یک گروه بسازید (مثلاً «مزرعه شمال» یا «شهرستان رشت»)؛ چیپ‌های بالای فهرست فقط مکان‌های همان گروه را نشان می‌دهد و همین فیلتر در آب‌وهوا و ماهواره هم کار می‌کند. «محل» گیاهان خانگی (اتاق/بالکن/حیاط) هم از همین گروه‌ها است. بخش «🏷 مدیریت گروه‌ها» پایین فهرست مکان‌ها: توضیح کامل کاربرد گروه + تعداد مکان/گیاه هر گروه + تغییر نام و حذف — حذف گروه، مکان‌ها و گیاهان را حذف نمی‌کند، فقط بی‌گروه می‌شوند.',
+      'گروه‌بندی (۰٫۳۱ ساده‌تر شد): در مودال مکان یا گیاه یک گروه بسازید (مثلاً «مزرعه شمال» یا «اتاق»)؛ چیپ‌های بالای باغ من فقط همان گروه را نشان می‌دهند و همین فیلتر در آب‌وهوا و ماهواره هم کار می‌کند. با چیپ «＋ گروه جدید» بسازید و با چیپ «✏️» نام گروه فعال را عوض کنید — حذف گروه، مکان‌ها و گیاهان را حذف نمی‌کند، فقط بی‌گروه می‌شوند.',
       'موقعیت را یا با «📍 GPS» از محل فعلی بگیرید یا با «🗺️ نقشه» روی زمین ضربه بزنید — این مختصات در ماهواره، آب‌وهوا و مقایسه روند خودکار استفاده می‌شود.',
       'در «دفتر رویدادهای مزرعه» با «＋ رویداد» عملیات واقعی (کاشت، کوددهی، سمپاشی، برداشت…) را با تاریخ ثبت کنید؛ در سمپاشی کارنس را فراموش نکنید.',
       '💰 هزینه و درآمد: با «＋ هزینه / درآمد» خرید نهاده، دستمزد، فروش و… را به محصول ربط دهید؛ مجموع هزینه، درآمد، سود و «سود هر هکتار» آفلاین محاسبه می‌شود و در کارنامه محصول هم می‌آید.',
@@ -12081,6 +12680,8 @@ const HELP={
 };
 
 const HELP_FAQ=[
+  {q:'چطور چند مزرعه را جدا مدیریت کنم؟ (تازه ۰٫۳۱)',
+   a:'از چیپ مزرعه بالای «باغ من ← گیاهان» یا تنظیمات ← «🌾 مزرعه‌ها»: با «＋ افزودن» مزرعه جدید بسازید و با «فعال‌سازی» جابه‌جا شوید. محصولات، مکان‌ها، گروه‌ها، دفتر رویدادها، پایش ماهواره‌ای و کارهای هر مزرعه جدا نگه‌داری می‌شود؛ گیاهان خانگی، گفتگوها و ژورنال رشد بین مزرعه‌ها مشترک است و یادآورها همه مزرعه‌ها را پوشش می‌دهند. نسخه رایگان ۱ مزرعه دارد و مزرعه‌های نامحدود جزو «💎 نسخه حرفه‌ای» است (فعال‌سازی آزمایشی: ۳ ضربه روی «بارش ۰٫۳۱» در تنظیمات).'},
   {q:'آیا برنامه بدون اینترنت کار می‌کند؟',
    a:'بله. هسته برنامه (محصول‌ها، زمان‌بندی، دفتر، تحلیل عکس و توالی‌ها) کاملاً آفلاین و روی همین دستگاه است. فقط چهار کار اینترنت می‌خواهد: دریافت صحنه‌های Sentinel-2، نمایش کاشی‌های نقشه، دریافت آب‌وهوا و جست‌وجوی وبِ دستیار (فقط با اجازه شما). نتیجه همه این‌ها برای استفاده آفلاین ذخیره می‌شود.'},
   {q:'چطور برنامه را مثل یک اپ روی گوشی نصب کنم؟',
@@ -12193,9 +12794,12 @@ const ROADMAP={
     ['۰٫۲۶','🧭 راهنمای خطی انتخاب بالای دکمه‌های حالت + 🔄 بروزرسانی خودکار نسخه با version.json (پاک‌سازی کش) + 📅 رفع نمایش تاریخ شروع نگهداری + 🎯 شروع فاز ۲: سقف ۱۰ عکس شناسایی + «حذف همه» + نوار پیشرفت + کادر «ناحیه هدف» + دکمه پررنگ شناسایی'],
     ['۰٫۲۷','🌿 ثبت گیاه پس از شناسایی: نام انتخابی از نتایج، در کادر نام فرم ثبت گذاشته می‌شود و برنامه آماده ثبت است + 📷 چندعکسی تب تصویر (تا ۱۰ عکس، تحلیل تجمیع‌شده با نوار پیشرفت) + 🤖 ثبت سرویس‌های هوش مصنوعی (ChatGPT/GLM) با آزمون اتصال و «تحلیل پیشرفته عکس» + 💬 دستیار با انتخاب مدل (محلی/سرویس) با پاسخ مستند به دانش‌نامه — تکمیل فاز ۲'],
     ['۰٫۲۸','✨ فرم ثبت گیاه خلوت شد: پیش‌فرض فقط «کدام گیاه؟» و دکمه «✨ گزینه‌های بیشتر (ویژه)» برای بقیه بخش‌ها + ☔ «بارش از حدود ساعت X» در جزئیات روز آب‌وهوا + 🌦 مراقبت هواآگاه: تعویق خودکار آبیاری پیش از باران و هشدار سرمازدگی گلدان‌ها + 🧮 محاسبه‌گر آب و کود گلدان — فاز ۳'],
-    ['۰٫۲۹','🧭 حذف نوار آدرس APK (تگ‌های PWA داخل بیلد + راهنمای assetlinks.json در ریشه دامنه) + 🔤 ترتیب الفبای فارسی دراپ‌داون گیاهان و گیاه‌نامه + 🏠 نوع مکان «خانه» + 🌻 گیاهان جدید: آفتابگردان، سیب گلدانی، بابا آدم، گل کاغذی، درخت سیب، درخت کاج و درخت صنوبر (۱۳۷ گیاه) + 📸 ژورنال تصویری رشد + 📋 داشبورد «امروز» + 🔗 اشتراک‌گذاری برگه نگهداری + 🔑 کد یکتای برنامه + 💾 پشتیبان‌گیری فایل + ✉️ فرم بازخورد/پیشنهاد گیاه/انتقال لایسنس + ☁️ پشتیبان ابری Google Drive — فاز ۴ و ۵ کامل شد']
+    ['۰٫۳۱','🏡 فاز R2 بازطراحی «بارش مینیمال» — «باغ من» یکپارچه: دو زبانه «گیاهان / زمین‌ها» + جست‌وجو و فیلتر گروه بالای فهرست + حذف کامل سوئیچ حالت و چهار لایه توضیح آن + صفحه جزئیات گیاه و محصول (وضعیت نگهداری با «انجام شد»، برنامه، رشد، ژورنال عکس، رویدادها، مالی) + صفحه جزئیات زمین (KPI: NDVI/عملیات/رویداد + چهار کاشی اقدام: ماهواره، آب‌وهوا، مرز، آبیاری + مالی و رویدادها) + مکان‌ها از «دفتر» به باغ من منتقل شد + گروه‌ها به چیپ فیلتر تبدیل شد + پشتیبان خودکار محلی پیش از مهاجرت + 🌾 بازگردانی و انتشار «چند مزرعه» ویژه PRO (پرو-۱۰)'],
+    ['۰٫۲۹','🧭 حذف نوار آدرس APK (تگ‌های PWA داخل بیلد + راهنمای assetlinks.json در ریشه دامنه) + 🔤 ترتیب الفبای فارسی دراپ‌داون گیاهان و گیاه‌نامه + 🏠 نوع مکان «خانه» + 🌻 گیاهان جدید: آفتابگردان، سیب گلدانی، بابا آدم، گل کاغذی، درخت سیب، درخت کاج و درخت صنوبر (۱۳۷ گیاه) + 📸 ژورنال تصویری رشد + 📋 داشبورد «امروز» + 🔗 اشتراک‌گذاری برگه نگهداری + 🔑 کد یکتای برنامه + 💾 پشتیبان‌گیری فایل + ✉️ فرم بازخورد/پیشنهاد گیاه/انتقال لایسنس + ☁️ پشتیبان ابری Google Drive — فاز ۴ و ۵ کامل شد'],
+    ['۰٫۳۰','✨ شروع بازطراحی «بارش مینیمال» (فاز R1 — اسکلت ساده): نوار پایین از ۸ تب به ۴ مقصد ساده (خانه · باغ من · کارها · دستیار) با آیکون خطی یکدست + خانه تازه «امروز» (سلام روز، کارت هوا با یادآور هواآگاه، کارت‌های امروز، ۴ دسترسی سریع، یک خط آمار) + دکمه (+) سراسری با شیت «ثبت سریع» (کار جدید، رویداد دفتر، هزینه و درآمد، عکس برگ) + نگاشت نرم: همه بخش‌های قبلی با بنر کوتاه «اکنون در کجا هستند» همان‌طور کار می‌کنند (تصویر و ماهواره و دفتر از دسترسی سریع خانه، راهنما از تنظیمات) — هیچ قابلیتی حذف نشده است']
   ],
   todo:[
+    ['🎨','فازهای بعدی بازطراحی مینیمال: R2 (۰٫۳۱) ادغام محصولات/مکان‌ها در «باغ من» با جزئیات گیاه و زمین · R3 (۰٫۳۲) صفحه «ابزارها» و خط زمان کارها · R4 (۰٫۳۳) تنظیمات مینیمال + چند مزرعه بارش پرو.'],
     ['📱','ساخت نهایی APK/AAB در PWABuilder + تمام‌صفحه شدن (حذف نوار آدرس): راهنمای کامل «روش ۴» در پوشه pwa-package اضافه شد — انتشار assetlinks.json در مخزن سایت ریشه دامنه (نام‌کاربری.github.io) و نصب مجدد APK.'],
     ['📷','ادامه بهبود «شناسایی گل و گیاه با عکس»: گام بعدی: افزودن بانک مرجع تصویری برای گیاهان تازه ۰٫۲۹ (آفتابگردان، گل کاغذی و…) و مدل اختصاصی چندبرچسبی با نمونه‌های واقعی هر گیاه — پس از بازخورد میدانی.'],
     ['🔑','سرور لایسنس و مرحله دوم «انتقال کد یکتا» (توسعه-۸): فعلاً فرم پشتیبانی فعال است؛ سرور با حساب کاربری و محدودیت انتقال سالانه در نسخه‌های بعد.'],
@@ -12208,7 +12812,7 @@ const ROADMAP={
 };
 function renderRoadmap(){
   const el=$('help-roadmap'); if(!el) return;
-  let h='<div class="card"><div style="font-weight:800;font-size:13px;margin-bottom:6px">✅ انجام‌شده تا نسخه ۰٫۲۹</div>'+
+  let h='<div class="card"><div style="font-weight:800;font-size:13px;margin-bottom:6px">✅ انجام‌شده تا نسخه ۰٫۳۱</div>'+
     ROADMAP.done.map(d=>'<div class="rm-item"><span class="ic">✅</span><span><b class="rm-done">v'+d[0]+'</b> — '+d[1]+'</span></div>').join('')+'</div>';
   h+='<div class="card"><div style="font-weight:800;font-size:13px;margin-bottom:6px">⏳ موارد باقی‌مانده (نسخه‌های بعد)</div>'+
     ROADMAP.todo.map(d=>'<div class="rm-item"><span class="ic">'+d[0]+'</span><span>'+d[1]+'</span></div>').join('')+
@@ -12219,7 +12823,7 @@ function renderHelpTab(){
   const intro=$('help-intro');
   if(intro) intro.innerHTML='<h3>🌧 راهنمای «بارش» — دانش، به وسعت باران</h3>'+
     '<div class="muted" style="margin-bottom:6px">این برنامه <b>تک‌صفحه‌ای، رایگان و مستقل از سرور</b> است؛ همه داده‌ها فقط روی همین گوشی ذخیره می‌شود و تقویم آن هجری شمسی است. دو مخاطب دارد: <b>کشاورزی</b> (محصولات، ماهواره، دفتر مزرعه) و <b>باغبانی خانگی</b> (گیاه‌نامه ۱۲۶ گیاهی با جست‌وجو و شناسایی با عکس، پیشنهاد کاشت، عیاریاب، تقویم هرس و یادآور آبیاری) — انتخاب حالت از تنظیمات یا پنجره شروع.</div>'+
-    '<div class="hint" style="margin-top:6px">شروع سریع: ۱) در تب «دفتر» مکان (زمین) خود را با GPS ثبت کنید ← ۲) در تب «محصولات» محصول را بسازید ← ۳) در تب «ماهواره» مختصات را انتخاب و صحنه‌ها را بگیرید ← ۴) آب‌وهوای مکان را «دریافت» کنید ← ۵) کارهای روزانه را در «زمان‌بندی» ببینید. هر جا گیر کردید دکمه «؟ راهنمای همین بخش» بالای همان صفحه است.</div>';
+    '<div class="hint" style="margin-top:6px">شروع سریع (۰٫۳۱): ۱) در «باغ من ← زمین‌ها» مکان (زمین) خود را با GPS ثبت کنید ← ۲) در «باغ من ← گیاهان» محصول یا گیاه بسازید ← ۳) با «📄 جزئیات» هر مورد، کارها و رشد همان گیاه/زمین را دنبال کنید ← ۴) کارهای روزانه در تب «کارها»؛ هر ثبت جدید با دکمه (+) گوشه صفحه. هر جا گیر کردید دکمه «؟ راهنمای همین بخش» بالای همان صفحه است.</div>';
   const list=$('help-list');
   if(list){
     list.innerHTML=Object.keys(HELP).map(k=>{
@@ -13781,7 +14385,7 @@ function dbgPaintStatus(){
   const recs=faNum(DB.crops.length)+' محصول · '+faNum(DB.plants.length)+' گیاه · '+faNum(DB.tasks.length)+' کار · '+faNum(DB.photos.length)+' پایش برگ · '+faNum(DB.sat.length)+' ماهواره';
   const idl=(typeof IDP!=='undefined')?(IDP.loaded?'بارگیری‌شده ✔':(IDP.loading?'در حال دانلود…':'دانلود نشده')):'—';
   box.innerHTML=
-    dbgStatRow('📦 نسخه و حالت','بارش ۰٫۲۹ · حالت: '+(typeof appMode==='function'?({farm:'کشاورزی',home:'باغبانی خانگی',both:'هر دو'}[appMode()]||'—'):'—')+' · حجم داده: '+sizeTxt)+
+    dbgStatRow('📦 نسخه و حالت','بارش ۰٫۳۱ · حالت: '+(typeof appMode==='function'?({farm:'کشاورزی',home:'باغبانی خانگی',both:'هر دو'}[appMode()]||'—'):'—')+' · حجم داده: '+sizeTxt)+
     dbgStatRow('🔑 کد یکتای برنامه',devCode()+' — با فرم‌های بازخورد/پشتیبانی پیوست می‌شود؛ برای انتقال لایسنس هنگام تغییر گوشی لازم است')+
     dbgStatRow('🗂 رکوردها',recs)+
     dbgStatRow('🔔 اجازه اعلان','Notification: '+(('Notification' in window)?notif:'این مرورگر API اعلان ندارد')+' — Android 13+ اجازه را از «تنظیمات گوشی ← برنامه‌ها ← بارش ← اعلان‌ها» هم می‌گیرد','<span class="badge-k '+notifCls+'">'+(('Notification' in window)?notif:'—')+'</span>')+
@@ -13828,7 +14432,7 @@ async function dbgTestNotify(){
 function dbgExportLog(){
   try{
     const box=$('dbg-status');
-    const txt='بارش ۰٫۲۸ — گزارش حالت دیباگ\n'+('─'.repeat(40))+'\nتاریخ: '+jStr(todayJ())+' '+new Date().toLocaleTimeString('fa-IR')+'\n\n[وضعیت دستگاه]\n'+(box?box.innerText.replace(/\n{2,}/g,'\n'):'—')+'\n\n[لاگ رویدادها و خطاها — '+faNum(DBG.logs.length)+' مورد]\n'+DBG.logs.map(l=>l.ts+' | '+(l.kind==='err'?'خطا':'رویداد')+' | '+l.msg).join('\n')+'\n';
+    const txt='بارش ۰٫۳۱ — گزارش حالت دیباگ\n'+('─'.repeat(40))+'\nتاریخ: '+jStr(todayJ())+' '+new Date().toLocaleTimeString('fa-IR')+'\n\n[وضعیت دستگاه]\n'+(box?box.innerText.replace(/\n{2,}/g,'\n'):'—')+'\n\n[لاگ رویدادها و خطاها — '+faNum(DBG.logs.length)+' مورد]\n'+DBG.logs.map(l=>l.ts+' | '+(l.kind==='err'?'خطا':'رویداد')+' | '+l.msg).join('\n')+'\n';
     const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
     const a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
@@ -13854,7 +14458,7 @@ function debugInit(){
   /* قلاب خطاهای کلی — از همین لحظه هر خطای بی‌صدا ثبت می‌شود */
   window.addEventListener('error',e=>dbgLog('err',(e.message||'خطا')+' @ '+String(e.filename||'').split('/').pop()+':'+(e.lineno||'?')));
   window.addEventListener('unhandledrejection',e=>{ const r=e.reason; dbgLog('err','Promise: '+((r&&r.message)?r.message:r)); });
-  dbgLog('info','بارش ۰٫۲۸ راه‌اندازی شد');
+  dbgLog('info','بارش ۰٫۳۱ راه‌اندازی شد');
   /* سرویس‌ورکر — ثبت وضعیت برای تشخیص باگ اعلان */
   if('serviceWorker' in navigator){
     navigator.serviceWorker.getRegistration().then(reg=>{
@@ -13869,6 +14473,16 @@ function debugInit(){
   const b2=$('btn-dbg-export'); if(b2) b2.addEventListener('click',dbgExportLog);
   const b4=$('btn-dbg-drive-log'); if(b4) b4.addEventListener('click',()=>{ if(typeof gdSendLog==='function') gdSendLog(); });
   const b3=$('btn-dbg-clear'); if(b3) b3.addEventListener('click',()=>{ DBG.logs=[]; dbgPaintLog(); toast('لاگ پاک شد'); });
+  /* ۰٫۳۱: فعال‌سازی آزمایشی نسخه حرفه‌ای — تا آماده‌شدن موتور کد فعال‌سازی (فاز ۱ درآمدزایی) */
+  const bpro=$('btn-dbg-pro');
+  if(bpro) bpro.addEventListener('click',()=>{
+    DB.license=DB.license||{pro:false,code:'',at:null,method:''};
+    DB.license.pro=!DB.license.pro;
+    if(DB.license.pro){ DB.license.at=Date.now(); DB.license.method='debug'; }
+    saveDB(); paintLicUI(); renderFarmBars(); refreshAll();
+    dbgLog('info','نسخه حرفه‌ای (آزمایشی): '+(DB.license.pro?'فعال شد':'غیرفعال شد'));
+    toast(DB.license.pro?'💎 نسخه حرفه‌ای (آزمایشی) فعال شد — مزرعه‌های نامحدود':'نسخه حرفه‌ای خاموش شد — بازگشت به ۱ مزرعه');
+  });
 }
 
 </script>
@@ -13917,6 +14531,7 @@ function boot(){
   applyTheme(DB.settings.theme||'light');
   /* 🛠 حالت دیباگ (۰٫۲۴ — توسعه-۹): اول از همه فعال شود تا خطاهای راه‌اندازی هم ثبت شوند */
   debugInit();
+  autoBackupR31(); /* ۰٫۳۱ (فاز R2): پشتیبان خودکار محلی پیش از مهاجرت — یک‌بار */
   bindNav(); bindModalClose(); bindSatSelects();
   /* باغبانی خانگی — نسخه ۰٫۱۰: حالت برنامه قبل از رندر اعمال شود */
   applyMode();
@@ -13955,7 +14570,17 @@ function boot(){
   $('btn-install').addEventListener('click',installApp);
   /* 🌐 نسخه وب با QR — نسخه ۰٫۱۳ */
   $('btn-web-open').addEventListener('click',()=>{ webHostReset(); openModal('modal-web'); });
-  $('hq-web').addEventListener('click',()=>{ webHostReset(); openModal('modal-web'); });
+  /* ۰٫۳۰ (فاز R1): «پایش وب» از خانه حذف شد — مسیر آن از تنظیمات (btn-web-open) است؛ گارد برای سازگاری */
+  if($('hq-web')) $('hq-web').addEventListener('click',()=>{ webHostReset(); openModal('modal-web'); });
+  /* ===== شیت «ثبت سریع» — فاز R1 (نسخه ۰٫۳۰) =====
+     دکمه شناور سراسری (+) + چهار ثبت پرتکرار؛ همه همان مودال‌های موجود را باز می‌کنند */
+  $('btn-quick').addEventListener('click',()=>openModal('modal-quick'));
+  $('qa-task').addEventListener('click',()=>{ closeModal('modal-quick'); openTaskModal(); });
+  $('qa-log').addEventListener('click',()=>{ closeModal('modal-quick'); openLogModal(); });
+  $('qa-fin').addEventListener('click',()=>{ closeModal('modal-quick'); openFinModal(); });
+  $('qa-photo').addEventListener('click',()=>{ closeModal('modal-quick'); go('photo'); });
+  /* نگاشت نرم — مسیر «راهنما» از تنظیمات */
+  $('btn-help-open').addEventListener('click',()=>{ closeModal('modal-set'); go('help'); });
   $('btn-web-start').addEventListener('click',webHostStart);
   $('btn-web-copy').addEventListener('click',webHostCopy);
   $('btn-web-scan-answer').addEventListener('click',async()=>{
@@ -14023,7 +14648,8 @@ function boot(){
     toast(e.target.value?('🏷 فهرست مکان‌ها فقط گروه «'+groupName(e.target.value)+'» را نشان می‌دهد'):'🏷 فیلتر گروه ماهواره برداشته شد — همه مکان‌ها');
   });
   $('btn-sent-map').addEventListener('click',sentMapPick);
-  $('btn-add-log').addEventListener('click',openLogModal);
+  /* ۰٫۳۰ (فاز R1): دکمه شناور «＋ رویداد» دفتر حذف شد؛ مسیر ثبت: دکمه (+) سراسری ← «رویداد دفتر» */
+  if($('btn-add-log')) $('btn-add-log').addEventListener('click',openLogModal);
   $('btn-save-log').addEventListener('click',saveLog);
   $('l-kind').addEventListener('change',logKindChange);
   remindInit();
@@ -14087,7 +14713,8 @@ function boot(){
   $('btn-wiz-start').addEventListener('click',wizStart);
   $('btn-wiz-skip').addEventListener('click',wizSkip);
   $('btn-wiz-show').addEventListener('click',showWizard);
-  $('btn-add-task').addEventListener('click',openTaskModal);
+  /* ۰٫۳۰ (فاز R1): دکمه شناور «＋ کار» زمان‌بندی حذف شد؛ مسیر ثبت: دکمه (+) سراسری ← «کار جدید» */
+  if($('btn-add-task')) $('btn-add-task').addEventListener('click',openTaskModal);
   $('btn-save-task').addEventListener('click',saveTaskModal);
   /* گفتگوهای جداگانه و پوشه‌ها */
   $('btn-chats').addEventListener('click',openChatsModal);
@@ -14181,6 +14808,10 @@ function boot(){
     }));
   });
   $('btn-export').addEventListener('click',doExport);
+  /* ۰٫۳۱: مدیریت مزرعه‌ها (پرو-۱۰) */
+  const bfm=$('btn-farm-mgr'); if(bfm) bfm.addEventListener('click',openFarmModal);
+  const bfa=$('btn-farm-add'); if(bfa) bfa.addEventListener('click',addFarm);
+  const fni=$('farm-name'); if(fni) fni.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); addFarm(); } });
   $('import-file').addEventListener('change',e=>{ if(e.target.files[0]) doImport(e.target.files[0]); });
   $('cf-yes').addEventListener('click',()=>{ closeModal('modal-confirm'); const f=CF_CB; CF_CB=null; if(f) f(); });
   $('btn-chat-clear').addEventListener('click',clearChatAsk);
@@ -14222,7 +14853,7 @@ boot();
    بررسی خودکار: ۴ ثانیه پس از باز شدن، هر ۳۰ دقیقه و با بازگشت به برنامه (visibility).
    بررسی دستی: تنظیمات ← «بررسی بروزرسانی نسخه».
    هیچ داده‌ای جایی ارسال نمی‌شود؛ فقط یک فایل JSON از همان مخزن برنامه خوانده می‌شود. */
-const APP_BUILD=29, APP_FA='۰٫۲۹';
+const APP_BUILD=31, APP_FA='۰٫۳۱';
 let UPD_INFO=null;
 async function checkAppUpdate(manual){
   if(location.protocol==='file:'){

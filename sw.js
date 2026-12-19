@@ -1,6 +1,6 @@
-/* Service Worker — بارش (نسخه ۰٫۲۹)
+/* Service Worker — بارش (نسخه ۰٫۳۰)
    کش آفلاین + اعلان سیستم‌عامل + بروزرسانی خودکار نسخه؛ با هر انتشار CACHE_VER را یک واحد بالا ببرید. */
-const CACHE_VER = 'barsh-v29';
+const CACHE_VER = 'barsh-v31';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-180.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE_VER).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
