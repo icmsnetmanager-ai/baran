@@ -729,6 +729,114 @@ body.web-viewer #webviewer{display:block}
 .farm-pro-badge{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:99px;
   background:var(--acc-soft);border:1px solid var(--acc);cursor:pointer;font-size:14px;margin-inline-start:4px}
 
+/* ================= ۰٫۳۴ — خانه هاب (طرح cybersecurity) =================
+   آیکن برنامه در مرکز با حلقه‌های راداری؛ با لمس، مسیرهای ماری (خطوط راه) باز می‌شود
+   و مقصدهای برنامه دور تا دور ظاهر می‌شوند. همه رنگ‌ها از توکن‌های تم می‌آید
+   تا حالت شب هم یکدست بماند. */
+.cy-wrap{position:relative;overflow:hidden;border-radius:var(--r);background:
+  radial-gradient(120% 90% at 50% 0%,var(--pri-soft),transparent 60%),var(--card);
+  border:1px solid var(--line);box-shadow:var(--shadow);padding:6px 0 2px;margin-top:8px}
+.cy-grid{position:absolute;inset:0;opacity:.5;pointer-events:none;background-image:
+  linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:26px 26px;mask-image:radial-gradient(75% 65% at 50% 42%,#000 30%,transparent 100%);
+  -webkit-mask-image:radial-gradient(75% 65% at 50% 42%,#000 30%,transparent 100%)}
+.cy-hub{position:relative;height:300px;margin:2px auto 0;max-width:360px}
+.cy-svg{position:absolute;inset:0;pointer-events:none}
+.cy-svg path{fill:none;stroke:var(--pri);stroke-width:1.6;stroke-dasharray:5 7;opacity:.55;
+  stroke-linecap:round;animation:cyflow 14s linear infinite}
+@keyframes cyflow{to{stroke-dashoffset:-240}}
+.cy-sweep{position:absolute;left:50%;top:50%;width:280px;height:280px;margin:-140px 0 0 -140px;
+  border-radius:50%;pointer-events:none;opacity:.14;
+  background:conic-gradient(from 0deg,var(--pri) 0deg,transparent 70deg,transparent 360deg);
+  animation:cysweep 7s linear infinite}
+@keyframes cysweep{to{transform:rotate(360deg)}}
+.cy-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:112px;height:112px;
+  border-radius:50%;cursor:pointer;border:0;padding:0;background:var(--pri);color:#fff;
+  box-shadow:0 0 0 5px var(--pri-soft),0 0 26px var(--pri-line),var(--shadow);
+  display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.cy-core:active{transform:translate(-50%,-50%) scale(.94)}
+.cy-core .em{font-size:46px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.cy-core .nm{position:absolute;bottom:-20px;right:0;left:0;text-align:center;font-size:11px;
+  font-weight:800;color:var(--mut);white-space:nowrap}
+.cy-ring1,.cy-ring2{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  border-radius:50%;border:1.5px dashed var(--pri-line);pointer-events:none}
+.cy-ring1{width:168px;height:168px;animation:cyrot 26s linear infinite}
+.cy-ring2{width:226px;height:226px;opacity:.6;animation:cyrot 40s linear infinite reverse}
+@keyframes cyrot{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.cy-core .pulse{position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--pri);
+  opacity:0;animation:cypulse 3.2s ease-out infinite}
+@keyframes cypulse{0%{transform:scale(1);opacity:.45}80%{transform:scale(1.55);opacity:0}100%{opacity:0}}
+.cy-node{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
+  background:var(--card);border:1.5px solid var(--pri-line);cursor:pointer;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  box-shadow:var(--shadow);transform:scale(0);opacity:0;transition:transform .3s cubic-bezier(.2,1.4,.4,1),opacity .25s}
+.cy-hub.open .cy-node{transform:scale(1);opacity:1}
+.cy-node .e{font-size:20px;line-height:1}
+.cy-node .l{font-size:9.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.cy-node .b{position:absolute;top:-4px;left:-4px;min-width:18px;height:18px;border-radius:99px;
+  background:var(--acc);color:#fff;font-size:10px;font-weight:800;display:flex;
+  align-items:center;justify-content:center;padding:0 4px;border:2px solid var(--card)}
+.cy-node:active{transform:scale(.93)}
+.cy-hub.open .cy-node:active{transform:scale(.93)}
+.cy-hint{text-align:center;font-size:10.5px;color:var(--soft);padding:2px 10px 10px}
+.cy-greet{display:flex;align-items:baseline;gap:8px;padding:10px 14px 4px}
+.cy-greet .t{font-size:15px;font-weight:800}
+.cy-greet .s{font-size:11px;color:var(--mut)}
+/* هشدارها و کارها — فهرست خلاصه زیر آیکن مرکزی */
+.cy-alerts{margin:6px 12px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);overflow:hidden}
+.cy-al{display:flex;gap:9px;align-items:center;padding:9px 12px;border-bottom:1px dashed var(--line);cursor:pointer}
+.cy-al:last-child{border-bottom:0}
+.cy-al .ic{width:34px;height:34px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;font-size:17px}
+.cy-al .bd{flex:1;min-width:0}
+.cy-al .tt{font-size:13px;font-weight:700;line-height:1.6}
+.cy-al .mt{font-size:11px;color:var(--mut)}
+.cy-al .ar{font-size:11px;color:var(--soft);flex:none;transition:transform .25s}
+.cy-al.open .ar{transform:rotate(90deg)}
+.cy-al-b{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.cy-al-b .inner{padding:0 12px 10px;font-size:12.5px;color:var(--ink)}
+.cy-empty{padding:12px;text-align:center;font-size:12px;color:var(--soft)}
+/* اسلایدی باز/بسته زیر عنوان مربوطه */
+.slide{margin:8px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card)}
+.slide-h{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;font-size:13px;font-weight:800;user-select:none}
+.slide-h .ic{font-size:16px}
+.slide-h .ar{margin-inline-start:auto;font-size:11px;color:var(--soft);transition:transform .25s}
+.slide.open .slide-h .ar{transform:rotate(180deg)}
+.slide-b{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.slide.open .slide-b{max-height:1600px}
+.slide-b .inner{padding:2px 12px 12px}
+
+/* ================= ۰٫۳۴ — استودیو لایه‌بندی نقشه ================= */
+.map-layersvg{position:absolute;inset:0;pointer-events:none;z-index:3}
+.map-el{position:absolute;z-index:4;transform:translate(-50%,-100%);pointer-events:auto;
+  display:flex;flex-direction:column;align-items:center;cursor:pointer;user-select:none}
+.map-el .chip{background:#fff;border:1.5px solid var(--pri-line);border-radius:10px;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);font-size:17px;line-height:1;padding:5px 7px}
+.map-el .lb{font-size:9px;font-weight:800;color:#fff;background:rgba(10,25,15,.72);
+  border-radius:6px;padding:1px 5px;margin-top:2px;max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-el.drag .chip{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.map-layerbar{border-top:1px solid var(--line);background:var(--card);padding:8px 12px 10px;display:none}
+.map-layerbar.on{display:block}
+.ml-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.ml-row:last-child{border-bottom:0}
+.ml-dot{width:16px;height:16px;border-radius:6px;flex:none;border:2px solid rgba(0,0,0,.15)}
+.ml-row .nm{flex:1;min-width:0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml-row .ct{font-size:10.5px;color:var(--mut);flex:none}
+.ml-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ml-pal{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.ml-pal button{width:30px;height:30px;border-radius:9px;border:2px solid rgba(0,0,0,.18);cursor:pointer}
+.ml-pal button.on{outline:2.5px solid var(--pri);outline-offset:2px}
+.map-modebadge{position:absolute;top:10px;right:52px;z-index:6;display:none;align-items:center;gap:6px;
+  background:rgba(10,25,15,.82);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:6px 12px}
+.map-modebadge.on{display:flex}
+
+/* ================= ۰٫۳۴ — ابزار تحلیل خاک ================= */
+.soil-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.soil-m{border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px;background:var(--bg)}
+.soil-m .k{font-size:10.5px;color:var(--mut)}
+.soil-m .v{font-size:13.5px;font-weight:800;margin-top:1px}
+.soil-swatch{display:flex;height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.soil-swatch i{flex:1}
+
 </style>
 </head>
 <body>
@@ -747,7 +855,7 @@ body.web-viewer #webviewer{display:block}
 
 <!-- نوار بروزرسانی خودکار نسخه — ۰٫۲۶ (باگ-۴): وقتی version.json مخزن تازه‌تر شد -->
 <div class="upd-bar" id="upd-bar" style="display:none">
-  <span class="t">🔄 نسخه جدید بارش آماده است — با لمس، کش پاک و نسخه تازه بارگذاری می‌شود</span>
+  <span class="t">🔄 به‌روزرسانی جدید بارش آماده است — با لمس، نصب می‌شود</span>
   <button class="btn acc sm" id="btn-upd-now">🔄 بروزرسانی</button>
   <button class="btn ghost sm" id="btn-upd-later">بعداً</button>
 </div>
@@ -758,26 +866,42 @@ body.web-viewer #webviewer{display:block}
     طبق موکاپ تأییدشده: سلام و خلاصه روز ← کارت هوا با یادآور هواآگاه ← کارت‌های امروز ←
     چهار دسترسی سریع ← یک خط آمار. کارهای ۷ روزه و وضعیت محصولات در «کارها» و «باغ من» است
     و کارت «آخرین پایش‌ها» به بالای «باغ من» منتقل شد — هیچ قابلیتی حذف نشده است. -->
+  <!-- ============ خانه هاب — ۰٫۳۴ (طرح cybersecurity به خواست کاربر) ============
+    آیکن برنامه در مرکز؛ با لمس، مسیرهای ماری (خطوط راه) باز می‌شود و مقصدهای برنامه
+    دور تا دور ظاهر می‌شوند. زیر آیکن: فهرست خلاصه هشدارها و کارها؛ جزئیات بیشتر
+    با اسلاید باز/بسته زیر عنوان مربوطه. همه IDهای قبلی (greet، home-wx، rem-banner،
+    home-today، home-farm-bar، home-statline) حفظ شده تا هیچ سیم‌کشی‌ای نشکند. -->
   <section class="tab on" id="tab-home">
     <div class="tab-helpbar"><button class="mact" data-help="home">؟ راهنمای همین بخش</button></div>
-    <div class="greet">
-      <div class="greet-t" id="greet-t">سلام</div>
-      <div class="greet-s" id="greet-s"></div>
+    <div class="cy-wrap">
+      <div class="cy-grid"></div>
+      <div class="cy-greet"><span class="t" id="greet-t">سلام</span><span class="s" id="greet-s"></span></div>
+      <div class="cy-hub" id="cy-hub">
+        <svg class="cy-svg" id="cy-svg" viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="cy-sweep"></div>
+        <div class="cy-ring1"></div>
+        <div class="cy-ring2"></div>
+        <button class="cy-core" id="cy-core" title="باز کردن مسیرهای برنامه"><span class="em">🌾</span><span class="pulse"></span><span class="nm">بارش</span></button>
+      </div>
+      <div class="cy-hint">با لمس آیکن مرکزی، مسیرهای برنامه باز می‌شود · لمس هر مقصد = ورود به همان بخش</div>
     </div>
-    <div id="home-wx"></div>
     <div id="rem-banner"></div>
-    <div id="home-today"></div>
     <div id="home-farm-bar" style="display:none"></div>
 
-    <div class="sec-title">دسترسی سریع</div>
-    <div class="qgrid">
-      <button class="qtile" onclick="go('photo')"><span class="qic" style="color:var(--acc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.5-2h5L16 7h2.5A1.5 1.5 0 0 1 20 8.5V17a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17z"/><circle cx="12" cy="12.5" r="3.2"/></svg></span><span>بررسی برگ</span></button>
-      <button class="qtile" onclick="go('sat')"><span class="qic" style="color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 10-4 4 6 6 4-4"/><path d="M10 12 5 7l3-3 5 5"/><path d="M14 6c2 0 4 2 4 4"/><path d="M15 3c3.3 0 6 2.7 6 6"/></svg></span><span>ماهواره</span></button>
-      <button class="qtile" onclick="goWx()"><span class="qic" style="color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.6 3.8 3.8 0 0 1 17 18z"/></svg></span><span>آب‌وهوا</span></button>
-      <button class="qtile" onclick="goFin()"><span class="qic" style="color:var(--pri)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="13" rx="2.5"/><path d="M4 10h16"/><path d="M15 14.5h2"/></svg></span><span>هزینه و درآمد</span></button>
-    </div>
+    <div class="cy-alerts" id="cy-alerts"></div>
 
-    <div class="statline" id="home-statline"></div>
+    <div class="slide" id="slide-today">
+      <div class="slide-h" onclick="cySlide('slide-today')"><span class="ic">📋</span><span>کارهای امروز و هشدارها</span><span class="ar">▾</span></div>
+      <div class="slide-b"><div class="inner" id="home-today"></div></div>
+    </div>
+    <div class="slide" id="slide-wx">
+      <div class="slide-h" onclick="cySlide('slide-wx')"><span class="ic">⛅</span><span>آب‌وهوای من</span><span class="ar">▾</span></div>
+      <div class="slide-b"><div class="inner"><div id="home-wx"></div></div></div>
+    </div>
+    <div class="slide" id="slide-stat">
+      <div class="slide-h" onclick="cySlide('slide-stat')"><span class="ic">📊</span><span>خلاصه باغ و مزرعه</span><span class="ar">▾</span></div>
+      <div class="slide-b"><div class="inner"><div class="statline" id="home-statline"></div></div></div>
+    </div>
   </section>
 
   <!-- ============ محصولات / گیاهان (دو حالت برنامه — نسخه ۰٫۱۰) ============ -->
@@ -851,7 +975,7 @@ body.web-viewer #webviewer{display:block}
       <input type="text" id="chat-q" placeholder="سؤال کشاورزی خود را بنویسید…" enterkeyhint="send">
       <button class="btn" id="btn-ask">ارسال</button>
     </div>
-    <div class="tiny" style="margin-top:8px">گفتگوها جداگانه ذخیره می‌شوند و با «📂 گفتگوها» می‌توانید پوشه بسازید و چند گفتگو را مدیریت کنید. پاسخ‌ها ابتدا از دانش‌نامه محلی همین دستگاه بازیابی می‌شود؛ اگر پاسخ مطمئنی نبود و شما اجازه دهید، دستیار از منابع اینترنتی (ویکی‌پدیای فارسی) جست‌وجو می‌کند. تازه ۰٫۲۷: با «🧠 مدل پاسخ‌ده» می‌توانید سرویس هوش مصنوعی ثبت‌شده (تنظیمات ← 🤖 سرویس‌های هوش مصنوعی) را انتخاب کنید — پاسخ سرویس هم با مستندات دانش‌نامه همین برنامه ساخته می‌شود. صرفاً راهنمای عمومی است و جایگزین کارشناس نیست.</div>
+    <div class="tiny" style="margin-top:8px">گفتگوها جداگانه ذخیره می‌شوند و با «📂 گفتگوها» می‌توانید پوشه بسازید و چند گفتگو را مدیریت کنید. پاسخ‌ها ابتدا از دانش‌نامه محلی همین دستگاه بازیابی می‌شود؛ اگر پاسخ مطمئنی نبود و شما اجازه دهید، دستیار از منابع اینترنتی (ویکی‌پدیای فارسی) جست‌وجو می‌کند. با «🧠 مدل پاسخ‌ده» می‌توانید سرویس هوش مصنوعی ثبت‌شده (تنظیمات ← 🤖 سرویس‌های هوش مصنوعی) را انتخاب کنید — پاسخ سرویس هم با مستندات دانش‌نامه همین برنامه ساخته می‌شود. صرفاً راهنمای عمومی است و جایگزین کارشناس نیست.</div>
   </section>
 
   <!-- ============ تصویر / برگ ============ -->
@@ -897,7 +1021,7 @@ body.web-viewer #webviewer{display:block}
   <section class="tab" id="tab-log">
     <div class="tab-helpbar"><button class="mact" data-help="log">؟ راهنمای همین بخش</button></div>
     <!-- نگاشت نرم — فاز R1 -->
-    <div class="softbar" id="softbar-log" hidden><span class="sbt"><b>دفتر</b> و <b>هزینه و درآمد</b> از «خانه ← دسترسی سریع»، دکمه (+) یا صفحه «🧰 ابزارها» در دسترس است؛ <b>مکان‌ها و زمین‌ها</b> در «باغ من ← زمین‌ها» هستند (۰٫۳۱).</span><button class="sbx" data-softdismiss="log" title="بستن">✕</button></div>
+    <div class="softbar" id="softbar-log" hidden><span class="sbt"><b>دفتر</b> و <b>هزینه و درآمد</b> از «خانه ← دسترسی سریع»، دکمه (+) یا صفحه «🧰 ابزارها» در دسترس است؛ <b>مکان‌ها و زمین‌ها</b> در «باغ من ← زمین‌ها» هستند.</span><button class="sbx" data-softdismiss="log" title="بستن">✕</button></div>
     <div class="hint">دفتر رویدادها: عملیات واقعی مزرعه (کاشت، کوددهی، سمپاشی، برداشت…) را با تاریخ شمسی ثبت کنید تا تاریخچه کامل اینجا جمع شود. مکان‌ها و زمین‌ها اکنون در «باغ من ← زمین‌ها» هستند.</div>
     <div class="sec-title">📒 دفتر رویدادهای مزرعه</div>
     <div id="log-list"></div>
@@ -1067,7 +1191,7 @@ body.web-viewer #webviewer{display:block}
         <button class="btn sec sm" id="btn-irrig" title="برنامه‌ریزی خودکار آبیاری از پیش‌بینی + مرحله رشد">💧 برنامه آبیاری هفته</button>
         <span class="tiny" style="flex:1;align-self:center">نیاز آبیاری از ET0 پیش‌بینی و Kc مرحله رشد — محاسبه روی دستگاه</span>
       </div>
-      <div class="tiny" style="margin-top:6px">منبع: سرویس‌های رایگان open-meteo و BigDataCloud (بدون کلید) — طول پیش‌بینی تا ۱۶ روز (حد سرویس؛ روزهای دورتر تقریبی‌ترند) و نتایج برای استفاده آفلاین ذخیره می‌شود؛ هشدارهای آفت تحلیل محلی بر پایه الگوهای اقلیمی است نه اعلام رسمی. تازه ۰٫۲۸ «مراقبت هواآگاه»: یادآور آبیاری گیاهانِ محل‌دار پیش از بارانِ پیش‌بینی‌شده، خودکار تا بعد از باران موکول می‌شود و هشدار سرمازدگی گلدان‌ها در زمان‌بندی ثبت می‌شود.</div>
+      <div class="tiny" style="margin-top:6px">منبع: سرویس‌های رایگان open-meteo و BigDataCloud (بدون کلید) — طول پیش‌بینی تا ۱۶ روز (حد سرویس؛ روزهای دورتر تقریبی‌ترند) و نتایج برای استفاده آفلاین ذخیره می‌شود؛ هشدارهای آفت تحلیل محلی بر پایه الگوهای اقلیمی است نه اعلام رسمی. «مراقبت هواآگاه»: یادآور آبیاری گیاهانِ محل‌دار پیش از بارانِ پیش‌بینی‌شده، خودکار تا بعد از باران موکول می‌شود و هشدار سرمازدگی گلدان‌ها در زمان‌بندی ثبت می‌شود.</div>
     </div>
 
     <div class="card" id="sent-analyst-card" style="display:none">
@@ -1156,6 +1280,7 @@ body.web-viewer #webviewer{display:block}
       <button class="atile2" onclick="openIdPlant()"><span class="t-ic">🔍</span><span>شناسایی گیاه<small>از روی عکس، نام گیاه</small></span></button>
       <button class="atile2" id="btn-envq"><span class="t-ic">🎯</span><span>پیشنهاد کاشت<small>۸ سؤال، گیاهان مناسب شما</small></span></button>
       <button class="atile2" id="btn-diag"><span class="t-ic">🩺</span><span>عیاریاب گیاه<small>علامت ← علت و راه‌حل</small></span></button>
+      <button class="atile2" id="btn-soil-open"><span class="t-ic">🪨</span><span>تحلیل خاک<small>با عکس خاک، روی دستگاه</small></span></button>
     </div>
 
     <div class="sec-title">رصد و داده</div>
@@ -1163,6 +1288,7 @@ body.web-viewer #webviewer{display:block}
       <button class="atile2" onclick="go('sat')"><span class="t-ic">🛰</span><span>ماهواره Sentinel<small>NDVI و روند رشد زمین</small></span></button>
       <button class="atile2" onclick="goWx()"><span class="t-ic">☁️</span><span>آب‌وهوا<small>پیش‌بینی ۱۶ روز مکان‌ها</small></span></button>
       <button class="atile2" onclick="goBounds()"><span class="t-ic">🗺</span><span>نقشه و مرز GPS<small>مساحت دقیق زمین</small></span></button>
+      <button class="atile2" onclick="openLayersStudio()"><span class="t-ic">🧩</span><span>لایه‌بندی نقشه<small>لایه‌های رنگی + المان‌ها</small></span></button>
     </div>
 
     <div class="sec-title">محاسبه و برنامه</div>
@@ -1185,200 +1311,8 @@ body.web-viewer #webviewer{display:block}
     <div class="sec-title">❓ پرسش‌های پرتکرار</div>
     <div id="help-faq"></div>
     <div class="tiny" style="margin:10px 2px 4px">در بالای هر بخش هم یک دکمه «؟ راهنمای همین بخش» هست تا بدون ترک صفحه، خلاصه همان بخش را ببینید.</div>
-    <div class="sec-title">🗺 نقشه راه — نسخه‌های ۰٫۱۰ تا ۰٫۱۶ و موارد باقی‌مانده</div>
+    <div class="sec-title">🗺 نقشه راه — کارهای پیش روی برنامه</div>
     <div id="help-roadmap"></div>
-<!-- ============ تازه‌های نسخه‌ها + راهنمای بلند — فاز R4: از تنظیمات به تب راهنما منتقل شد ============ -->
-<!-- طبق موکاپ تأییدشده: «تنظیمات — سبک، بدون دفترچه تغییرات»؛ تاریخچه کامل این‌جاست. -->
-<details class="set-sec" style="background:var(--card)">
-  <summary><span class="sic">🆕</span><span class="stt">تازه‌های نسخه‌ها — تاریخچه کامل ۰٫۱۰ تا ۰٫۳۳</span></summary>
-  <div class="sec-body">
-    <div class="tiny" style="line-height:2;color:var(--mut)">خلاصه هر نسخه را این‌جا ببینید؛ آخرین تغییرات در «راهنمای جامع» و پوشه بسته نصبی هم آمده است.</div>
-    <div class="divider"></div>
-    <h4 style="font-size:13.5px">🆕 تازه‌های نسخه ۰٫۳۳ — فاز R4 (پرو و پالایش — فاز ۱ درآمدزایی)</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>💎 بارش حرفه‌ای:</b> فعال‌سازی آفلاین با «کد فعال‌سازی» (HMAC-SHA256 + قید سریال دستگاه — بدون سرور و بدون اینترنت)؛ صفحه حرفه‌ای با سریال دستگاه و کپی، ورود کد، وضعیت، خاموش‌کردن با تأیید و مسیر انتقال لایسنس هنگام تغییر گوشی؛ قالب پیام خرید آماده + ارسال با اشتراک گوشی؛ فعال‌سازی داخل پشتیبان JSON هم می‌آید.<br>
-      • <b>⚙️ تنظیمات پنج‌بخشی مینیمال:</b> «باغ و مزرعه من» (کارت خلاصه + سوئیچ مزرعه) · «ظاهر و نمایش» · «داده‌ها» · «هوش مصنوعی» · «درباره بارش» — «تازه‌های نسخه‌ها» از تنظیمات به همین تب راهنما منتقل شد.<br>
-      • <b>؟ پالایش متن‌های آموزشی:</b> توضیح‌های بلند پشت دکمه «؟» زمینه‌ای هر ردیف تنظیمات رفتند تا صفحه سبک بماند.<br>
-      • <b>🎨 ظاهر و نمایش:</b> تم سه‌حالته (سیستمی/روشن/تیره) + کلید «اعداد فارسی» + یکدست‌سازی رنگ‌های حالت شب با توکن‌های تم + آیکون خطی سربرگ بخش‌ها.<br>
-      • <b>🔒 هیچ قابلیتی حذف نشده:</b> همه مسیرهای قبلی حفظ شدند؛ دروازه «۱ مزرعه رایگان» و صفحه حرفه‌ای از این نسخه به موتور کد واقعی وصل است (فعال‌سازی آزمایشی دیباگ سر جای خودش مانده).
-    </div>
-    <div class="divider"></div>
-    <h4 style="font-size:13.5px">🆕 تازه‌های نسخه‌های ۰٫۳۰ تا ۰٫۳۲ — بازطراحی مینیمال</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>۰٫۳۰ — اسکلت ساده:</b> ناوبری ۴ مقصدی «خانه · باغ من · کارها · دستیار» + خانه تازه «امروز» + دکمه (+) سراسری با شیت ثبت سریع + نگاشت نرم تب‌های حذف‌شده.<br>
-      • <b>۰٫۳۱ — باغ من یکپارچه:</b> دو زبانه «گیاهان / زمین‌ها» + جست‌وجو و فیلتر گروه + حذف سوئیچ حالت + صفحه جزئیات گیاه/محصول و زمین + انتقال مکان‌ها از دفتر + پشتیبان خودکار پیش از مهاجرت.<br>
-      • <b>۰٫۳۱ — چند مزرعه (پرو-۱۰):</b> چیپ جابه‌جایی مزرعه + مدیریت کامل + جداسازی کامل داده هر مزرعه + دروازه «۱ مزرعه رایگان / نامحدود حرفه‌ای».<br>
-      • <b>۰٫۳۲ — ابزارها + خط زمان کارها:</b> صفحه «ابزارها» با سه دسته (۱۱ کاشی) + «کارها» = زمان‌بندی + یادآور آبیاری + رویدادهای دفتر در یک خط زمان با سه زبانه امروز/هفته/تقویم + تقویم ماه شمسی + گروه عقب‌افتاده‌ها.
-    </div>
-    <div class="divider"></div>
-    <h4 style="font-size:13.5px">🆕 تازه‌های نسخه ۰٫۲۸ — فاز ۳ (داده هوا و مراقبت هوشمند) + فرم ثبت خلوت</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>✨ فرم ثبت گیاه خلوت‌تر (اصلاح-۱۲):</b> پیش‌فرض فقط «کدام گیاه؟» دیده می‌شود؛ دکمه «✨ گزینه‌های بیشتر (ویژه)» نام دلخواه، محل، تاریخ، تعداد گلدان و تنظیم آبیاری دستی را باز می‌کند — انتخاب شما ذخیره می‌شود و در ویرایش گیاهی که همین فیلدها را دارد، خودکار باز می‌شود.<br>
-      • <b>☔ بارش از حدود ساعت X (توسعه-۱):</b> در جزئیات هر روز آب‌وهوا، «شروع احتمالی بارش از حدود ساعت X» با اوج احتمال ساعتی نشان داده می‌شود (رطوبت و UV جزئیات هر روز هم قبلاً بوده و می‌ماند).<br>
-      • <b>🌦 مراقبت هواآگاه (توسعه-۱۰):</b> اگر برای «محل» گیاه‌ها پیش‌بینی بارش (≥۳mm در ۳ روز آینده) باشد، یادآورهای آبیاری خودکار تا بعد از باران موکول می‌شوند و برای شب‌های سرد (حداقل ≤۲°) هشدار «🥶 سرمازدگی گلدان‌ها» در زمان‌بندی ثبت می‌شود.<br>
-      • <b>🧮 محاسبه‌گر آب و کود (توسعه-۱۳):</b> در تب گیاهان ← «🧰 امکانات بیشتر» — حجم آب هر آبیاری و دوز کود بر اساس حجم گلدان (یا قطر و ارتفاع)، نوع گیاه، فصل و نوع کود.<br>
-    </div>
-    <h4 style="font-size:13.5px">🆕 تازه‌های نسخه ۰٫۲۶</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>🧭 راهنمای خطی انتخاب حالت:</b> بالای دو دکمه «کشاورزی/باغبانی خانگی» دو برچسب کوچک با آیکن و خطِ اشاره‌گر اضافه شد — «🚜 زمین و مزرعه دارم» و «🪴 گلدان و گیاه خانه»؛ انتخاب فعلی هایلایت می‌شود و با لمس هر برچسب همان حالت انتخاب می‌شود.<br>
-      • <b>🔄 بروزرسانی خودکار نسخه:</b> دیگر با تغییر فایل‌ها در مخزن، برنامه در نسخه قدیمیِ کش‌شده نمی‌ماند — فایل version.json کنار برنامه مقایسه می‌شود، نوار «نسخه جدید آماده است» می‌آید و با لمس شما کش پاک و نسخه تازه بارگذاری می‌شود؛ دکمه دستی هم در تنظیمات است.<br>
-      • <b>📅 رفع نمایش تاریخ:</b> در فرم ثبت گیاه خانگی، فیلد «تعداد گلدان» باریک‌تر شد تا «شروع نگهداری» کامل دیده شود.<br>
-      • <b>🎯 شروع فاز ۲ — تب تصویر و شناسایی:</b> سقف عکس شناسایی به ۱۰ رسید + دکمه «🗑 حذف همه» + نوار پیشرفت «تحلیل عکس ۳ از ۱۰» + دکمه پررنگ شناسایی + کادر «ناحیه هدف» روی عکس تب تصویر (فقط ناحیه انتخابی تحلیل می‌شود).<br>
-    </div>
-    <h4 style="font-size:13.5px">🆕 تازه‌های نسخه ۰٫۲۵</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>🧭 راهنمای انتخاب حالت:</b> در تب «محصولات»، بالای دو دکمه «کشاورزی/باغبانی خانگی» کارت راهنمای کوتاهی اضافه شد که تفاوت دو حالت را در چند خط می‌گوید («زمین دارم یا گلدان؟») — بستن دائمی با «متوجه شدم» و بازکردن دوباره با «🧭 راهنمای انتخاب حالت».<br>
-      • <b>🪴 ساده‌سازی افزودن گیاه:</b> دکمه بزرگ «＋ افزودن گیاه جدید» بالای تب؛ ابزارهای کم‌استفاده در بخش بازشدنی «🧰 امکانات بیشتر (مثل یک باغبان / حرفه‌ای)»؛ فرم افزودن به دو گام ساده «۱ · کدام گیاه؟» و «۲ · کجا و چه‌جور؟» تقسیم شد و تنظیمات حرفه‌ای (فاصله آبیاری دستی و یادداشت) در یک بخش بازشدنی جمع شد.<br>
-      • <b>🛰 ساده‌سازی تب ماهواره:</b> تصویر دستی، حد ابر، فیلتر گروه، بازه دلخواه، منحنی رشد و مقایسه چند مکان در بخش‌های بازشدنی «پیشرفته» جمع شدند؛ کار روزمره فقط مکان + بازه + جست‌وجو است.<br>
-      • <b>🌱 چهار گیاه جدید:</b> پونه (خانه/گلخانه)، یونجه، شبدر و چای (باغبانی) با کارت نگهداری کامل و یادآورهای خودکار — گیاه‌نامه به ۱۳۰ گیاه رسید.<br>
-    </div>
-    <h4 style="font-size:13.5px">🆕 تازه‌های نسخه ۰٫۲۴</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>🛠 حالت دیباگ:</b> ۳ ضربه پشت‌سرهم روی «بارش ۰٫۲۴» (همین بالا) پنل عیب‌یابی را باز می‌کند: کارت وضعیت دستگاه (اجازه اعلان، سرویس‌ورکر، حالت نصب، حافظه)، دکمه «آزمون اعلان»، ثبت خودکار خطاها و رویدادها و خروجی فایل لاگ برای ارسال — برای ریشه‌یابی دقیق مشکل اعلان‌ها.<br>
-      • <b>🖼 فشرده‌سازی خودکار عکس:</b> عکس‌های تب «تصویر» پیش از تحلیل و پیش‌نمایش روی دستگاه به حداکثر ۱۲۸۰ پیکسل فشرده می‌شوند؛ سرعت بیشتر، حافظه کمتر و رفتار بهتر در اینترنت ضعیف.<br>
-      • <b>📷 رفع باگ مودال شناسایی:</b> با افزودن چند عکس، دکمه بستن و تب‌های پایین از دید خارج نمی‌شوند — ارتفاع ثابت پیش‌نمایش دوربین، نوار بندانگشتی با اسکرول افقی و اسکرول داخلی ناحیه نتیجه.<br>
-    </div>
-    <div class="divider"></div>
-    <h4 style="font-size:13.5px">🆕 تازه‌های نسخه ۰٫۲۲</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>📊 رفع کامل باگ «نمودار مقایسه فقط یک منحنی»:</b> حتی بعد از اصلاح قبلی، اگر منحنی دو نقطه به هر دلیل نزدیک هم بود (مثلاً دو مزرعه با تقویم رشد یکسان)، منحنی دوم دقیقاً روی منحنی اول می‌نشست و انگار فقط یک منحنی رسم شده است. حالا هم‌پوشانی با «فاصله برحسب پیکسل» سنجیده می‌شود و در این حالت منحنی دوم خودکار کمی پایین‌تر و با خط‌چین رسم می‌شود تا هر دو همیشه دیده باشند؛ راهنما و خلاصه زیر نمودار هم «اختلاف میانگین دو منحنی» و «میانگین شاخص هر نقطه» را نشان می‌دهد تا تفاوت/یکسانی دو نقطه عددی و شفاف باشد.<br>
-      • <b>📊 رفع باگ «تاریخ‌های دو سر محور نمودار مقایسه»:</b> به‌خاطر یک خطای تایپی در کد (ردن خودِ نقطه به‌جای تاریخش به تابع تبدیل)، هر دو برچسب ابتدا و انتهای محور، تاریخِ اولین صحنه را نشان می‌دادند (مثلاً «شهریور ۱۵» در دو طرف). حالا برچسب راست قدیمی‌ترین و برچسب چپ جدیدترین تاریخ واقعی منحنی‌ها است.<br>
-      • <b>📷 اصلاح تصاویر دانشنامه (دور سوم):</b> ۱۲ تصویر اشتباه در ۸ گیاه (برگ بیدی، انجیر لیره، ساکولنت‌ها، اسپاتی‌فیلوم، آگلونما، عشق‌باز، سرخس بوستونی و هویا) با عکس درست همان گیاه برای بخش‌های «تکثیر»، «نشانه‌های آفت/بیماری» و «نمای دیگر» جایگزین شد؛ بانک مرجع شناسایی تصویری هم با همین عکس‌های تازه بازسازی شد.<br>
-    </div>
-<div class="divider"></div>
-    <h4 style="font-size:13.5px">🆕 تازه‌های نسخه ۰٫۲۱</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>📊 رفع باگ «نمودار مقایسه روند چند نقطه»:</b> شاخص پوشش قبلاً از میانگین کل کاشی ماهواره‌ای (حدود ۱۰۰×۱۰۰ کیلومتر) محاسبه می‌شد؛ برای دو نقطه نزدیک، صحنه‌ها یکی و میانگین‌ها تقریباً برابر بود و منحنی دوم دقیقاً روی منحنی اول می‌نشست — انگار فقط نقطه آخر رسم شده. حالا شاخص هر نقطه از «پنجره محلی» حدود ۶٪ اطراف جای واقعی همان نقطه محاسبه می‌شود: اول از رندر دقیق ژئومرجع TiTiler (با کش آفلاین)، بعد پیش‌نمایش رسمی با نگاشت UTM و در نبود آن‌ها میانگین کل کاشی؛ اگر دو منحنی باز هم یکسان شد، دومی با خط‌چین رسم می‌شود تا هر دو دیده شوند. «منحنی رشد صحنه‌ها» هم از همین پنجره محلی استفاده می‌کند (شاخص مزرعه شما، نه میانگین کل کاشی). + تلاش دوباره خودکار برای نقاطی که صحنه قابل‌تحلیل کافی نگرفتند.<br>
-      • <b>🖼 رفع باگ «گرفتن عکس»:</b> پس از اصلاح قبلی، دکمه «📱 گرفتن عکس» در گوشی‌هایی که دوربین زنده‌شان در دسترس نیست، گالری باز می‌کرد (ورودی مشترک با گالری). حالا دو ورودی جدا داریم: دوربین با صفت capture (باز کردن دوربین سیستم گوشی) فقط برای «گرفتن عکس» و ورودی بدون capture فقط برای «از گالری» — همین اصلاح در مودال «شناسایی گیاه با عکس» هم انجام شد.<br>
-    </div>
-<div class="divider"></div>
-    <h4 style="font-size:13.5px">🆕 تازه‌های نسخه ۰٫۲۰</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>🎯 نقطه GPS دقیق روی تصویر ماهواره:</b> پیش‌نمایش رسمی Sentinel در فریم مداری با چرخش و حاشیه سفید است و جای نقطه روی آن تقریبی می‌افتد؛ در این نسخه، پس از نمایش پیش‌نمایش، «رندر ژئومرجع» صحنه (شمال‌به‌بالا، از باندهای رسمی B04/B03/B02) نیز دریافت و جایگزین می‌شود و نقطه GPS 🎯 و مرز برداری مکان 🟩 با نگاشت UTM کاشی، دقیقاً سر جای خودشان روی تصویر می‌افتند — رسم روی پیکسل‌های تصویر است، پس با زوم و pan هیچ تداخلی ندارد؛ رندر برای استفاده آفلاین هم ذخیره می‌شود و اگر پیش‌نمایش رسمی نیامد، مستقیماً همین رندر نمایش داده می‌شود.<br>
-      • <b>🛰 عنوان‌بندی «کشاورزی» در ماهواره:</b> کارت «ثبت تصویر ماهواره‌ای کشاورزی» با توضیح کاربرد پایش کشاورزی؛ برچسب‌های «قطعه/محصول کشاورزی» در هر دو بخش ثبت تصویر و تحلیل صحنه.<br>
-      • <b>🪴 برنامه نگهداری کامل گل‌ها:</b> برای همه ۱۲۶ گیاه خانگی، برنامه «آبدهی + هرس + کوددهی + تعویض خاک و گلدان» کامل شد — گیاهانی که کار ثابت برای یک نوع نگهداری نداشتند، «یادآور خودکار مکمل» می‌گیرند؛ یادآورها تا ۲۰۰ روز جلوتر ساخته می‌شوند و اگر در این بازه رخدادی نباشد، نزدیک‌ترین رخداد بعدی حتماً در زمان‌بندی می‌آید (برنامه هیچ‌وقت خالی نمی‌ماند)؛ برچسب کار تعویض گلدان به «تعویض خاک و گلدان» تغییر کرد و کارت نگهداری هر گیاه، برنامه کامل را نشان می‌دهد.<br>
-      • <b>📅 دسته‌بندی و جست‌وجو در زمان‌بندی:</b> کادر جست‌وجوی زنده (نام گیاه/محصول، عنوان کار یا توضیح) + چیپ‌های دسته گیاهان: گل آپارتمانی، سبزی و صیفی گلدانی، درخت و میوه باغچه، محصولات زراعی، باغ‌های میوه و کارهای عمومی — با تعداد کارهای هر دسته؛ یافتن برنامه هر گیاه حالا چند ثانیه کار است.<br>
-      • <b>🏷 بخش «مدیریت گروه‌ها»:</b> دیگر پنهان نیست — در تب دفتر، بخش همیشه‌باز با توضیح کامل «گروه چیست و کجاها اثر دارد» (فیلتر مکان‌ها، آب‌وهوا، ماهواره و محل گیاهان خانگی)، تعداد مکان و گیاه هر گروه، تغییر نام و حذف با اطمینان از حفظ مکان‌ها.<br>
-      • <b>🖼 رفع باگ «از گالری»:</b> در تب تصویر، دکمه «🖼️ از گالری» حالا گالری واقعی گوشی را باز می‌کند (قبلاً به‌خاطر صفت capture همیشه دوربین باز می‌شد)؛ دکمه «📱 گرفتن عکس» همچنان دوربین است.<br>
-      • <b>🌱 سه گیاه تازه — قارچ، گوجه گیلاسی، بلوبری:</b> در بخش کشاورزی (پریست کامل با مراحل رشد، آبیاری، تغذیه و سم‌پیشگیری) و در گیاهان خانگی (قارچ کیت گلدانی و بلوبری گلدانی با خاک اسیدی)؛ همه با برنامه نگهداری کامل و کارت تخصصی + افزودن به دانشنامه مصور (۱۴۰ گیاه و محصول، با عکس واقعی برای هر ۴ اسلاید قارچ و بلوبری) و ۴ مقاله تخصصی تازه برای دستیار.<br>
-    </div>
-<div class="divider"></div>
-    <h4 style="font-size:13.5px">🆕 تازه‌های نسخه ۰٫۱۹</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>📍 نقطه GPS و مرز مکان روی تصویر ماهواره:</b> پس از انتخاب هر صحنه Sentinel، جای دقیق مکان شما با نشانگر 🎯 روی تصویر مشخص می‌شود — ابتدا روی پیش‌نمایش رسمی (تقریبی) و بلافاصله بعد از رسیدن «رندر ژئومرجع»، به‌صورت دقیق و شمال‌به‌بالا بازنقشه می‌شود (نگاشت UTM کاشی از هندسه صحنه)؛ اگر با «🧭 مرز» چندضلعی مکان را ثبت کرده باشید، همان بردار هم با پرکننده سبز و رأس‌های شماره‌دار روی تصویر رسم می‌شود — رسم روی پیکسل‌های تصویر است، پس با زوم و جابه‌جایی (pan) هیچ تداخلی ندارد و با تغییر «قطعه/محصول کشاورزی مرتبط» نشانگر جابه‌جا می‌شود.<br>
-      • <b>📶 حالت آفلاین کامل‌تر ماهواره:</b> فهرست صحنه‌های هر مختصات پس از هر جست‌وجوی موفق ذخیره می‌شود؛ در قطعی اینترنت نزدیک‌ترین فهرست ذخیره‌شده خودکار نمایش داده می‌شود (با بنر صریح «نسخه آفلاین») و پیش‌نمایش هر صحنه هم بعد از یک بار دیدن/پیش‌دریافت تدریجی (تا ۱۲ صحنه در پس‌زمینه) در حافظه می‌ماند — تحلیل رنگی و ثبت روند از کش هم کار می‌کند؛ آمار حافظه در تنظیمات «پیش‌نمایش صحنه» و «فهرست آفلاین» را جدا نشان می‌دهد.<br>
-      • <b>⏰ یادآور سیستم‌عاملی زمان‌بندی‌شده:</b> اعلان واقعی گوشی از سرویس‌کار در «ساعت سرِسید» قابل‌تنظیم (پیش‌فرض ۸ صبح) برای کارهای امروز/فردا/عقب‌افتاده — حتی وقتی اپ در پس‌زمینه است؛ پس از نصب APK بیدارسازی دوره‌ای روزانه (Periodic Background Sync) هم فعال می‌شود تا خلاصه کارها حتی بدون باز کردن اپ بیاید؛ دکمه «آزمایش» در تنظیمات برای بررسی واقعی اعلان.<br>
-      • <b>🧠 مدل عمیق‌تر تشخیص علائم برگ:</b> از تحلیل رنگی ساده به مدل چندلایه روی دستگاه ارتقا یافت — لایه ریخت‌شناسی جدید (برچسب‌گذاری اجزای هم‌بند): تعداد/اندازه/پراکندگی لکه‌ها، حفره‌های جونده، لکه‌های سفید جداشده از پس‌زمینه، الگوی بین‌رگی (کمبود آهن/منیزیم)، سوختگی حاشیه در برابر مرکز و نقطه‌چین کنه؛ لایه استنتاج، ۱۱ فرضیه (قارچی، بلایت، سفیدک، کمبودها، شوری، جونده، کنه، غرقابی، سالم…) را امتیاز می‌دهد و سه فرضیه برتر با درصد و شواهد عددی نمایش می‌شود.<br>
-      • <b>🔧 رفع باگ فوکوس مودال افزودن گیاه:</b> تایپ اولین حرف در «جستجوی سریع گیاه» دیگر فوکوس را به «نام گیاه دلخواه» نمی‌برد — فوکوس فقط پس از انتخاب واقعی گیاه از فهرست منتقل می‌شود (گیاه دلخواه ← کادر نام دلخواه، گیاه فهرستی ← کادر نام گیاه) و در حین جست‌وجو، انتخاب روی اولین نتیجه می‌ماند.<br>
-    </div>
-    <div class="divider"></div>
-    <h4 style="font-size:13.5px">🆕 تازه‌های نسخه ۰٫۱۸</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>📷 موتور تازه شناسایی تصویری (دقیق‌تر و سبک‌تر):</b> عکس شما حالا با «بانک عکس‌های مرجع» گیاه‌نامه مقایسه می‌شود (بازیابی تصویر↔تصویر با DINOv2-small؛ ~۵۲۰ بردار مرجع برای ۱۳۴ گیاه). در مجموعه آزمون، قرارگیری گیاه درست در «گزینه‌های بعدی» (سه گزینه اول) از ۵۸٪ به ۶۹٪ رسید و حجم مدل دانلودی از ~۹۰MB به ~۲۲MB کاهش یافت؛ اگر فاصله دو گزینه اول کم باشد، باز هم صادقانه «مطمئن نیستم» می‌گوید و فهرست گزینه‌ها را نشان می‌دهد.<br>
-      • <b>🖼 دور دوم پاک‌سازی تصاویر دانشنامه:</b> ۹ عکس دیگر با بازبینی چشمی جایگزین شد (فیلودندرون با برگ قلبی درست، گردو بدون واترمارک، لیلیوم، هویا، کیوی، کریسمس کاکتوس، دانه مروارید، زنجیره‌قلب، درختچه گردو) و ۱۱ عکس تکراری که میان دو گونه مشابه مشترک مانده بود حذف شد.<br>
-      • <b>🔄 فهرست مرورگرهای متصل در همگام‌سازی:</b> در پنجره «همگام‌سازی دو دستگاه» لیست اتصال‌ها دیده می‌شود — نام دستگاه/مرورگر هر طرف، ساعت اتصال، وضعیت تبادل داده — و دکمه «✕ قطع» کنار هر ردیف و «🔌 قطع ارتباط» برای کل اتصال؛ در هر لحظه.<br>
-    </div>
-    <div class="divider"></div>
-    <h4 style="font-size:13.5px">🆕 تازه‌های نسخه ۰٫۱۷</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>📷 شناسایی گیاه با عکس — بازطراحی برای دقت:</b> بردارهای متنی ~۷۵۰ توصیف انگلیسی ۱۲۳ گیاه (ظاهر، برگ، گل، میوه…) از پیش محاسبه و داخل برنامه قرار گرفته؛ در اجرا فقط انکدر تصویر CLIP (~۹۰MB) دانلود می‌شود، عکس با کادر میانی و کل قاب هر دو سنجیده می‌شود، درصد اطمینان با نرم‌سازی درست محاسبه می‌شود و اگر فاصله گزینه‌ها کم باشد صادقانه «مطمئن نیستم» می‌گوید. مهم‌تر: ۲۹ گیاه (گردو، بادام، هلو، بادمجان، سبزی‌های خوراکی و…) که برچسب انگلیسی نداشتند و هرگز شناخته نمی‌شدند، اکنون در فهرست شناسایی‌اند.<br>
-      • <b>🖼 پاک‌سازی تصاویر دانشنامه:</b> همه ۵۳۵ عکس دانشنامه با مدل تصویری و بازبینی چشمی کنترل شد و ۶۴ عکس اشتباه جایگزین شد: عکس‌های نامرتبط (عکس مدیران، بندانگشتی ویدیو با صورت انسان)، عکس گیاه اشتباه (مثل کالادیوم به‌جای رز مینیاتوری، مونسترا به‌جای هاورتزیا) و عکس‌های واترمارک‌دار — برای گردو، فیلودندرون، کنتیا، کروتون، رز مینیاتوری و ده‌ها گیاه دیگر.<br>
-      • <b>🖥 دکمه سریع «پایش در مرورگر»:</b> در تنظیمات، دکمه «رفتن به حالت پایش وب» همین دستگاه را بدون تایپ حتی یک حرف به داشبورد پایش می‌برد تا کد گوشی را اسکن کند.<br>
-      • <b>🔌 مدیریت اتصال‌ها:</b> فهرست مرورگرها/دستگاه‌های متصل با وضعیت زنده (پایش وب و همگام‌سازی) و دکمه «قطع» برای هر جلسه و «قطع همه» — در هر لحظه.<br>
-      • <b>💰 سناریوهای «هزینه و درآمد»:</b> چهار سناریوی عملی جدید در راهنمای جامع: کشت برنج، گوجه‌گیلاسی، بلوبری و پرورش قارچ — با جدول هزینه، درآمد، سود و نقطه سربه‌سر.<br>
-    </div>
-    <div class="divider"></div>
-    <h4 style="font-size:13.5px">🆕 تازه‌های نسخه ۰٫۱۶</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>✍️ ویرایش دوطرفه پایش وب (اختیاری):</b> هنگام «پایش در مرورگر» می‌توانید اجازه دهید مرورگر هم بنویسد: یادآورها را «✔ انجام شد» بزند و کار انجام‌شده (آبیاری، کوددهی، هرس، تعویض گلدان، سمپاشی، برداشت و کار دیگر) با یادداشت از مرورگر ثبت کند — هر تغییر بلافاصله روی گوشی ذخیره و یادآور بعدی آبیاری خودکار جلو می‌رود. اگر فعال نکنید، مرورگر فقط پایش است.<br>
-      • <b>🖥 داشبورد مرورگر کامل‌تر:</b> منحنی رشد هر گیاه و نمودار روند شاخص ماهواره (VARI، تا ۱۲ پایش آخر) در داشبورد مرورگر نمایش داده می‌شود — با همان موتور نمودار برنامه و چیدمان راست‌به‌چپ.<br>
-      • <b>🌐 اتصال چند مرورگر هم‌زمان:</b> پس از اتصال اول، دکمه «＋ اتصال مرورگر دیگر» جلسه‌های مستقل جدید می‌سازد؛ همه مرورگرها داده کامل می‌بینند و تغییر هر مرورگر بلافاصله در بقیه تازه‌سازی می‌شود.<br>
-      • <b>🔄 همگام‌سازی دو دستگاه (بدون سرور):</b> از تنظیمات — داده کامل دو گوشی/تبلت با کانال WebRTC مستقیم تبادل و <b>ادغام</b> می‌شود: رکوردهای جدید اضافه، مشترک‌ها با نسخه تازه‌تر به‌روز، گفتگوها و نقاط دلخواه ادغام؛ پیش از ذخیره، خلاصه ادغام را تأیید می‌کنید و هیچ داده‌ای حذف نمی‌شود.<br>
-      • <b>🤖 رفع فرمت پاسخ دستیار:</b> عبارت‌های HTML مثل &lt;br&gt; و &lt;/b&gt; که گاهی در پاسخ دیده می‌شد حذف/تبدیل به خط جدید می‌شوند؛ برچسب ابتدای هر خط گلوله‌ای (نور، آبیاری، دما…) هم خودکار پررنگ نمایش داده می‌شود — متن کپی و ویرایش هم همیشه تمیز می‌ماند.<br>
-      • <b>📷 دانشنامه گیاهان با عکس:</b> نسخه جدید دانشنامه PDF برای هر گیاه عکس واقعی دارد: دو نمای ظاهر، نشانه‌های آفت/بیماری/تنش و تصویر تکثیر/قلمه/نشا در کنار راهنمای تکثیر همان گیاه.
-    </div>
-    <div class="divider"></div>
-    <h4 style="font-size:13.5px">🆕 تازه‌های نسخه ۰٫۱۵</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>🔍 جست‌وجوی زنده گیاه:</b> در فرم «افزودن گیاه» و «گیاه‌نامه» کادر جست‌وجو اضافه شد؛ با نام یا نام‌های جایگزین فارسی (لیراتا، لکی، برگ بیدی، زبانه مار، گل ناز…) در لحظه فیلتر می‌شود.<br>
-      • <b>📚 گیاه‌نامه ۱۲۶ گیاهی:</b> ۲۱ گیاه آپارتمانی جدید: فیکوس لیراتا (انجیر لیره — با نام جدید و قابل‌جست‌وجو)، بامبو خوشبخت (لکی)، دراسنا مارژیناتا، پرنده بهشتی، بروملیا، کلادیوم، آسپلنیوم، آسپاراگوس، کولئوس، داوودی، همیشه‌بهار، تاج مسیح، یاس، کاج نوروزی، پامچال، لاله، سوسن، نرگس، آکالیفا، سیسوس، برگ گندمی و ایکسورا.<br>
-      • <b>🌱 گیاه دلخواه:</b> اگر گیاهتان در فهرست نیست، با «🌱 گیاه دلخواه — ثبت دستی» نام و نام علمی‌اش را بنویسید؛ یادآور آبیاری می‌سازد و در جزئیات گیاه، دکمه «🤖 تحلیل با دستیار» راهنمای نگهداری همان گیاه را از دانش آفلاین و در صورت اجازه از اینترنت می‌آورد.<br>
-      • <b>📷 شناسایی گیاه با عکس:</b> عکس بگیرید یا از آرشیو بدهید؛ مدل تصویری CLIP (دانلود یک‌باری، پردازش کامل روی دستگاه) عکس را با گیاه‌نامه مقایسه و با درصد اطمینان پیشنهاد ثبت می‌دهد؛ در نبود مدل، تحلیل رنگی سلامت برگ آفلاین اجرا می‌شود.<br>
-      • <b>🤖 رفع باگ دستیار:</b> دستیار حالا نام گیاه را در سؤال می‌شناسد (گیاه‌نامه، نام‌های جایگزین، گیاهان دلخواه شما و درختان/درختچه‌های رایج مثل عرعر، گز، سرو، چنار…) و پاسخ ساختاریافته مبتنی بر کارت نگهداری می‌دهد؛ در جست‌وجوی اینترنتی، «کف مرتبط‌بودن» گذاشته شد تا دیگر نتایج بی‌ربط با درصد پایین نشان داده نشود — اگر نتیجه مرتبطی نباشد، صادقانه می‌گوید پیدانکردم.<br>
-      • <b>🗺 درختی «عرعر»:</b> راهنمای مراقبت و روش درست خشک‌کردن/کنترل درخت عرعر (Ailanthus) و ۱۳ درخت/درختچه/گل رایج دیگر به دانش آفلاین دستیار اضافه شد.
-    </div>
-    <div class="divider"></div>
-    <h4 style="font-size:13.5px">🆕 تازه‌های نسخه ۰٫۱۴ — «بارش»</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>🏷 نام برنامه «بارش» شد:</b> «بارش؛ دانش، به وسعت باران» — هم پدیده زمین کشاورزی، هم فروریختن دانش ماهواره و داده روی دستگاه شما. نام در عنوان، PWA، گزارش‌ها و بسته نصبی به‌روز شد.<br>
-      • <b>📍 «قطعه» زمین/باغ به «مکان» تغییر نام داد:</b> مکان = زمین کشاورزی، باغ، گلخانه یا هر مکان ثبت‌شده با GPS؛ «قطعه» فقط برای بخشی از زمین (مثل «قطعه شمالی» به عنوان نام محصول) می‌ماند — حذف ابهام دو معنایی.<br>
-      • <b>✋ درگ نقطه GPS:</b> در نقشه، علاوه بر ضربه، می‌توانید پین را با انگشت بکشید تا نقطه دقیق شود؛ کشیدن پین جابه‌جایی نقشه نیست و نقشه ثابت می‌ماند.<br>
-      • <b>📤 هم‌رسانی نقطه:</b> هر نقطه انتخابی را به‌صورت مختصات و لینک گوگل‌مپ با اشتراک گوشی بفرستید، کپی کنید یا به‌صورت پیامک بدهید.<br>
-      • <b>🔧 رفع قطعی «لایه باندی مادون قرمز»:</b> سرویس جایگزین TiTiler به‌خاطر نام مجموعه هاردکد‌شده (sentinel-2-l2a) همیشه 404 می‌داد؛ حالا مجموعه واقعی صحنه (sentinel-2-c1-l2a) استفاده و در صورت لزوم هر دو مجموعه آزموده می‌شود.<br>
-      • <b>📚 دستیار با منابع گوناگون:</b> جست‌وجوی اینترنتی دیگر فقط ویکی‌پدیای فارسی نیست — ویکی‌پدیای انگلیسی و مقالات علمی (Semantic Scholar / OpenAlex) هم پرسیده می‌شوند و هر پاسخ با <b>درصد مرتبط‌بودن</b> از بالا به پایین مرتب می‌شود.<br>
-      • <b>📕 راهنمای جامع + دانشنامه:</b> سند راهبردی «بارش» (مرجع کامل ماژول‌ها، منابع اطلاعاتی و سناریوهای عملی) و دانشنامه تخصصی-عمومی ۱۱۴ گیاه، هر دو PDF کنار برنامه قرار گرفت و با هر نسخه به‌روز می‌شود.
-    </div>
-    <div class="divider"></div>
-    <h4 style="font-size:13.5px">🆕 تازه‌های نسخه ۰٫۱۳</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>🌐 نسخه وب با QR (بدون سرور):</b> از تنظیمات یا خانه — گوشی «کد اتصال» را به‌صورت QR می‌دهد؛ مرورگر کامپیوتر همان فایل را با <b>#web-view</b> باز می‌کند و داده‌های شما مستقیم و رمزنگاری‌شده (WebRTC) از گوشی به مرورگر می‌آید؛ داشبورد پایش با کارهای نزدیک، محصولات، مالی، پایش ماهواره و گیاهان + چاپ و خروجی JSON.<br>
-      • <b>🧪 رفع خطای «لایه باندی مادون قرمز»:</b> علت، شناسه نادرست صحنه (404) بود؛ حالا شناسه واقعی صحنه از جست‌وجوی STAC resolve می‌شود، سرویس جایگزین منبع‌باز TiTiler هم اضافه شد و علت دقیق هر خطا به فارسی نمایش داده می‌شود.<br>
-      • <b>💾 حافظه آفلاین نقشه و تصاویر ماهواره:</b> کاشی‌های نقشه (همه منابع) و لایه‌های NDVI/NIR/RGB پس از یک بار دیدن، در IndexedDB ذخیره می‌شوند و در قطعی اینترنت باز می‌شوند — با پاک‌سازی و آمار در تنظیمات.<br>
-      • <b>📚 گیاه‌نامه ۱۰۳ گیاهی:</b> از ۴۱ به ۱۰۳ گیاه گسترش یافت (مونسترا، هویا، کالاتیا، ارکیده، شمعدانی، آدنیوم، بادمجان و فلفل گلدانی، سبزی‌های خوراکی، بابونه و رزماری، زردآلو، هلو، گیلاس، گردو، پسته و…).<br>
-      • <b>⏳ لودینگ دستیار:</b> هنگام پاسخ‌دهی، دکمه «ارسال» و سؤال متداولِ کلیک‌شده قفل و لودینگ‌دار می‌شوند و نوار پیشرفت تا پایان نمایش پاسخ زیر گفتگو می‌ماند.
-    </div>
-    <div class="divider"></div>
-    <h4 style="font-size:13.5px">تازه‌های نسخه‌های ۰٫۱۰ تا ۰٫۱۲</h4>
-    <div class="tiny" style="line-height:2">
-      • <b>🎯 محیط‌سنجی با درصد سازگاری:</b> پرسش‌نامه پیشنهاد کاشت حالا ۸ سؤال دارد (نور، هدف، وقت، جا، <b>رطوبت</b>، <b>خاک</b>، <b>دما</b>، کودک/حیوان) و هر گیاه «درصد سازگاری» می‌گیرد.<br>
-      • <b>📏 ردیابی رشد سبزیجات گلدانی:</b> در جزئیات هر گیاه «ثبت رشد» — ارتفاع با تاریخ شمسی ثبت می‌شود و منحنی رشد با خروجی PNG رسم می‌شود.<br>
-      • <b>📄 کارنامه نگهداری گیاه / گزارش محصول:</b> خلاصه آبیاری‌ها، یادآورها، رویدادها، عکس‌های بررسی، رشد و (برای محصول) هزینه/درآمد و پایش ماهواره — با خروجی PNG.<br>
-      • <b>🧪 NDVI واقعی با باند مادون قرمز:</b> در تحلیل صحنه Sentinel، لایه NDVI واقعی (B08/B04)، رنگ کاذب NIR و رنگ طبیعی از سرویس رایگان Planetary Computer + آمار میانگین/بیشینه/کمینه و تفسیر.<br>
-      • <b>🧭 مرز مکان با GPS:</b> دور ملک پیاده راه بروید یا رأس‌ها را روی نقشه بزنید؛ مساحت تقریبی محاسبه و به‌عنوان مساحت مکان استفاده می‌شود.<br>
-      • <b>💰 هزینه و درآمد:</b> در تب «دفتر» — سود و <b>سود هر هکتار</b> هر محصول آفلاین محاسبه می‌شود.<br>
-      • <b>💧 برنامه آبیاری هفته:</b> در کارت آب‌وهوا — نوبت‌های آبیاری از ET0 پیش‌بینی + Kc مرحله رشد + خاک و روش آبیاری، با ثبت مستقیم در زمان‌بندی.<br>
-      • <b>🧹 تقویم هرس و پاکسازی کامل‌تر:</b> علاوه بر هرس‌ها، کارهای پاکسازی هر ماه هم در تقویم هرس است.<br>
-      • <b>📚 دانش‌نامه باغبانی خانگی:</b> ۲۳ مقاله تازه (آبیاری، نور پنجره‌ها، تعویض گلدان، آفت‌ها، تکثیر، گیاهان سمی، سبزیجات گلدانی و…) — پاسخ آفلاین دستیار به سؤالات گل و گیاه.<br>
-      • <b>📱 بسته نصبی PWA:</b> کنار برنامه، پوشه «pwa-package» با manifest و سرویس‌ورکر و آیکون‌ها و راهنمای فارسی ساخت APK/AAB با PWABuilder آماده شده است.<br>
-      • عیاریاب هم کامل‌تر شد: علامت «برگ چسبنده» و علت «آب کلردار/سخت» اضافه شد.
-    </div>
-    <div class="divider"></div>
-    <h4 style="font-size:13.5px">راهنمای حالت آفلاین</h4>
-    <div class="tiny" style="line-height:2">
-      • این فایل تک‌صفحه‌ای <b>بدون سرور</b> کار می‌کند؛ داده‌ها فقط در حافظه محلی همین مرورگر (localStorage) ذخیره می‌شوند.<br>
-      • برای استفاده روی موبایل: فایل را باز کنید و گزینه «افزودن به صفحه اصلی» را بزنید تا مثل یک اپ اجرا شود.<br>
-      • دستیار به‌صورت پیش‌فرض با جست‌وجوی معنایی سبک (بدون دانلود) کار می‌کند. با فعال‌سازی «مدل پیشرفته»، مدل <b>EmbeddingGemma</b> گوگل (حدود ۱۷۰ تا ۳۰۰ مگابایت، فقط بار اول) دانلود و در حافظه مرورگر کش می‌شود؛ پس از آن تحلیل معنایی دقیق‌تر حتی بدون اینترنت در دسترس است.<br>
-      • اگر پاسخ سؤال در دانش‌نامه محلی نباشد، دستیار با <b>اجازه شما</b> از منابع اینترنتی (ویکی‌پدیای فارسی) جست‌وجو می‌کند؛ انتخاب و رتبه‌بندی متن‌ها با همان مدل هوش مصنوعی روی دستگاه انجام می‌شود.<br>
-      • گفتگوها حالا <b>جداگانه و با پوشه</b> هستند: با «📂 گفتگوها» گفتگوی جدید بسازید، پوشه تعریف کنید، نام/پوشه هر گفتگو را تغییر دهید یا گفتگو را حذف کنید؛ هر پیام (پرامپت یا پاسخ) دکمه‌های «📋 کپی»، «✏️ ویرایش» و «🗑 حذف» دارد و حذف‌ها با تأیید شما انجام می‌شود.<br>
-      • <b>نمایش پرامپت‌ها:</b> در هر تحلیل (دستیار، برگ، ماهواره و هشدارهای آب‌وهوا) یک کادر مخفی «🔍 نمایش پرامپت» هست — با لمس آن، پرامپت/الگوریتم دقیق همان تحلیل نمایش داده می‌شود.<br>
-      • <b>راهنما:</b> تب «راهنما» آموزش کامل همه بخش‌ها را دارد؛ بالای هر بخش هم دکمه «؟ راهنمای همین بخش» هست که خلاصه کار و عملکرد همان بخش را بدون ترک صفحه نشان می‌دهد.<br>
-      • <b>آب‌وهوای مناطق انتخاب‌شده:</b> هر مکان دارای GPS و هر «نقطه دلخواه» یک اسلاید است؛ اسم موقعیت با نام بین‌المللی (درون پرانتز) بالای اسلاید است و با کشیدن انگشت یا ‹ › بین مناطق جابه‌جا می‌شوید؛ «دریافت همه» پیش‌بینی همه را یک‌جا می‌گیرد. طول پیش‌بینی با انتخابگر بالای کارت تا ۱۶ روز (حد سرویس رایگان) تنظیم می‌شود؛ روی هر روز ضربه بزنید تا جزئیات کامل (نمودار دمای ساعتی، بارش، رطوبت، جهت باد، UV، طلوع و غروب) باز شود. نقاط دلخواه با ✏️/🗑 مدیریت می‌شوند و مشخصات مکان‌ها از همین‌جا یا تب «دفتر» قابل ویرایش است.<br>
-      • <b>هشدارهای اجرایی و اعلان:</b> بارش شدید و سیلاب، یخ‌زدگی، باد شدید، گرما، خطر بیماری قارچی و فعالیت آفت (ملخ، کنه، تریپس) به‌صورت درون‌برنامه‌ای و <b>اعلان روی گوشی</b> (با اجازه شما) نمایش داده می‌شود؛ هر هشدار با یک لمس به کار در زمان‌بندی تبدیل می‌شود.<br>
-      • <b>مقایسه روند چند مکان:</b> در تب ماهواره، تا ۴ نقطه (از مکان‌ها یا نقاط دلخواه روی نقشه) ثبت کنید و «رسم مقایسه» همه منحنی‌های رشد را در یک نمودار با راهنمای رنگی نشان می‌دهد؛ نتیجه برای مشاهده آفلاین ذخیره می‌شود.<br>
-      • <b>نقطه پیش‌فرض نقشه:</b> نقشه اول روی موقعیت فعلی شما متمرکز می‌شود؛ اگر GPS فعال/مجاز نباشد، مرکز تهران به‌عنوان پیش‌فرض نمایش داده می‌شود.<br>
-      • بخش <b>Sentinel-2</b> فهرست صحنه‌های واقعی ماهواره‌های Sentinel را از منبع باز (AWS earth-search) برای مختصات شما می‌گیرد؛ بازه جست‌وجو تا <b>۲ سال گذشته</b> (پیش‌فرض‌های ۳۰ روز تا ۲ سال یا «بازه دلخواه» با تاریخ شمسی) و محدودیت نسخه رایگان است.<br>
-      • <b>بزرگ‌نمایی تصاویر:</b> در هر دو تصویر ماهواره با دو انگشت (پینچ) یا دوبار لمس زوم کنید؛ با یک انگشت تصویر را جابه‌جا کنید یا کادر انتخاب بکشید؛ دکمه‌های ＋ − ↺ هم در زیر تصویر است.<br>
-      • <b>نقشه تعاملی رایگان — بدون کلید API:</b> در مودال «مکان جدید»، مودال «نقطه دلخواه» و بخش ماهواره با دکمه 🗺️ یک نقشه کامل باز می‌شود: جابه‌جایی با یک انگشت، بزرگ/کوچک‌نمایی با دو انگشت یا دکمه ＋−، و انتخاب نقطه با ضربه روی زمین؛ مختصات خودکار در محل ثبت می‌شود. منبع پیش‌فرض «نقشه (OpenStreetMap)» است و پنج منبع رایگان دیگر هم هست: تصاویر واضح <b>Esri</b>، موزایش سالانه <b>Sentinel-2 بدون ابر</b> (EOX)، <b>توپوگرافی</b> با خطوط ارتفاع (OpenTopoMap)، نقشه روشن <b>CARTO</b> و <b>منبع دلخواه</b> (قالب کاشی {z}/{x}/{y} — برای منابع ایرانی مثل نشان با کلید در آدرس). اگر کاشی‌های یک منبع باز نشود (تحریم/فیلترینگ)، پیام راهنما می‌آید و با یک لمس منبع دیگری را انتخاب کنید — مناسب زمین‌های بزرگ ۱۶ تا ۲۰ هکتاری.<br>
-      • <b>تحلیل‌های تصویر (روی دستگاه):</b> درصد <b>پوشش سبز مزرعه</b>، <b>نقشه وضعیت رشد</b> (تقسیم مزرعه به نواحی رشد خوب، متوسط و برداشت‌شده/خشک)، <b>تشخیص ناهنجاری</b> سبزینگی و <b>منحنی رشد</b> از مقایسه چند صحنه Sentinel در بازه انتخابی.<br>
-      • در تب <b>دفتر</b>، مکان‌های فیزیکی (زمین کشاورزی، گلخانه، مزرعه) را با موقعیت GPS ثبت کنید؛ سپس در بخش ماهواره فقط نام مکان را از فهرست انتخاب کنید — گزینه اول همیشه «انتخاب دستی» برای وارد کردن مختصات جدید است.<br>
-      • در <b>دفتر رویدادها</b> عملیات واقعی را با تاریخ ثبت کنید؛ اگر در ثبت سمپاشی کارنس را وارد کنید، یادآور «پایان کارنس» خودکار ساخته می‌شود.<br>
-      • <b>یادآورها</b> فقط محلی هستند: کارهای امروز، فردا و عقب‌افتاده به‌صورت اعلان مرورگر (با اجازه شما) و بنر در خانه نمایش داده می‌شوند؛ هیچ سروری در کار نیست.<br>
-      • برای نصب مثل اپ واقعی: در اندروید گزینه «نصب برنامه» و در iOS «افزودن به صفحه اصلی» — راهنمای کامل در دکمه «نصب روی گوشی» همین صفحه.<br>
-      • دوربین فقط در حالت امن (https یا فایل محلی) فعال می‌شود؛ در غیر این‌صورت از گالری استفاده کنید.<br>
-      • محاسبات تصویری (برگ و ماهواره) کاملاً روی دستگاه انجام می‌شود و هیچ عکسی ارسال نمی‌گردد.
-    </div>
-    <div class="divider"></div>
-    <h4 style="font-size:13.5px">🪴 باغبانی خانگی (نسخه ۰٫۱۰ تا ۰٫۱۲)</h4>
-    <div class="tiny" style="line-height:2">
-      • در تنظیمات «حالت برنامه» را می‌توانید روی <b>کشاورزی</b>، <b>باغبانی خانگی</b> یا <b>هر دو</b> بگذارید؛ در حالت خانگی تب محصولات به «گیاهان» تبدیل می‌شود و بخش‌های مزرعه‌ای ماهواره پنهان و فقط آب‌وهوا نمایش داده می‌شود.
-      • <b>گیاه‌نامه:</b> ۱۳۷ گیاه پرکاربرد (گل آپارتمانی، کاکتوس و ساکولنت، سبزی و صیفی و سبزی‌های خوراکی گلدانی، گیاهان دارویی، درخت میوه باغچه) با کارت نگهداری ساده: نور، آبیاری، رطوبت، دما، خاک و گلدان، کوددهی، هرس، سمی بودن و مشکلات رایج — کاملاً آفلاین.
-      • <b>ابزارهای گیاهان (۰٫۱۱ و ۰٫۱۲):</b> «🎯 پیشنهاد کاشت» با ۸ سؤال محیط (نور، هدف، وقت، جا، رطوبت، خاک، دما، کودک/حیوان) با <b>درصد سازگاری</b>؛ «🩺 عیاریاب» با ۱۳ علامت و ۱۶ علت؛ «✂️ تقویم هرس و پاکسازی»؛ «📏 ثبت رشد» با منحنی رشد؛ «📄 کارنامه نگهداری» هر گیاه.
-      • <b>راهنمای شروع:</b> دفعه اول باز شدن برنامه، پنجره خوش‌آمد و انتخاب حالت نمایش داده می‌شود؛ با هر بار بازکردن از تنظیمات (🧭 راهنمای شروع) هم قابل دیدن است. با تغییر حالت هیچ داده‌ای پاک نمی‌شود.
-      • <b>گیاهان من:</b> هر گیاه را با نام دلخواه و «محل» (اتاق/بالکن/حیاط — همان گروه‌بندی مشترک با مکان‌ها) ثبت کنید؛ یادآور آبیاری، کوددهی، هرس و تعویض گلدان آن خودکار در زمان‌بندی ساخته می‌شود و با «ثبت آبیاری» انجام‌شده علامت می‌خورد.
-      • فاصله آبیاری هر گیاه (تابستان/زمستان) قابل تنظیم دستی است؛ فاصله ۰ یعنی در آن فصل یادآور ساخته نمی‌شود (مثل درختان در زمستان بارانی).
-    </div>
-  </div>
-</details>
 
   </section>
 
@@ -1611,7 +1545,7 @@ body.web-viewer #webviewer{display:block}
 <div class="modal" id="modal-set">
   <div class="sheet">
     <div class="hd"><h3>تنظیمات</h3><button class="x" data-close>✕</button></div>
-    <div class="tiny" id="set-appname" style="text-align:center;opacity:.7;padding:1px 0 4px;user-select:none;cursor:pointer">بارش ۰٫۳۳</div>
+    <div class="tiny" id="set-appname" style="text-align:center;opacity:.7;padding:1px 0 4px;user-select:none;cursor:pointer">بارش</div>
 
     <!-- ========== 🌾 باغ و مزرعه من ========== -->
     <details class="set-sec" open>
@@ -1640,6 +1574,9 @@ body.web-viewer #webviewer{display:block}
           </select></div>
         <div class="set-row"><div class="b"><div class="t">🔔 اجازه اعلان‌ها</div><div class="d">وضعیت مجوز اعلان + یک اعلان آزمایشی واقعی</div></div>
           <div style="display:flex;gap:6px"><button class="btn sec sm" id="btn-notify">وضعیت</button><button class="btn sec sm" id="btn-notify-test">آزمایش</button></div></div>
+        <div class="set-row"><div class="b"><div class="t">📌 اعلان ثابت در نوار اطلاع‌رسانی</div><div class="d">کارت همیشگی «بارش» مثل تقویم فارسی — خلاصه کارها و هوا</div></div>
+          <label class="switch"><input type="checkbox" id="sw-sticky"><i></i></label>
+          <details class="set-why"><summary>؟</summary><div class="tiny">یک اعلان بی‌صدا و همیشه‌نمایان در نوار اطلاع‌رسانی گوشی می‌ماند که خلاصه کارهای امروز و وضعیت هوا را نشان می‌دهد و با لمس، برنامه باز می‌شود؛ یادآور بودن برنامه در حافظه دستگاه را هم کمک می‌کند. در iOS اعلان ثابت پشتیبانی نمی‌شود (محدودیت خود iOS).</div></details></div>
 
       </div>
     </details>
@@ -1653,6 +1590,9 @@ body.web-viewer #webviewer{display:block}
           <select id="set-theme" style="width:auto;flex:none;min-width:104px;min-height:38px"><option value="auto">سیستمی</option><option value="light">روشن</option><option value="dark">تیره</option></select></div>
         <div class="set-row"><div class="b"><div class="t">🔢 اعداد فارسی</div><div class="d">نمایش همه اعداد با ارقام فارسی (۰۱۲۳…)</div></div>
           <label class="switch"><input type="checkbox" id="sw-fadigits" checked><i></i></label></div>
+        <div class="set-row"><div class="b"><div class="t">🌤 آب‌وهوای خودکار «موقعیت من»</div><div class="d">آب‌وهوا برای همه کاربرها: با باز شدن برنامه، هوای همین موقعیت خودکار می‌آید</div></div>
+          <label class="switch"><input type="checkbox" id="sw-wxauto"><i></i></label>
+          <details class="set-why"><summary>؟</summary><div class="tiny">اگر اجازه موقعیت بدهید، پیش‌بینی مکان فعلی شما بدون هیچ لمسی در خانه و تب ماهواره نمایش داده می‌شود (هر چند ساعت یک‌بار به‌روز). بدون اجازه موقعیت، آخرین نقطه نقشه یا پیش‌فرض تهران نشان داده می‌شود و مکان‌های ثبت‌شده خودتان همیشه هم در دسترس‌اند.</div></details></div>
         <div class="set-row"><div class="b"><div class="t">💾 حافظه آفلاین نقشه و تصاویر</div><div class="d">کاشی‌های نقشه و لایه‌های NDVI دیده‌شده، برای قطعی اینترنت ذخیره می‌شوند (IndexedDB)</div></div>
           <label class="switch"><input type="checkbox" id="sw-tcache"><i></i></label></div>
         <div class="set-row"><div class="b"><div class="t">🧹 پاک‌سازی حافظه آفلاین</div><div class="d" id="cache-info">آمار حافظه اینجا نمایش داده می‌شود</div></div>
@@ -1707,18 +1647,14 @@ body.web-viewer #webviewer{display:block}
         <div class="set-row"><div class="b"><div class="t">🧭 راهنمای شروع برنامه</div><div class="d">همان پنجره اولین باز شدن: معرفی حالت‌ها و انتخاب مجدد</div></div>
           <button class="btn sec sm" id="btn-wiz-show">نمایش مجدد</button></div>
         <!-- ۰٫۳۰ (فاز R1 — نگاشت نرم): تب «راهنما» از ناوبری اصلی خارج شد؛ مسیر آن از تنظیمات.
-             فاز R4: «تازه‌های نسخه‌ها» و راهنمای بلند به همین تب راهنما منتقل شد. -->
-        <div class="set-row"><div class="b"><div class="t">📖 راهنما و پرسش‌های پرتکرار</div><div class="d">راهنمای کامل بخش‌ها، پرسش‌های رایج، نقشه راه و «تازه‌های نسخه‌ها» — «؟» بالای هر صفحه هم خلاصه همان بخش را می‌دهد</div></div>
+             ۰٫۳۴: «تازه‌های نسخه‌ها» به‌کلی از رابط کاربری حذف شد؛ راهنمای بلند در تب راهنما مانده است. -->
+        <div class="set-row"><div class="b"><div class="t">📖 راهنما و پرسش‌های پرتکرار</div><div class="d">راهنمای کامل بخش‌ها و پرسش‌های رایج — «؟» بالای هر صفحه هم خلاصه همان بخش را می‌دهد</div></div>
           <button class="btn sec sm" id="btn-help-open">باز کردن</button></div>
         <div class="set-row"><div class="b"><div class="t">📲 نصب روی گوشی / تبلت</div><div class="d">اجرای تمام‌صفحه با آیکون مستقل، مثل اپ واقعی</div></div>
           <button class="btn sec sm" id="btn-install">نصب</button></div>
-        <div class="set-row"><div class="b"><div class="t">🔄 بررسی بروزرسانی نسخه</div><div class="d">بررسی version.json مخزن، پاک‌سازی کش و بارگذاری نسخه تازه — خودکار هم بررسی می‌شود</div></div>
-          <button class="btn sec sm" id="btn-upd-check">بررسی</button>
-          <details class="set-why"><summary>؟</summary><div class="tiny">بروزرسانی خودکار: ۴ ثانیه پس از باز شدن، هر ۳۰ دقیقه و با بازگشت به برنامه. اگر نسخه تازه‌ای منتشر شده باشد نوار «🔄 نسخه جدید آماده است» می‌آید و با لمس شما کش پاک و نسخه تازه بارگذاری می‌شود. در حالت باز کردن مستقیم فایل، بروزرسانی یعنی جایگزینی فایل جدید.</div></details></div>
-
         <!-- 🔑 کد شناسایی یکتا و ✉️ بازخورد — توسط بخش ابر (82) بعد از همین ردیف تزریق می‌شود -->
 
-        <div class="tiny" style="margin-top:10px;text-align:center;opacity:.75">🛠 عیب‌یابی: ۳ ضربه پشت‌سرهم روی «بارش ۰٫۳۳» (بالای همین پنجره) پنل دیباگ را باز می‌کند — هیچ داده‌ای بدون اجازه شما جایی ارسال نمی‌شود.</div>
+        <div class="tiny" style="margin-top:10px;text-align:center;opacity:.75">🛠 عیب‌یابی: ۳ ضربه پشت‌سرهم روی نام برنامه (بالای همین پنجره) پنل دیباگ را باز می‌کند — هیچ داده‌ای بدون اجازه شما جایی ارسال نمی‌شود.</div>
       </div>
     </details>
 
@@ -1808,7 +1744,7 @@ body.web-viewer #webviewer{display:block}
 <div class="modal" id="modal-debug">
   <div class="sheet">
     <div class="hd"><h3>🛠 حالت دیباگ</h3><button class="x" data-close>✕</button></div>
-    <div class="tiny" style="margin-bottom:6px">این پنل برای عیب‌یابی است و با ۳ ضربه روی «<span id="dbg-appname">بارش ۰٫۳۳</span>» بالای تنظیمات باز می‌شود؛ هیچ داده‌ای بدون اجازه شما جایی ارسال نمی‌شود. برای مشکل اعلان‌ها، اول کارت «اجازه اعلان» و «سرویس‌ورکر» را ببینید، بعد «آزمون اعلان» را بزنید.</div>
+    <div class="tiny" style="margin-bottom:6px">این پنل برای عیب‌یابی است و با ۳ ضربه روی «<span id="dbg-appname">بارش</span>» بالای تنظیمات باز می‌شود؛ هیچ داده‌ای بدون اجازه شما جایی ارسال نمی‌شود. برای مشکل اعلان‌ها، اول کارت «اجازه اعلان» و «سرویس‌ورکر» را ببینید، بعد «آزمون اعلان» را بزنید.</div>
     <div id="dbg-status"></div>
     <div class="row" style="margin-top:10px">
       <button class="btn sec sm" id="btn-dbg-notify">🔔 آزمون اعلان</button>
@@ -2073,12 +2009,17 @@ body.web-viewer #webviewer{display:block}
   <div class="map-wrap" id="map-wrap">
     <div class="map-tiles" id="map-tiles"></div>
     <svg id="map-poly" style="display:none;position:absolute;inset:0;pointer-events:none;z-index:3"></svg>
+    <svg class="map-layersvg" id="map-layersvg" style="display:none"></svg>
+    <div id="map-layerelems" style="position:absolute;inset:0;pointer-events:none;z-index:4"></div>
     <div class="map-pin" id="map-pin" style="display:none">📍</div>
     <div class="map-ctl">
       <button id="map-zin" title="بزرگ‌نمایی">＋</button>
       <button id="map-zout" title="کوچک‌نمایی">−</button>
       <button id="map-locate" title="موقعیت فعلی من">📍</button>
+      <button id="map-layers-open" title="لایه‌بندی زمین روی نقشه">🧩</button>
+      <button id="map-shot-open" title="عکس باکیفیت و تحلیل همین نقطه">🛰</button>
     </div>
+    <div class="map-modebadge" id="map-modebadge"></div>
     <div class="map-lyr">
       <button data-ly="osm" class="on" title="نقشه مرجع OpenStreetMap — پیش‌فرض و سریع">🗺 نقشه</button>
       <button data-ly="sat" title="تصاویر واضح Esri — ممکن است در برخی آی‌پی‌ها باز نشود">🛰 ماهواره</button>
@@ -2107,6 +2048,7 @@ body.web-viewer #webviewer{display:block}
     <button class="btn ghost sm" data-a="undo">↶ رأس آخر</button>
     <button class="btn sm" data-a="done">✔ پایان ثبت مرز</button>
   </div>
+  <div class="map-layerbar" id="map-layerbar"></div>
   <div class="map-hint tiny">یک انگشت = جابه‌جایی · دو انگشت یا ＋− = بزرگ/کوچک‌نمایی · ضربه روی نقطه = انتخاب مختصات · <b>کشیدن پین 📍 = تنظیم دقیق نقطه</b> (نقشه ثابت می‌ماند) · دوبار ضربه = زوم</div>
 </div>
 
@@ -2130,6 +2072,100 @@ body.web-viewer #webviewer{display:block}
     </div>
     <div class="row" style="margin-top:12px"><button class="btn block" id="btn-mlyr-save">💾 ذخیره و استفاده</button></div>
     <div class="row" style="margin-top:8px"><button class="btn ghost block" id="btn-mlyr-clear">پاک‌کردن منبع دلخواه</button></div>
+  </div>
+</div>
+
+<!-- ============ ۰٫۳۴ — استودیو لایه‌بندی زمین روی نقشه ============ -->
+<div class="modal" id="modal-layers">
+  <div class="sheet">
+    <div class="hd"><h3>🧩 لایه‌بندی زمین روی نقشه</h3><button class="x" data-close>✕</button></div>
+    <div class="tiny" style="line-height:2">زمین خود را به <b>لایه‌های رنگی</b> تقسیم کنید: هر لایه یک نام و رنگ دارد (زرد، قرمز، سبز و…)، روی نقشه چندضلعی می‌کشید، عکس اختصاصی/گرافیکی هر لایه را ثبت می‌کنید و <b>المان‌ها</b> (ساختمان اداری، دفتر، خانه، گلخانه، باغچه، زمین کشاورزی و…) را روی همان محل می‌گذارید. همه‌چیز روی نقشه برنامه نمایش داده می‌شود و فقط روی همین دستگاه ذخیره می‌ماند.</div>
+    <div id="ml-list" style="margin-top:8px"></div>
+    <div class="divider"></div>
+    <div style="font-weight:800;font-size:13px;margin-bottom:4px">＋ لایه جدید</div>
+    <input type="text" id="ml-new-name" placeholder="نام لایه — مثلاً: قطعه شمالی، لایه خاک، آبیاری">
+    <div class="ml-pal" id="ml-new-pal"></div>
+    <div class="row" style="margin-top:8px"><button class="btn block" id="btn-ml-add">＋ افزودن لایه</button></div>
+    <div class="divider"></div>
+    <div style="font-weight:800;font-size:13px;margin-bottom:4px">🧭 کار روی نقشه</div>
+    <div class="ml-tools" id="ml-tools"></div>
+    <div class="tiny" style="margin-top:8px">«رسم لایه روی نقشه» نقشه را در حالت چندضلعی باز می‌کند؛ هر ضربه یک رأس و «پایان ثبت» ذخیره است. «المان جدید» نقشه را در حالت قرار دادن المان باز می‌کند؛ ضربه روی نقشه، المان را همان‌جا می‌گذارد. برای دیدن/ویرایش هر المان روی نشان آن در نقشه ضربه بزنید.</div>
+  </div>
+</div>
+
+<!-- ============ ۰٫۳۴ — ویرایش المان نقشه ============ -->
+<div class="modal" id="modal-elem">
+  <div class="sheet">
+    <div class="hd"><h3 id="elem-title">المان روی نقشه</h3><button class="x" data-close>✕</button></div>
+    <label class="fl">نوع المان</label>
+    <select id="elem-type">
+      <option value="office">🏢 ساختمان اداری</option>
+      <option value="desk">🏬 دفتر کار</option>
+      <option value="house">🏠 خانه و مسکونی</option>
+      <option value="greenhouse">🌿 گلخانه</option>
+      <option value="garden">🌷 باغچه</option>
+      <option value="land">🌾 زمین کشاورزی</option>
+      <option value="barn">🏚 انبار / سوله</option>
+      <option value="water">💧 چاه / استخر / منبع آب</option>
+      <option value="livestock">🐄 دامداری / طیور</option>
+      <option value="road">🚜 جاده / ورودی مزرعه</option>
+      <option value="other">📍 مورد دیگر</option>
+    </select>
+    <label class="fl">نام المان</label>
+    <input type="text" id="elem-name" placeholder="مثلاً: ساختمان اداری شماره ۱، گلخانه جدید…">
+    <label class="fl">لایه این المان</label>
+    <select id="elem-layer"></select>
+    <label class="fl">اطلاعات خاص این محل (یادداشت)</label>
+    <textarea id="elem-note" rows="3" placeholder="هر اطلاعاتی که لازم دارید: مساحت، کاربری، کاشت، متولی و…"></textarea>
+    <label class="fl" style="margin-top:10px">تصویر اختصاصی / گرافیکی این المان</label>
+    <div class="row" style="gap:6px">
+      <label class="btn sec sm" style="cursor:pointer">📷 دوربین<input type="file" id="elem-cam" accept="image/*" capture="environment" style="display:none"></label>
+      <label class="btn sec sm" style="cursor:pointer">🖼 گالری<input type="file" id="elem-file" accept="image/*" style="display:none"></label>
+      <button class="btn ghost sm" id="btn-elem-img-clear">حذف عکس</button>
+    </div>
+    <div id="elem-imgprev" style="margin-top:8px"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn block" id="btn-elem-save">💾 ذخیره المان</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn sec block" id="btn-elem-move">📍 جابه‌جایی روی نقشه</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn warn block" id="btn-elem-del">🗑 حذف المان</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ۰٫۳۴ — عکس باکیفیت ماهواره + تحلیل نقطه ============ -->
+<div class="modal" id="modal-shot">
+  <div class="sheet">
+    <div class="hd"><h3>🛰 عکس باکیفیت و تحلیل نقطه</h3><button class="x" data-close>✕</button></div>
+    <div class="tiny" style="line-height:2">کادر دیده‌شده روی نقشه از تصاویر ماهواره‌ای واضح، به‌صورت یک <b>عکس یکپارچه باکیفیت</b> بازسازی می‌شود (روشن‌تر و اشباع‌تر برای تحلیل). سپس همان نقطه به‌صورت محلی تحلیل می‌شود: پوشش سبز تقریبی، زمین لخت/خشک، آب و بافت تصویر؛ اگر «سرویس هوش مصنوعی» ثبت شده باشد، تحلیل پیشرفته با AI هم در دسترس است.</div>
+    <div id="shot-body"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn block" id="btn-shot-run">🛰 ساخت عکس باکیفیت این کادر</button>
+    </div>
+    <div id="shot-result"></div>
+  </div>
+</div>
+
+<!-- ============ ۰٫۳۴ — تحلیل خاک با عکس ============ -->
+<div class="modal" id="modal-soil">
+  <div class="sheet">
+    <div class="hd"><h3>🪨 تحلیل خاک با عکس</h3><button class="x" data-close>✕</button></div>
+    <div class="tiny" style="line-height:2">یک عکس واضح از خاک (بهترین حالت: خاک سطحی در نور یکنواخت، کنار کف دست برای مقایسه اندازه) بگیرید. تحلیل کاملاً <b>روی همین دستگاه</b> انجام می‌شود: رنگ غالب، روشنایی، بافت/دانه‌بندی تقریبی، مواد آلی، نمک سطحی و رطوبت — با توصیه عملی. برای تحلیل دقیق‌تر آزمایشگاهی، نمونه را به آزمایشگاه خاک بفرستید.</div>
+    <div class="row" style="gap:6px;margin-top:6px">
+      <label class="btn sec sm" style="cursor:pointer">📷 گرفتن عکس خاک<input type="file" id="soil-cam" accept="image/*" capture="environment" style="display:none"></label>
+      <label class="btn sec sm" style="cursor:pointer">🖼 از گالری<input type="file" id="soil-file" accept="image/*" style="display:none"></label>
+    </div>
+    <div id="soil-preview" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn block" id="btn-soil-run" style="display:none">🧪 تحلیل خاک</button>
+    </div>
+    <div id="soil-result"></div>
+    <div class="divider"></div>
+    <div style="font-weight:800;font-size:13px;margin-bottom:4px">🗂 تاریخچه تحلیل‌های خاک</div>
+    <div id="soil-history"></div>
   </div>
 </div>
 
@@ -2569,6 +2605,12 @@ function normalizeDB(){
   if(typeof s.sentGroup!=='string') s.sentGroup='';    /* فیلتر گروه ماهواره */
   if(typeof s.mapCustom!=='string') s.mapCustom='';    /* منبع نقشه دلخواه (قالب {z}/{x}/{y}) */
   if(s.mapLayerSel===undefined) s.mapLayerSel=false;   /* آیا کاربر خودش منبع نقشه را عوض کرده؟ */
+  /* ---------- نسخه ۰٫۳۴ — استودیو لایه‌بندی نقشه · تحلیل خاک · آب‌وهوای خودکار · اعلان ثابت ---------- */
+  if(!Array.isArray(DB.mapLayers)) DB.mapLayers=[];    /* لایه‌های رنگی زمین روی نقشه */
+  if(!Array.isArray(DB.mapElems)) DB.mapElems=[];      /* المان‌های روی نقشه (ساختمان، گلخانه و…) */
+  if(!Array.isArray(DB.soil)) DB.soil=[];              /* تاریخچه تحلیل خاک با عکس */
+  if(s.wxAuto===undefined) s.wxAuto=true;              /* آب‌وهوای خودکار «موقعیت من» — برای همه کاربرها */
+  if(s.stickyNotif===undefined) s.stickyNotif=false;   /* اعلان ثابت در نوار اطلاع‌رسانی */
   /* فاز R4 (۰٫۳۳): تم سه‌حالته (سیستمی/روشن/تیره) + کلید اعداد فارسی */
   if(s.theme!=='dark'&&s.theme!=='light'&&s.theme!=='auto') s.theme='light';
   if(s.faDigits===undefined) s.faDigits=true;
@@ -2581,7 +2623,8 @@ function normalizeDB(){
   if(!DB.farms.some(f=>f.id===DB.curFarm)) DB.curFarm=DB.farms[0].id;
   /* داده‌های موجود بدون شناسه مزرعه به نخستین مزرعه (مزرعه اصلی) نسبت داده می‌شوند — داده کاربر دست‌نخورده می‌ماند */
   const FDFID=DB.farms[0].id;
-  ['crops','fields','groups','sat','logs'].forEach(k=>{ (DB[k]||[]).forEach(it=>{ if(it&&it.farmId==null) it.farmId=FDFID; }); });
+  /* ۰٫۳۴: لایه‌های نقشه، المان‌ها و تاریخچه خاک هم مثل بقیه به مزرعه نسبت داده می‌شوند */
+  ['crops','fields','groups','sat','logs','mapLayers','mapElems','soil'].forEach(k=>{ (DB[k]||[]).forEach(it=>{ if(it&&it.farmId==null) it.farmId=FDFID; }); });
 
   /* مهاجرت گفتگوی قدیمی تک‌گفتگو به مدل چند گفتگو با پوشه */
   if(Array.isArray(DB.chat)){
@@ -5539,7 +5582,8 @@ function renderHome(){
   const tj=todayJ(), tn=jToDayNum(tj);
   const isHome=(typeof appMode==='function')&&appMode()==='home';
   $('hdr-date').textContent=jWeekday(tj)+' · '+jStr(tj)+' · '+seasonName(tj.jm);
-  if(typeof renderTodayBoard==='function') renderTodayBoard(); /* داشبورد «امروز» */
+  if(typeof renderTodayBoard==='function') renderTodayBoard(); /* داشبورد «امروز» — داخل اسلاید خانه هاب */
+  if(typeof renderCyAlerts==='function') renderCyAlerts();     /* فهرست خلاصه هشدارها و کارها — خانه هاب ۰٫۳۴ */
   if(typeof renderFarmBars==='function') renderFarmBars(); /* ۰٫۳۱ نوار مزرعه */
   const rb=$('rem-banner'); if(rb) rb.innerHTML=(typeof remBannerHTML==='function')?remBannerHTML():'';
   /* سلام روز + یک خط خلاصه */
@@ -7417,6 +7461,7 @@ function renderFieldPage(){
     '<button class="atile2" onclick="goSatField(\''+f.id+'\')"><span class="t-ic">🛰</span><span>ماهواره<small>Sentinel، روند و لایه NDVI</small></span></button>'+
     '<button class="atile2" onclick="goWeatherField(\''+f.id+'\')"><span class="t-ic">🌦</span><span>آب‌وهوا<small>پیش‌بینی و هشدار هواآگاه</small></span></button>'+
     '<button class="atile2" onclick="openGeo(\''+f.id+'\')"><span class="t-ic">🧭</span><span>مرز GPS<small>ثبت و ویرایش مرز زمین</small></span></button>'+
+    '<button class="atile2" onclick="openLayersStudio()"><span class="t-ic">🧩</span><span>لایه‌بندی زمین<small>لایه‌های رنگی و المان‌ها</small></span></button>'+
     '<button class="atile2" onclick="goIrrigField(\''+f.id+'\')"><span class="t-ic">💧</span><span>آبیاری<small>برنامه هفته از پیش‌بینی</small></span></button>'+
     '</div>'+
     '<div class="row"><button class="btn sec sm" onclick="fieldMapView(\''+f.id+'\')">🗺 نقشه</button>'+
@@ -7463,6 +7508,163 @@ function autoBackupR31(){
     }
     DB.settings.r31bak=1; saveDB();
   }catch(e){}
+}
+
+</script>
+<script>
+'use strict';
+/* ================= خانه هاب — بازطراحی صفحه اصلی (نسخه ۰٫۳۴) =================
+   به خواست کاربر: داشبورد ساده‌تر با طرح «cybersecurity» — آیکن برنامه در مرکز،
+   با لمس آیکن، مسیرهای ماری (خطوط راه) باز می‌شود و بخش‌های مختلف برنامه دور تا
+   دور ظاهر می‌شوند. زیر آیکن: فهرست خلاصه آلارم‌ها و کارها و اطلاعات خلاصه؛
+   اطلاعات بیشتر با اسلاید باز/بسته زیر عنوان مربوطه.
+   همه رندرهای قبلی خانه (renderTodayBoard، wxHomeHTML، renderFarmBars، خط آمار)
+   روی همان IDهای قبلی کار می‌کنند — هیچ قابلیتی حذف نشده است. */
+
+const CY_C={x:180,y:140};
+const CY_NODES=[
+  {id:'crops', e:'🪴', l:'باغ من',   go:()=>go('crops')},
+  {id:'plan',  e:'📋', l:'کارها',    go:()=>go('plan'),  badge:()=>cyBadgePlan()},
+  {id:'assist',e:'🤖', l:'دستیار',   go:()=>go('assist')},
+  {id:'tools', e:'🧰', l:'ابزارها',  go:()=>openTools()},
+  {id:'photo', e:'📷', l:'بررسی برگ',go:()=>go('photo')},
+  {id:'sat',   e:'🛰️', l:'ماهواره',  go:()=>go('sat')},
+  {id:'wx',    e:'☁️', l:'آب‌وهوا',  go:()=>goWx()},
+  {id:'fin',   e:'💰', l:'مالی',     go:()=>goFin()}
+];
+/* جای گره‌ها روی مدار — از بالا ساعتگرد (درجه) */
+const CY_ANGLES=[-90,-45,0,45,90,135,180,-135];
+function cyPos(i){
+  const a=CY_ANGLES[i%CY_ANGLES.length]*Math.PI/180;
+  const r=112;
+  return {x:CY_C.x+r*Math.cos(a), y:CY_C.y+r*Math.sin(a)};
+}
+
+function cyInit(){
+  const hub=$('cy-hub'); if(!hub) return;
+  const old=hub.querySelectorAll('.cy-node'); old.forEach(x=>x.remove());
+  CY_NODES.forEach((n,i)=>{
+    const p=cyPos(i);
+    const b=document.createElement('button');
+    b.className='cy-node'; b.type='button'; b.dataset.cy=n.id;
+    b.style.left=(p.x/360*100).toFixed(2)+'%';
+    b.style.top=(p.y/300*100).toFixed(2)+'%';
+    b.title=n.l;
+    b.innerHTML='<span class="e">'+n.e+'</span><span class="l">'+n.l+'</span><span class="b" style="display:none"></span>';
+    b.addEventListener('click',()=>{ n.go(); });
+    hub.appendChild(b);
+  });
+  cyPathsDraw();
+  const core=$('cy-core');
+  if(core) core.addEventListener('click',cyToggle);
+  if(DB.settings.cyOpen) hub.classList.add('open');
+}
+/* مسیرهای ماری — خط شکسته با گوشه‌های نرم از مرکز به هر مقصد */
+function cyPathsDraw(){
+  const svg=$('cy-svg'); if(!svg) return;
+  const R0=64;   /* لبه بیرونی هسته */
+  let s='';
+  CY_NODES.forEach((n,i)=>{
+    const p=cyPos(i);
+    const dx=p.x-CY_C.x, dy=p.y-CY_C.y;
+    const d=Math.hypot(dx,dy)||1;
+    const A={x:CY_C.x+dx/d*R0, y:CY_C.y+dy/d*R0};
+    const B={x:p.x-dx/d*34, y:p.y-dy/d*34};
+    let seg1,seg2;
+    if(Math.abs(dx)>=Math.abs(dy)){ seg1={x:B.x,y:A.y}; }else{ seg1={x:A.x,y:B.y}; }
+    const K=10;
+    const rp=(a,b,c)=>{
+      /* مسیر با گوشه نرم در نقطه b بین a و c — اگر سه‌نقطه هم‌خط شدند، خط مستقیم */
+      const ab=Math.hypot(b.x-a.x,b.y-a.y), bc=Math.hypot(c.x-b.x,c.y-b.y);
+      if(ab<0.5||bc<0.5) return 'L'+b.x.toFixed(1)+' '+b.y.toFixed(1)+' L'+c.x.toFixed(1)+' '+c.y.toFixed(1);
+      const k1=Math.min(K,ab/2), k2=Math.min(K,bc/2);
+      const t1={x:b.x+(a.x-b.x)/ab*k1,y:b.y+(a.y-b.y)/ab*k1};
+      const t2={x:b.x+(c.x-b.x)/bc*k2,y:b.y+(c.y-b.y)/bc*k2};
+      return 'L'+t1.x.toFixed(1)+' '+t1.y.toFixed(1)+' Q'+b.x.toFixed(1)+' '+b.y.toFixed(1)+' '+t2.x.toFixed(1)+' '+t2.y.toFixed(1);
+    };
+    s+='<path d="M'+A.x.toFixed(1)+' '+A.y.toFixed(1)+' '+rp(A,seg1,B)+'"/>';
+  });
+  svg.innerHTML=s;
+}
+function cyToggle(){
+  const hub=$('cy-hub'); if(!hub) return;
+  const on=!hub.classList.contains('open');
+  hub.classList.toggle('open',on);
+  DB.settings.cyOpen=on?1:0; saveDB();
+}
+function cySlide(id){
+  const el=$(id); if(!el) return;
+  el.classList.toggle('open');
+}
+function cyBadgePlan(){
+  const tj=todayJ(), tn=jToDayNum(tj);
+  const ft=(typeof farmTasks==='function')?farmTasks():DB.tasks;
+  return ft.filter(t=>!t.done&&taskDayNum(t)<=tn).length;
+}
+function cySetBadge(id,n){
+  const b=document.querySelector('.cy-node[data-cy="'+id+'"] .b'); if(!b) return;
+  if(n>0){ b.textContent=faNum(n); b.style.display='flex'; }
+  else{ b.style.display='none'; }
+}
+/* ---------- فهرست خلاصه هشدارها و کارها زیر آیکن مرکزی ---------- */
+function cyAlertRow(o){
+  return '<div class="cy-al'+(o.open?' open':'')+'" onclick="cyAlToggle(this)">'+
+    '<span class="ic" style="background:'+o.bg+'">'+o.icon+'</span>'+
+    '<span class="bd"><span class="tt">'+o.title+'</span>'+(o.sub?'<span class="mt">'+o.sub+'</span>':'')+'</span>'+
+    '<span class="ar">›</span></div>'+
+    (o.body?'<div class="cy-al-b"><div class="inner">'+o.body+'</div></div>':'');
+}
+function cyAlToggle(el){
+  el.classList.toggle('open');
+  const b=el.nextElementSibling;
+  if(b&&b.classList.contains('cy-al-b')) b.style.maxHeight=el.classList.contains('open')?(b.scrollHeight+8)+'px':'0px';
+}
+function renderCyAlerts(){
+  const el=$('cy-alerts'); if(!el) return;
+  const tj=todayJ(), tn=jToDayNum(tj);
+  const ft=(typeof farmTasks==='function')?farmTasks():DB.tasks;
+  const late=ft.filter(t=>!t.done&&taskDayNum(t)<tn);
+  const today=ft.filter(t=>!t.done&&taskDayNum(t)===tn);
+  const wk=ft.filter(t=>!t.done&&t.hp&&t.kind==='irrigation'&&taskDayNum(t)>=tn&&taskDayNum(t)<=tn+7);
+  let h='';
+  /* هشدار هوای امروز (از کش آب‌وهوا) */
+  try{
+    const pts=(typeof wxPoints==='function')?wxPoints():[];
+    let adv=null, advPt=null;
+    for(const pt of pts){
+      const d=wxDataOf(pt.id); if(!d) continue;
+      const al=(typeof wxAdvisories==='function')?wxAdvisories(d):[];
+      const bad=al.find(x=>x.lvl==='bad')||al.find(x=>x.lvl==='warn');
+      if(bad){ adv=bad; advPt=pt; break; }
+    }
+    if(adv){
+      h+=cyAlertRow({icon:adv.icon||'⚠️',bg:'var(--danger-soft)',
+        title:adv.dateStr+' — هشدار هوایی برای «'+(advPt?advPt.name||advPt.id:'موقعیت')+'»',
+        sub:'لمس کنید تا کامل ببینید',open:true,
+        body:'<div class="tiny" style="line-height:2">'+adv.text+'</div>'});
+    }
+  }catch(e){}
+  if(late.length){
+    h+=cyAlertRow({icon:'⚠️',bg:'var(--acc-soft)',
+      title:faNum(late.length)+' کار عقب‌افتاده دارید',
+      sub:'پس‌انداز کارهای انجام‌نشده — با تیک سبز انجام‌شده کنید',open:late.length<=2,
+      body:late.slice(0,6).map(t=>taskHTML(t,true)).join('')});
+  }
+  if(today.length){
+    h+=cyAlertRow({icon:'📋',bg:'var(--pri-soft)',
+      title:faNum(today.length)+' کار برای امروز ('+jStrShort(tj)+')',
+      sub:'کارهای امروز همین‌جا تیک می‌خورد',open:false,
+      body:today.slice(0,6).map(t=>taskHTML(t,false)).join('')});
+  }
+  if(wk.length){
+    h+=cyAlertRow({icon:'💧',bg:'var(--blue-soft)',
+      title:faNum(wk.length)+' یادآور آبیاری در ۷ روز آینده',
+      sub:'برای گیاهان خانگی و گلدان‌ها',open:false,
+      body:wk.slice(0,6).map(t=>taskHTML(t,false)).join('')});
+  }
+  if(!h) h='<div class="cy-empty">✅ همه‌چیز مرتب است — کار معوقی و هشدار هوایی ندارید.</div>';
+  el.innerHTML=h;
+  cySetBadge('plan',late.length+today.length);
 }
 
 </script>
@@ -10701,6 +10903,7 @@ function mapRender(){
   mapShareUpd();   /* نوار هم‌رسانی نقطه — نسخه ۰٫۱۴ */
   $('map-attr').textContent=L.attr+'  ·  free / no API key';
   if(typeof mapPolyDraw==='function') mapPolyDraw();   /* چندضلعی مرز — نسخه ۰٫۱۲ */
+  if(typeof mlDraw==='function') mlDraw();             /* لایه‌ها و المان‌ها — نسخه ۰٫۳۴ */
 }
 function mapRenderRAF(){
   if(MAP.raf) return;
@@ -10745,7 +10948,7 @@ function mapBind(){
     /* دکمه‌ها و کادرهای کنترلی (انتخاب منبع، زوم، موقعیت) نباید به‌عنوان
        «انتخاب موقعیت» گرفته شوند — به‌خصوص در دسکتاپ که pointer capture
        جلوی رویداد click دکمه‌ها را می‌گرفت. */
-    if(e.target&&e.target.closest&&e.target.closest('button,.map-attr,.map-status')) return;
+    if(e.target&&e.target.closest&&e.target.closest('button,.map-attr,.map-status,.map-el')) return;
     /* نسخه ۰٫۱۴ — درگ پین: اگر لمس روی پین 📍 بود، نقطه جابه‌جا می‌شود نه نقشه */
     if(e.target&&e.target.closest&&e.target.closest('#map-pin')&&MAP.mkLat!=null&&!MAP.polyOn){
       e.preventDefault();
@@ -10846,6 +11049,9 @@ function mapBind(){
           MAP.lastTap=now;
           const g=mPtToGeo({x:e.clientX,y:e.clientY});
           if(MAP.polyOn){ mapPolyAddPt(g.lat,g.lon); return; }   /* در حالت مرز، ضربه = افزودن رأس */
+          /* استودیو لایه‌بندی — ۰٫۳۴: حالت المان و جابه‌جایی المان */
+          if(MAP.mlMode==='elem'){ if(typeof mlElemDraftAt==='function') mlElemDraftAt(g.lat,g.lon); return; }
+          if(MAP.mlMode==='move'){ if(typeof mlElemMoveTo==='function') mlElemMoveTo(g.lat,g.lon); return; }
           MAP.mkLat=g.lat; MAP.mkLon=g.lon;
           mapRender();
         }
@@ -10924,6 +11130,9 @@ function mapOpen(o){
   if(MAP.polyOn){
     MAP.poly=(o.poly.pts||[]).slice(); MAP.polyAdd=o.poly.add; MAP.polyDone=o.poly.done||null;
   }else{ MAP.poly=null; MAP.polyAdd=null; MAP.polyDone=null; }
+  /* استودیو لایه‌بندی — ۰٫۳۴: حالت المان/جابه‌جایی + برچسب راهنما */
+  MAP.mlMode=(o.ml&&o.ml.mode)||null; MAP.mlLayerId=(o.ml&&o.ml.layerId)||null; MAP.mlEditId=null;
+  if(!MAP.mlMode&&typeof mlBadge==='function') mlBadge('');
   const pbar=$('map-poly-bar'); if(pbar) pbar.style.display=MAP.polyOn?'flex':'none';
   const pin=$('map-pin'); if(MAP.polyOn&&pin) pin.style.display='none';
   document.querySelectorAll('.map-lyr button').forEach(b=>b.classList.toggle('on',b.dataset.ly===MAP.layer));
@@ -10940,6 +11149,8 @@ function mapOpen(o){
 function mapClose(){
   MAP.open=false;
   MAP.polyOn=false; MAP.poly=null; MAP.polyAdd=null;
+  MAP.mlMode=null; MAP.mlLayerId=null; MAP.mlEditId=null;
+  if(typeof mlBadge==='function') mlBadge('');
   const pbar=$('map-poly-bar'); if(pbar) pbar.style.display='none';
   if(typeof mapPolyDraw==='function') mapPolyDraw();
   $('map-ov').classList.remove('open');
@@ -11623,6 +11834,896 @@ const ID_REFS={dim:384,model:'Xenova/dinov2-small',n:509,keys:["acalypha","adeni
 </script>
 <script>
 'use strict';
+/* ================= استودیو لایه‌بندی زمین روی نقشه — نسخه ۰٫۳۴ =================
+   به خواست کاربر: ثبت لایه‌بندی زمین روی نقشه با رنگ‌بندی (زرد، قرمز، سبز و…)،
+   ثبت تصویر اختصاصی/گرافیکی شخصی برای هر لایه یا بخش، ثبت اطلاعات خاص هر
+   لایه/بخش و قرار دادن المان‌های خاص روی همان محل (ساختمان اداری، دفتر، خانه،
+   گلخانه، باغچه، زمین کشاورزی و…) — همه روی نقشه نمایش داده می‌شوند.
+   ساختار داده (در DB همان دستگاه؛ به مزرعه فعال نسبت داده می‌شود):
+     DB.mapLayers = [{id,farmId,name,color,visible,shapes:[{id,pts,title,note,img}]}]
+     DB.mapElems  = [{id,farmId,layerId,lat,lon,type,name,note,img}]
+   رسم چندضلعی از همان موتور مرز GPS (۰٫۱۲) استفاده می‌کند تا رفتار یکسان باشد؛
+   عکس‌ها روی دستگاه تا ۳۲۰px فشرده می‌شوند تا حافظه محلی سبک بماند. */
+
+const ML_COLORS=[
+  ['yellow','#facc15','زرد'],
+  ['red','#ef4444','قرمز'],
+  ['green','#22c55e','سبز'],
+  ['blue','#3b82f6','آبی'],
+  ['orange','#f97316','نارنجی'],
+  ['purple','#a855f7','بنفش'],
+  ['navy','#334155','شب‌رنگ']
+];
+const ELM_TYPES={
+  office:['🏢','ساختمان اداری'], desk:['🏬','دفتر کار'], house:['🏠','خانه و مسکونی'],
+  greenhouse:['🌿','گلخانه'], garden:['🌷','باغچه'], land:['🌾','زمین کشاورزی'],
+  barn:['🏚','انبار / سوله'], water:['💧','چاه / منبع آب'], livestock:['🐄','دامداری / طیور'],
+  road:['🚜','جاده / ورودی مزرعه'], other:['📍','مورد دیگر']
+};
+const ML_MAX_SHAPES=40, ML_MAX_ELEMS=150, ML_IMG_MAX=320;
+let ML_ELEM=null, ML_DRAFT=null, ML_NEWCOLOR='yellow';
+
+function mlLayers(){ return DB.mapLayers.filter(l=>inFarm(l)); }
+function mlElems(){ return DB.mapElems.filter(e=>inFarm(e)); }
+function mlLayer(id){ return DB.mapLayers.find(l=>l.id===id&&inFarm(l)); }
+function mlElem(id){ return DB.mapElems.find(e=>e.id===id&&inFarm(e)); }
+function mlColorOf(c){ const f=ML_COLORS.find(x=>x[0]===c); return f?f[1]:'#facc15'; }
+function mlCenter(shape){
+  if(!shape||!shape.pts||!shape.pts.length) return null;
+  let a=0,b=0; shape.pts.forEach(p=>{a+=p[0];b+=p[1];});
+  return [a/shape.pts.length,b/shape.pts.length];
+}
+
+/* ---------- مودال استودیو ---------- */
+function openLayersStudio(){
+  mlStudioRender();
+  openModal('modal-layers');
+}
+function mlStudioRender(){
+  const el=$('ml-list'); if(!el) return;
+  const ls=mlLayers(), es=mlElems();
+  if(!ls.length){
+    el.innerHTML='<div class="empty"><div class="big">🧩</div>هنوز لایه‌ای ندارید — اولین لایه را با یک رنگ بسازید، بعد «رسم روی نقشه» یا «المان جدید» را بزنید.</div>';
+  }else{
+    el.innerHTML=ls.map(l=>{
+      const sh=(l.shapes||[]), els=es.filter(e=>e.layerId===l.id);
+      const shapeRows=sh.length?'<div style="margin-top:4px">'+sh.map(s=>
+        '<div class="ml-row" style="padding:5px 0"><span class="ml-dot" style="background:'+mlColorOf(l.color)+'"></span>'+
+        '<span class="nm">'+esc(s.title||'بخش بدون نام')+(s.note?' <span class="ct">'+esc(s.note.slice(0,22))+'</span>':'')+'</span>'+
+        '<span class="ct">'+geoAreaStr(s.pts)+'</span>'+
+        '<button class="btn ghost sm" onclick="mlShapeForm(\''+l.id+'\',\''+s.id+'\')">ℹ️</button>'+
+        '<button class="btn warn sm" onclick="mlShapeDel(\''+l.id+'\',\''+s.id+'\')">🗑</button></div>').join('')+'</div>':'';
+      const elemRows=els.length?'<div style="margin-top:4px">'+els.map(e=>
+        '<div class="ml-row" style="padding:5px 0"><span style="font-size:15px">'+((ELM_TYPES[e.type]||ELM_TYPES.other)[0])+'</span>'+
+        '<span class="nm">'+esc(e.name||'المان')+'</span>'+
+        '<button class="btn ghost sm" onclick="mlElemEdit(\''+e.id+'\')">ℹ️</button>'+
+        '<button class="btn warn sm" onclick="mlElemDel(\''+e.id+'\')">🗑</button></div>').join('')+'</div>':'';
+      return '<div class="card" style="margin-bottom:8px;padding:10px 12px">'+
+        '<div class="ml-row"><span class="ml-dot" style="background:'+mlColorOf(l.color)+'"></span>'+
+        '<span class="nm">'+esc(l.name)+(l.visible===false?' <span class="badge-k gray">پنهان</span>':'')+'</span>'+
+        '<span class="ct">'+faNum(sh.length)+' بخش · '+faNum(els.length)+' المان</span>'+
+        '<button class="btn ghost sm" title="دید" onclick="mlToggleVis(\''+l.id+'\')">'+(l.visible===false?'🚫':'👁')+'</button>'+
+        '<button class="btn ghost sm" title="نام/رنگ" onclick="mlLayerForm(\''+l.id+'\')">✏️</button>'+
+        '<button class="btn warn sm" onclick="mlLayerDel(\''+l.id+'\')">🗑</button></div>'+
+        shapeRows+elemRows+
+        '<div class="ml-tools">'+
+        '<button class="btn sm" onclick="mlDrawShape(\''+l.id+'\')">🗺 رسم بخش روی نقشه</button>'+
+        '<button class="btn sec sm" onclick="mlElemNew(\''+l.id+'\')">📍 المان جدید روی نقشه</button>'+
+        '</div></div>';
+    }).join('');
+  }
+  /* پالت رنگ لایه جدید */
+  const pal=$('ml-new-pal');
+  if(pal){
+    pal.innerHTML=ML_COLORS.map(c=>'<button type="button" data-c="'+c[0]+'" title="'+c[2]+'" style="background:'+c[1]+'" class="'+(ML_NEWCOLOR===c[0]?'on':'')+'"></button>').join('');
+    pal.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ ML_NEWCOLOR=b.dataset.c; mlStudioRender(); }));
+  }
+  const tools=$('ml-tools');
+  if(tools){
+    tools.innerHTML=ls.length
+      ?'<span class="tiny" style="flex:1">کار رسم و المان از داخل کارت هر لایه بالا انجام می‌شود.</span>'
+      :'<span class="tiny" style="flex:1">بعد از ساخت لایه، دکمه‌های «رسم بخش روی نقشه» و «المان جدید» در کارت همان لایه می‌آید.</span>';
+  }
+}
+function mlAddLayer(){
+  const name=String($('ml-new-name').value||'').trim();
+  if(!name){ toast('نام لایه را بنویسید — مثلاً «لایه خاک» یا «قطعه شمالی»'); return; }
+  if(mlLayers().length>=20){ toast('حداکثر ۲۰ لایه در هر مزرعه'); return; }
+  DB.mapLayers.push({id:uid(),farmId:curFarmId(),name:name,color:ML_NEWCOLOR,visible:true,shapes:[]});
+  $('ml-new-name').value='';
+  saveDB(); mlStudioRender();
+  toast('✔ لایه «'+name+'» ساخته شد — با «🗺 رسم بخش روی نقشه» رنگ و محدوده‌اش را روی نقشه بگذارید');
+}
+function mlLayerDel(id){
+  const l=mlLayer(id); if(!l) return;
+  const n=mlElems().filter(e=>e.layerId===id).length+(l.shapes||[]).length;
+  confirmBox('حذف لایه','لایه «'+l.name+'» با '+faNum(n)+' بخش/المان حذف شود؟ این عمل بازگشت‌پذیر نیست.','بله، حذف کن',()=>{
+    DB.mapLayers=DB.mapLayers.filter(x=>x.id!==id);
+    DB.mapElems=DB.mapElems.filter(x=>x.layerId!==id);
+    saveDB(); mlStudioRender(); if(typeof mlDraw==='function') mlDraw();
+    toast('لایه حذف شد');
+  });
+}
+function mlToggleVis(id){
+  const l=mlLayer(id); if(!l) return;
+  l.visible=(l.visible===false)?true:false;
+  saveDB(); mlStudioRender(); if(typeof mlDraw==='function') mlDraw();
+}
+/* ویرایش نام و رنگ لایه — فرم درون همان مودال */
+let ML_EDITL=null;
+function mlLayerForm(id){
+  const l=mlLayer(id); if(!l) return;
+  ML_EDITL=id;
+  const el=$('ml-list');
+  const box=document.createElement('div');
+  box.className='card'; box.style.cssText='margin-bottom:8px;padding:10px 12px;border-color:var(--pri-line)';
+  box.innerHTML='<div style="font-weight:800;font-size:13px;margin-bottom:6px">✏️ ویرایش لایه «'+esc(l.name)+'»</div>'+
+    '<input type="text" id="ml-edit-name" value="'+esc(l.name)+'">'+
+    '<div class="ml-pal" id="ml-edit-pal"></div>'+
+    '<div class="row"><button class="btn sm block" id="btn-ml-edit-save">💾 ذخیره</button><button class="btn ghost sm" id="btn-ml-edit-x">لغو</button></div>';
+  el.prepend(box);
+  const pal=box.querySelector('#ml-edit-pal');
+  let col=l.color;
+  pal.innerHTML=ML_COLORS.map(c=>'<button type="button" data-c="'+c[0]+'" title="'+c[2]+'" style="background:'+c[1]+'" class="'+(col===c[0]?'on':'')+'"></button>').join('');
+  pal.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ col=b.dataset.c; pal.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); }));
+  box.querySelector('#btn-ml-edit-save').addEventListener('click',()=>{
+    const nm=String($('ml-edit-name').value||'').trim();
+    if(nm) l.name=nm; l.color=col;
+    saveDB(); mlStudioRender(); if(typeof mlDraw==='function') mlDraw();
+    toast('لایه بروز شد');
+  });
+  box.querySelector('#btn-ml-edit-x').addEventListener('click',()=>{ box.remove(); });
+}
+
+/* ---------- رسم بخش (چندضلعی) لایه روی نقشه — با همان موتور مرز ---------- */
+function mlDrawShape(id){
+  const l=mlLayer(id); if(!l) return;
+  if((l.shapes||[]).length>=ML_MAX_SHAPES){ toast('حداکثر '+faNum(ML_MAX_SHAPES)+' بخش در هر لایه'); return; }
+  closeModal('modal-layers');
+  const fld=(farmFields().find(f=>f.geo&&f.geo.length))||null;
+  mapOpen({title:'🧩 لایه «'+l.name+'» — رأس‌های بخش را با ضربه بزنید',
+    lat:fld?fld.lat:undefined,lon:fld?fld.lon:undefined,z:15,
+    ml:{mode:'poly',layerId:id},
+    poly:{pts:[],
+      add:()=>{},
+      done:(list)=>{
+        l.shapes=l.shapes||[];
+        l.shapes.push({id:uid(),pts:list.map(p=>[+p[0].toFixed(6),+p[1].toFixed(6)]),title:'بخش '+faNum(l.shapes.length+1),note:'',img:''});
+        saveDB();
+        toast('✔ بخش لایه «'+l.name+'» ثبت شد · مساحت: '+(geoAreaStr(l.shapes[l.shapes.length-1].pts)||'—'));
+        setTimeout(openLayersStudio,250);
+      }}});
+}
+function mlShapeDel(lid,sid){
+  const l=mlLayer(lid); if(!l) return;
+  confirmBox('حذف بخش','این بخش از لایه «'+l.name+'» حذف شود؟','بله، حذف کن',()=>{
+    l.shapes=(l.shapes||[]).filter(s=>s.id!==sid);
+    saveDB(); mlStudioRender(); if(typeof mlDraw==='function') mlDraw();
+    toast('بخش حذف شد');
+  });
+}
+/* فرم اطلاعات + عکس اختصاصی بخش — درون مودال استودیو */
+function mlShapeForm(lid,sid){
+  const l=mlLayer(lid), s=l&&(l.shapes||[]).find(x=>x.id===sid); if(!s) return;
+  const el=$('ml-list');
+  const old=el.querySelector('.ml-sform'); if(old) old.remove();
+  const box=document.createElement('div');
+  box.className='card ml-sform'; box.style.cssText='margin:0 0 8px;padding:10px 12px;border-color:var(--acc)';
+  box.innerHTML='<div style="font-weight:800;font-size:13px;margin-bottom:6px">ℹ️ اطلاعات بخش — لایه «'+esc(l.name)+'» ('+geoAreaStr(s.pts)+')</div>'+
+    '<label class="fl">نام بخش</label><input type="text" id="ml-shape-title" value="'+esc(s.title||'')+'" placeholder="مثلاً: قطعه گندم، محل خاکبرداری…">'+
+    '<label class="fl">اطلاعات خاص این بخش</label><textarea id="ml-shape-note" rows="2" placeholder="کاربری، کاشت، دپو، مشکل زهکشی…">'+esc(s.note||'')+'</textarea>'+
+    '<label class="fl" style="margin-top:8px">تصویر اختصاصی / گرافیکی این بخش</label>'+
+    '<div class="row" style="gap:6px">'+
+    '<label class="btn sec sm" style="cursor:pointer">📷 دوربین<input type="file" id="ml-shape-cam" accept="image/*" capture="environment" style="display:none"></label>'+
+    '<label class="btn sec sm" style="cursor:pointer">🖼 گالری<input type="file" id="ml-shape-file" accept="image/*" style="display:none"></label>'+
+    '<button class="btn ghost sm" id="ml-shape-imgx">حذف عکس</button></div>'+
+    '<div id="ml-shape-prev" style="margin-top:6px"></div>'+
+    '<div class="row" style="margin-top:10px"><button class="btn block" id="btn-ml-shape-save">💾 ذخیره اطلاعات بخش</button></div>';
+  el.prepend(box);
+  const prev=()=>{ box.querySelector('#ml-shape-prev').innerHTML=s.img?'<img src="'+s.img+'" alt="" style="max-width:100%;border-radius:10px;border:1px solid var(--line)">':'<span class="tiny">عکسی ثبت نشده است.</span>'; };
+  prev();
+  const pick=f=>mlImgPick(f,d=>{ s.img=d; prev(); toast('عکس بخش آماده شد — ذخیره کنید'); });
+  box.querySelector('#ml-shape-cam').addEventListener('change',e=>{ if(e.target.files[0]) pick(e.target.files[0]); });
+  box.querySelector('#ml-shape-file').addEventListener('change',e=>{ if(e.target.files[0]) pick(e.target.files[0]); });
+  box.querySelector('#ml-shape-imgx').addEventListener('click',()=>{ s.img=''; prev(); });
+  box.querySelector('#btn-ml-shape-save').addEventListener('click',()=>{
+    s.title=String($('ml-shape-title').value||'').trim()||s.title;
+    s.note=String($('ml-shape-note').value||'').trim();
+    saveDB(); box.remove(); mlStudioRender(); if(typeof mlDraw==='function') mlDraw();
+    toast('✔ اطلاعات بخش ذخیره شد');
+  });
+}
+
+/* ---------- المان‌ها روی نقشه ---------- */
+function mlElemNew(layerId){
+  if(!mlLayer(layerId)){ toast('اول یک لایه بسازید'); return; }
+  if(mlElems().length>=ML_MAX_ELEMS){ toast('حداکثر '+faNum(ML_MAX_ELEMS)+' المان در هر مزرعه'); return; }
+  closeModal('modal-layers');
+  const l=mlLayer(layerId);
+  mapOpen({title:'📍 المان جدید — روی محل موردنظر ضربه بزنید',
+    ml:{mode:'elem',layerId:layerId}});
+  mlBadge('📍 ضربه روی نقشه = محل المان (لایه: '+l.name+')');
+}
+function mlElemDraftAt(lat,lon){
+  ML_DRAFT={id:null,lat:+lat.toFixed(6),lon:+lon.toFixed(6),type:'office',name:'',note:'',img:'',layerId:MAP.mlLayerId||mlLayerDefaultId()};
+  mlElemFormOpen('📍 المان جدید روی نقشه');
+}
+function mlElemEdit(id){
+  const e=mlElem(id); if(!e) return;
+  ML_DRAFT=null; ML_ELEM=id;
+  mlElemFormOpen((ELM_TYPES[e.type]||ELM_TYPES.other)[0]+' '+((e.name)||'المان'));
+}
+function mlLayerDefaultId(){ const ls=mlLayers(); return ls.length?ls[0].id:''; }
+function mlElemFormOpen(title){
+  $('elem-title').textContent=title||'المان روی نقشه';
+  const e=ML_ELEM?mlElem(ML_ELEM):null;
+  const d=e||ML_DRAFT; if(!d) return;
+  $('elem-type').value=d.type||'office';
+  $('elem-name').value=e?(e.name||''):(d.name||'');
+  $('elem-note').value=e?(e.note||''):(d.note||'');
+  const sel=$('elem-layer');
+  sel.innerHTML=mlLayers().map(l=>'<option value="'+l.id+'">'+esc(l.name)+'</option>').join('');
+  sel.value=(e?e.layerId:d.layerId)||mlLayerDefaultId();
+  if(sel.value&&sel.selectedIndex<0) sel.selectedIndex=0;
+  $('elem-imgprev').innerHTML=(e&&e.img)||(d&&d.img)?'<img src="'+((e?e.img:d.img)||'')+'" alt="" style="max-width:100%;border-radius:10px;border:1px solid var(--line)">':'<span class="tiny">عکسی ثبت نشده — با دوربین یا گالری اضافه کنید (اختیاری).</span>';
+  $('btn-elem-del').style.display=e?'':'none';
+  $('btn-elem-move').style.display=e?'':'none';
+  openModal('modal-elem');
+}
+function mlElemImgPick(file){
+  const d=ML_ELEM?mlElem(ML_ELEM):ML_DRAFT; if(!d) return;
+  mlImgPick(file,img=>{
+    d.img=img;
+    $('elem-imgprev').innerHTML='<img src="'+img+'" alt="" style="max-width:100%;border-radius:10px;border:1px solid var(--line)">';
+    if(!ML_ELEM) toast('عکس آماده شد — با «ذخیره المان» ثبت می‌شود');
+    else { saveDB(); mlDraw(); toast('✔ عکس المان ذخیره شد'); }
+  });
+}
+function mlElemSave(){
+  const d=ML_ELEM?mlElem(ML_ELEM):ML_DRAFT; if(!d) return;
+  d.type=$('elem-type').value;
+  d.name=String($('elem-name').value||'').trim();
+  d.note=String($('elem-note').value||'').trim();
+  d.layerId=$('elem-layer').value||mlLayerDefaultId();
+  if(!d.layerId){ toast('اول یک لایه بسازید و المان را به آن اختصاص دهید'); return; }
+  if(!d.name){ d.name=(ELM_TYPES[d.type]||ELM_TYPES.other)[1]; }
+  if(!ML_ELEM){
+    DB.mapElems.push({id:uid(),farmId:curFarmId(),layerId:d.layerId,lat:d.lat,lon:d.lon,type:d.type,name:d.name,note:d.note,img:d.img||''});
+    toast('✔ المان «'+d.name+'» روی نقشه ثبت شد');
+  }else{
+    saveDB(); toast('✔ المان بروز شد');
+  }
+  ML_DRAFT=null; ML_ELEM=null;
+  saveDB(); closeModal('modal-elem');
+  if(typeof mlDraw==='function') mlDraw();
+  MAP.mlMode=null; mlBadge('');
+}
+function mlElemDel(){
+  const e=ML_ELEM?mlElem(ML_ELEM):null; if(!e) return;
+  confirmBox('حذف المان','المان «'+e.name+'» از نقشه حذف شود؟','بله، حذف کن',()=>{
+    DB.mapElems=DB.mapElems.filter(x=>x.id!==e.id);
+    ML_ELEM=null; saveDB(); closeModal('modal-elem');
+    if(typeof mlDraw==='function') mlDraw();
+    toast('المان حذف شد');
+  });
+}
+function mlElemMove(){
+  const e=ML_ELEM?mlElem(ML_ELEM):null; if(!e) return;
+  closeModal('modal-elem');
+  MAP.mlMode='move'; MAP.mlEditId=e.id;
+  mlBadge('📍 محل جدید المان را روی نقشه ضربه بزنید');
+}
+function mlElemMoveTo(lat,lon){
+  const e=mlElem(MAP.mlEditId); if(!e){ MAP.mlMode=null; mlBadge(''); return; }
+  e.lat=+lat.toFixed(6); e.lon=+lon.toFixed(6);
+  saveDB(); MAP.mlMode=null; MAP.mlEditId=null; mlBadge('');
+  if(typeof mlDraw==='function') mlDraw();
+  toast('📍 المان به محل جدید منتقل شد');
+}
+
+/* ---------- فشرده‌سازی عکس روی دستگاه ---------- */
+function mlImgPick(file,cb){
+  fileToDataUrl(file,d=>{
+    const im=new Image();
+    im.onload=()=>{
+      const s=Math.min(1,ML_IMG_MAX/Math.max(im.width,im.height));
+      const cv=document.createElement('canvas');
+      cv.width=Math.max(1,Math.round(im.width*s)); cv.height=Math.max(1,Math.round(im.height*s));
+      cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+      cb(cv.toDataURL('image/jpeg',0.68));
+    };
+    im.onerror=()=>toast('خواندن عکس ممکن نشد');
+    im.src=d;
+  });
+}
+
+/* ---------- رسم لایه‌ها و المان‌ها روی نقشه باز ---------- */
+function mlDraw(){
+  const svg=$('map-layersvg'), holder=$('map-layerelems');
+  if(!svg||!holder) return;
+  if(!MAP.open){ svg.style.display='none'; holder.innerHTML=''; return; }
+  const wrap=$('map-wrap'), vw=wrap.clientWidth, vh=wrap.clientHeight;
+  const cx=mLon2x(MAP.lon,MAP.z), cy=mLat2y(MAP.lat,MAP.z);
+  const px=(lat,lon)=>[mLon2x(lon,MAP.z)-cx+vw/2, mLat2y(lat,MAP.z)-cy+vh/2];
+  let s='';
+  mlLayers().forEach(l=>{
+    if(l.visible===false) return;
+    const col=mlColorOf(l.color);
+    (l.shapes||[]).forEach(sh=>{
+      if(!sh.pts||sh.pts.length<3) return;
+      const pts=sh.pts.map(p=>px(p[0],p[1]));
+      s+='<polygon points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+
+        '" fill="'+col+'" fill-opacity="0.22" stroke="'+col+'" stroke-width="2" stroke-linejoin="round"/>';
+      const c=mlCenter(sh), pc=px(c[0],c[1]);
+      if(pc[0]>-40&&pc[0]<vw+40&&pc[1]>-20&&pc[1]<vh+20){
+        s+='<g><rect x="'+(pc[0]-sh.title.length*3.4-6).toFixed(1)+'" y="'+(pc[1]-16).toFixed(1)+'" width="'+(sh.title.length*6.8+12).toFixed(1)+'" height="17" rx="5" fill="rgba(10,25,15,.72)"/>'+
+          '<text x="'+pc[0].toFixed(1)+'" y="'+(pc[1]-4).toFixed(1)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">'+esc(sh.title||'')+'</text></g>';
+      }
+    });
+  });
+  svg.setAttribute('width',vw); svg.setAttribute('height',vh);
+  svg.setAttribute('viewBox','0 0 '+vw+' '+vh);
+  svg.innerHTML=s; svg.style.display=s?'block':'none';
+  /* المان‌ها */
+  let h='';
+  mlElems().forEach(e=>{
+    const l=mlLayer(e.layerId);
+    if(l&&l.visible===false) return;
+    const p=px(e.lat,e.lon);
+    if(p[0]<-30||p[0]>vw+30||p[1]<-30||p[1]>vh+30) return;
+    h+='<div class="map-el" data-id="'+e.id+'" style="left:'+p[0].toFixed(1)+'px;top:'+p[1].toFixed(1)+'px">'+
+      '<span class="chip">'+((ELM_TYPES[e.type]||ELM_TYPES.other)[0])+'</span>'+
+      (e.name?'<span class="lb">'+esc(e.name)+'</span>':'')+'</div>';
+  });
+  holder.innerHTML=h;
+}
+function mlBadge(txt){
+  const b=$('map-modebadge'); if(!b) return;
+  b.textContent=txt||''; b.classList.toggle('on',!!txt);
+}
+function mlLayerbarRender(){
+  const bar=$('map-layerbar'); if(!bar) return;
+  const ls=mlLayers();
+  if(!ls.length){
+    bar.innerHTML='<div class="tiny" style="display:flex;align-items:center;gap:8px">هنوز لایه‌ای ندارید — از «🧩» استودیو لایه‌ها را باز کنید.<button class="btn sm" style="flex:none" onclick="openLayersStudio()">استودیو</button></div>';
+    return;
+  }
+  bar.innerHTML='<div class="ml-row" style="border-bottom:0"><span class="tiny" style="flex:1">لایه‌های روی نقشه:</span>'+
+    '<button class="btn ghost sm" onclick="openLayersStudio()">🧩 استودیو</button></div>'+
+    ls.map(l=>'<div class="ml-row"><span class="ml-dot" style="background:'+mlColorOf(l.color)+'"></span>'+
+      '<span class="nm">'+esc(l.name)+'</span>'+
+      '<span class="ct">'+faNum((l.shapes||[]).length)+' بخش · '+faNum(mlElems().filter(e=>e.layerId===l.id).length)+' المان</span>'+
+      '<button class="btn '+(l.visible===false?'ghost':'sec')+' sm" onclick="mlToggleVis(\''+l.id+'\');mlLayerbarRender();mlDraw();">'+(l.visible===false?'نمایش':'پنهان')+'</button></div>').join('');
+}
+function openLayersBar(){
+  mlLayerbarRender();
+  const bar=$('map-layerbar'); if(bar) bar.classList.toggle('on');
+}
+
+/* ---------- اتصال اولیه ---------- */
+(function mlInit(){
+  const holder=$('map-layerelems');
+  if(holder) holder.addEventListener('click',e=>{
+    const t=e.target.closest('.map-el'); if(!t) return;
+    mlElemEdit(t.dataset.id);
+  });
+  const lb=$('map-layers-open'); if(lb) lb.addEventListener('click',()=>openLayersBar());
+  const eb=$('btn-elem-save'); if(eb) eb.addEventListener('click',mlElemSave);
+  const ed=$('btn-elem-del'); if(ed) ed.addEventListener('click',mlElemDel);
+  const em=$('btn-elem-move'); if(em) em.addEventListener('click',mlElemMove);
+  const ec=$('btn-elem-img-clear'); if(ec) ec.addEventListener('click',()=>{
+    const d=ML_ELEM?mlElem(ML_ELEM):ML_DRAFT; if(!d) return;
+    d.img=''; $('elem-imgprev').innerHTML='<span class="tiny">عکس حذف شد.</span>';
+    if(ML_ELEM){ saveDB(); mlDraw(); }
+  });
+  ['elem-cam','elem-file'].forEach(id=>{ const f=$(id); if(f) f.addEventListener('change',e=>{ if(e.target.files[0]) mlElemImgPick(e.target.files[0]); }); });
+  const ba=$('btn-ml-add'); if(ba) ba.addEventListener('click',mlAddLayer);
+})();
+
+</script>
+<script>
+'use strict';
+/* ================= عکس باکیفیت ماهواره + تحلیل نقطه — نسخه ۰٫۳۴ =================
+   به خواست کاربر: زوم روی تصویر ماهواره‌ای نقشه + آماده‌سازی «عکس اصلاح‌شده باکیفیت»
+   همان کادر + تحلیل همان نقطه (محلی روی دستگاه، و با سرویس AI در صورت ثبت).
+   روش ساخت عکس: کاشی‌های واضح Esri World Imagery دور نقطه فعلی (۴×۴ کاشی در زوم
+   بالاتر) با همان کش آفلاین برنامه گرفته و در یک بوم ۱۰۲۴×۱۰۲۴ ترکیب می‌شود؛
+   سپس یک گذر بهبود (اشباع/کنتراست/روشنایی) روی بوم اعمال می‌شود. تحلیل محلی:
+   پوشش سبز، زمین لخت، آب/رطوبت، سایه و بافت — همه آفلاین؛ هیچ عکسی ارسال نمی‌شود
+   مگر با دکمه «تحلیل با AI» و اجازه صریح کاربر. */
+
+const SHOT={cv:null,img:null,lat:null,lon:null,z:null,busy:false};
+const SHOT_N=4;                      /* ۴×۴ کاشی */
+function shotLayer(){ return MAP_LAYERS.sat; }   /* منبع واضح Esri */
+
+function shotOpen(){
+  if(!MAP.open){ toast('اول نقشه را باز کنید — از ابزارها یا جزئیات زمین'); return; }
+  SHOT.cv=null; SHOT.img=null;
+  SHOT.lat=MAP.lat; SHOT.lon=MAP.lon; SHOT.z=MAP.z;
+  const b=$('shot-body'), r=$('shot-result');
+  if(b) b.innerHTML='<div class="tiny">مختصات مرکز کادر فعلی: <b dir="ltr">'+MAP.lat.toFixed(5)+' , '+MAP.lon.toFixed(5)+'</b> · زوم فعلی: '+faNum(MAP.z)+' — برای نتیجه بهتر، قبل از ساخت عکس روی نقطه موردنظر زوم کنید (تا ۱۹).</div>';
+  if(r) r.innerHTML='';
+  openModal('modal-shot');
+}
+/* گرفتن یک کاشی با کش آفلاین — خروجی Image آماده رسم (بدون خراب‌کردن بوم) */
+function shotTileImg(z,x,y){
+  return new Promise(res=>{
+    const key='sat/'+z+'/'+x+'/'+y;
+    const done=b=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=b; };
+    try{
+      if('indexedDB' in window){
+        idbGet('tile:'+key).then(hit=>{
+          if(hit&&hit.b){ done(URL.createObjectURL(hit.b)); return; }
+          return fetch(shotLayer().url(z,x,y),{signal:(()=>{const a=new AbortController();setTimeout(()=>a.abort(),15000);return a.signal;})(),mode:'cors'})
+            .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.blob(); })
+            .then(bl=>{ if(bl&&bl.size<2500000) idbSet('tile:'+key,{b:bl,t:Date.now(),ly:'sat',z:z}).then(()=>cacheTrim()).catch(()=>{}); done(URL.createObjectURL(bl)); })
+            .catch(()=>res(null));
+        }).catch(()=>res(null));
+      }else shotFallback(z,x,y,res);
+    }catch(_){ shotFallback(z,x,y,res); }
+  });
+}
+function shotFallback(z,x,y,res){
+  const im=new Image();
+  if(location.protocol!=='file:') im.crossOrigin='anonymous';
+  im.onload=()=>res(im); im.onerror=()=>res(null);
+  im.src=shotLayer().url(z,x,y);
+}
+/* ساخت عکس باکیفیت کادر فعلی + بهبود رنگ */
+async function shotRun(){
+  if(SHOT.busy) return;
+  const r=$('shot-result'), btn=$('btn-shot-run');
+  SHOT.busy=true; if(btn){ btn.disabled=true; btn.textContent='⏳ در حال ساخت عکس…'; }
+  try{
+    const z=Math.min(19,Math.max(MAP_MINZ,SHOT.z+1));
+    const cx=mLon2x(SHOT.lon,z), cy=mLat2y(SHOT.lat,z);
+    const tx0=Math.floor(cx/256)-SHOT_N/2+1, ty0=Math.floor(cy/256)-SHOT_N/2+1;
+    const cv=document.createElement('canvas'); cv.width=256*SHOT_N; cv.height=256*SHOT_N;
+    const ctx=cv.getContext('2d');
+    ctx.fillStyle='#0e1411'; ctx.fillRect(0,0,cv.width,cv.height);
+    let got=0;
+    const jobs=[];
+    for(let dy=0;dy<SHOT_N;dy++)for(let dx=0;dx<SHOT_N;dx++){
+      const wx=((tx0+dx)%(1<<z)+(1<<z))%(1<<z), ty=ty0+dy;
+      if(ty<0||ty>=(1<<z)){ continue; }
+      jobs.push(shotTileImg(z,wx,ty).then(im=>{ if(im){ ctx.drawImage(im,dx*256,dy*256,256,256); got++; } }));
+    }
+    await Promise.all(jobs);
+    if(!got){ throw new Error('کاشی‌های ماهواره گرفته نشد — اینترنت/تحریم را بررسی کنید و دوباره امتحان کنید'); }
+    /* بوم بهبودیافته */
+    const ec=document.createElement('canvas'); ec.width=cv.width; ec.height=cv.height;
+    const ex=ec.getContext('2d');
+    try{ ex.filter='saturate(1.28) contrast(1.12) brightness(1.05)'; }catch(e){}
+    ex.drawImage(cv,0,0);
+    SHOT.cv=ec;
+    /* مرکز واقعی داخل عکس */
+    const px=(cx-tx0*256), py=(cy-ty0*256);
+    SHOT.marker={x:px,y:py};
+    const body=$('shot-body');
+    if(body) body.innerHTML='<div class="tiny" style="margin-top:6px">✔ عکس باکیفیت ساخته شد ('+faNum(1024)+'×'+faNum(1024)+' — '+faNum(got)+' کاشی). نقطه انتخابی با نشانگر نشان داده شده است:</div>'+
+      '<div style="position:relative;margin-top:8px"><canvas id="shot-canvas" width="'+ec.width+'" height="'+ec.height+'" style="width:100%;border-radius:12px;border:1px solid var(--line)"></canvas></div>'+
+      '<div class="zoombar" data-cv="shot-canvas" style="margin-top:6px"><span class="tiny">🔍 بزرگ‌نمایی:</span><button class="zb" data-z="in">＋</button><button class="zb" data-z="out">−</button><button class="zb" data-z="reset">↺</button><span class="tiny">دو انگشت = زوم · یک انگشت = جابه‌جایی</span></div>'+
+      '<div class="row" style="margin-top:8px"><button class="btn sec sm" id="btn-shot-save">💾 ذخیره عکس در پایش‌ها</button><button class="btn sec sm" id="btn-shot-dl">⬇️ دانلود عکس</button>'+(aiList().length?'<button class="btn acc sm" id="btn-shot-ai">🤖 تحلیل با AI</button>':'')+'</div>'+
+      '<div id="shot-analysis" style="margin-top:8px"></div>';
+    zoomReset('shot-canvas');
+    document.querySelectorAll('#shot-body .zoombar').forEach(bar=>{
+      bar.querySelectorAll('.zb').forEach(b=>b.addEventListener('click',()=>{
+        const a=b.dataset.z;
+        if(a==='in') zoomBy('shot-canvas',1.45); else if(a==='out') zoomBy('shot-canvas',1/1.45); else zoomReset('shot-canvas');
+      }));
+    });
+    zoomBind('shot-canvas',{
+      active:()=>!!SHOT.cv,
+      start:p=>{ SHOT.drag=p; },
+      move:p=>{ if(!SHOT.drag) return; const zz=zst('shot-canvas'); zz.x+=p.x-SHOT.drag.x; zz.y+=p.y-SHOT.drag.y; zoomApply('shot-canvas'); },
+      cancel:()=>{ SHOT.drag=null; },
+      end:()=>{ SHOT.drag=null; }
+    });
+    /* رسم روی canvas نمایشی با نشانگر نقطه */
+    const dcv=$('shot-canvas');
+    const dctx=dcv.getContext('2d');
+    dctx.drawImage(ec,0,0);
+    dctx.strokeStyle='#ef4444'; dctx.lineWidth=3;
+    dctx.beginPath(); dctx.arc(px,py,13,0,Math.PI*2); dctx.stroke();
+    dctx.beginPath(); dctx.moveTo(px-22,py); dctx.lineTo(px+22,py); dctx.moveTo(px,py-22); dctx.lineTo(px,py+22); dctx.stroke();
+    const sa=$('btn-shot-save'), da=$('btn-shot-dl'), aa=$('btn-shot-ai');
+    if(sa) sa.addEventListener('click',shotSave);
+    if(da) da.addEventListener('click',shotDownload);
+    if(aa) aa.addEventListener('click',shotAI);
+    /* تحلیل محلی — آفلاین */
+    const an=shotAnalyze(ec);
+    SHOT.last=an;
+    $('shot-analysis').innerHTML=shotAnalysisHTML(an);
+  }catch(e){
+    if(r) r.innerHTML='<div class="hint warn" style="margin-top:8px">⚠ '+esc(e.message||'ساخت عکس ناموفق بود')+'</div>';
+  }
+  SHOT.busy=false; if(btn){ btn.disabled=false; btn.textContent='🛰 ساخت عکس باکیفیت این کادر'; }
+}
+/* ---------- تحلیل محلی رنگ تصویر (آفلاین) ---------- */
+function shotAnalyze(cv){
+  const N=224;
+  const tc=document.createElement('canvas'); tc.width=N; tc.height=N;
+  const tx=tc.getContext('2d');
+  tx.drawImage(cv,0,0,N,N);
+  const d=tx.getImageData(0,0,N,N).data;
+  let veg=0,bare=0,water=0,dark=0,n=N,exg=0,gli=0,sr=0,sg=0,sb=0,edge=0,lastL=-1;
+  for(let i=0;i<d.length;i+=4){
+    const r=d[i],g=d[i+1],b=d[i+2];
+    const lum=0.299*r+0.587*g+0.114*b;
+    sr+=r; sg+=g; sb+=b;
+    if(g>r+10&&g>b+8&&g>50) veg++;
+    else if(b>r+6&&b>=g&&b>45) water++;
+    else if(lum>145&&Math.abs(r-g)<28&&Math.abs(g-b)<28) bare++;
+    else if(lum<52) dark++;
+    const p=(2*g-r-b)/(4*255);
+    exg+=p; gli+=(2*g-r-b)/(Math.max(20,g+r+b));
+    if(lastL>=0) edge+=Math.abs(lum-lastL);
+    lastL=lum;
+  }
+  n=d.length/4;
+  return {veg:veg/n*100,water:water/n*100,bare:bare/n*100,dark:dark/n*100,
+    exg:exg/n*3, gli:gli, vari:(sg-sr)/Math.max(20,(sg-sr)+sb||1),
+    texture:edge/n, mr:sr/n, mg:sg/n, mb:sb/n};
+}
+function shotAnalysisHTML(a){
+  const cov=Math.round(a.veg);
+  const interp=cov>=45?'پوشش گیاهی خوب و متراکم در این کادر دیده می‌شود.'
+    :cov>=22?'پوشش گیاهی متوسط — بخشی از کادر سبز و بخشی لخت/کم‌رون است.'
+    :(a.water>=12?'سطح مرطوب یا پوشش آبی در کادر دیده می‌شود.'
+    :(a.bare>=45?'کادر عمدتاً زمین لخت/کم‌پوشش است (خاک لخت، جاده یا دوره آیش).':'پوشش گیاهی کم — بررسی زمستانی بودن، خشکی یا برداشت اخیر را در نظر بگیرید.'));
+  const sw='<div class="soil-swatch"><i style="background:rgb('+Math.round(a.mr)+','+Math.round(a.mg)+','+Math.round(a.mb)+')"></i></div>';
+  let h='<div class="soil-metrics">'+
+    '<div class="soil-m"><div class="k">پوشش سبز تقریبی</div><div class="v">'+faNum(cov)+'٪</div></div>'+
+    '<div class="soil-m"><div class="k">زمین لخت / روشن</div><div class="v">'+faNum(Math.round(a.bare))+'٪</div></div>'+
+    '<div class="soil-m"><div class="k">آب / سطح مرطوب</div><div class="v">'+faNum(Math.round(a.water))+'٪</div></div>'+
+    '<div class="soil-m"><div class="k">سایه / پوشش تیره</div><div class="v">'+faNum(Math.round(a.dark))+'٪</div></div>'+
+    '<div class="soil-m"><div class="k">شاخص سبزینگی (ExG)</div><div class="v">'+faDec(Math.max(-9,Math.min(9,a.exg)),2)+'</div></div>'+
+    '<div class="soil-m"><div class="k">بافت تصویر (جزئیات)</div><div class="v">'+(a.texture>18?'زیاد — پوشش متراکم یا ناهمگون':(a.texture>10?'متوسط':'کم — سطح یکنواخت'))+'</div></div>'+
+    '</div>'+sw+'<div class="hint" style="margin-top:8px">🌦 تفسیر: '+interp+' این تحلیل از رنگ کاشی‌های ماهواره روی همین دستگاه محاسبه می‌شود؛ برای شاخص دقیق NDVI از تب «ماهواره Sentinel» و برای تصمیم نهایی، بازدید میدانی را کنار بگذارید.</div>';
+  return h;
+}
+/* ---------- ذخیره / دانلود / AI ---------- */
+function shotThumb(){
+  try{
+    const tc=document.createElement('canvas'); tc.width=tc.height=96;
+    const s=Math.min(SHOT.cv.width,SHOT.cv.height);
+    tc.getContext('2d').drawImage(SHOT.cv,(SHOT.cv.width-s)/2,(SHOT.cv.height-s)/2,s,s,0,0,96,96);
+    return tc.toDataURL('image/jpeg',0.6);
+  }catch(e){ return ''; }
+}
+function shotSave(){
+  if(!SHOT.cv){ toast('اول عکس را بسازید'); return; }
+  const a=SHOT.last||shotAnalyze(SHOT.cv);
+  const th=shotThumb();
+  if(!th){ toast('ذخیره بوم تصویر امن نشد — عکس با منبع مستقیم بارگیری شده است؛ دوباره امتحان کنید'); return; }
+  DB.sat.push({id:uid(),farmId:curFarmId(),cropId:null,date:todayJ(),
+    vari:+(a.vari||0).toFixed(3),gli:+(a.gli||0).toFixed(3),exg:+(a.exg||0).toFixed(3),
+    cov:Math.round(a.veg),
+    note:'عکس باکیفیت نقشه · '+SHOT.lat.toFixed(4)+','+SHOT.lon.toFixed(4),
+    thumb:th});
+  saveDB();
+  if(typeof renderMonitor==='function') renderMonitor(DB.photos.length?DB.photos[DB.photos.length-1]:null,farmSat().length?farmSat()[farmSat().length-1]:null);
+  toast('✔ عکس و شاخص پوشش در «آخرین پایش‌ها» ذخیره شد');
+}
+function shotDownload(){
+  if(!SHOT.cv){ toast('اول عکس را بسازید'); return; }
+  try{
+    const a=document.createElement('a');
+    a.href=SHOT.cv.toDataURL('image/jpeg',0.92);
+    a.download='barash-sat-'+SHOT.lat.toFixed(4)+'-'+SHOT.lon.toFixed(4)+'.jpg';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('⬇️ عکس دانلود شد');
+  }catch(e){ toast('دانلود ممکن نشد — بوم تصویر امن نیست'); }
+}
+async function shotAI(){
+  if(!SHOT.cv){ toast('اول عکس را بسازید'); return; }
+  const svc=aiList()[0]; if(!svc){ toast('اول سرویس AI را در تنظیمات ثبت کنید'); return; }
+  const box=$('shot-analysis');
+  box.innerHTML='<div class="row"><span class="spin"></span><span class="tiny">در حال ارسال عکس به «'+esc(svc.name)+'»… فقط با اجازه شما انجام می‌شود.</span></div>';
+  try{
+    const sc=document.createElement('canvas');
+    const s=Math.min(1,640/Math.max(SHOT.cv.width,SHOT.cv.height));
+    sc.width=Math.round(SHOT.cv.width*s); sc.height=Math.round(SHOT.cv.height*s);
+    sc.getContext('2d').drawImage(SHOT.cv,0,0,sc.width,sc.height);
+    const dataUrl=sc.toDataURL('image/jpeg',0.72);
+    const a=SHOT.last||shotAnalyze(SHOT.cv);
+    const prompt='عکس ماهواره‌ای باکیفیت زمین من را تحلیل کن. مختصات: '+SHOT.lat.toFixed(5)+','+SHOT.lon.toFixed(5)+
+      '. آمار تحلیل محلی: پوشش سبز '+Math.round(a.veg)+'٪، زمین لخت '+Math.round(a.bare)+'٪، آب/رطوبت '+Math.round(a.water)+'٪، سایه '+Math.round(a.dark)+'٪، بافت '+a.texture.toFixed(1)+
+      '. به فارسی ساده و کشاورزانه بنویس: ۱) وضعیت پوشش و زمین ۲) دو احتمال اصلی برای وضعیت فعلی (فصل، آیش، آبیاری، خشکی و…) ۳) سه پیشنهاد عملی بعدی. پاسخ کوتاه و بندبندی‌شده باشد.';
+    const t=await aiChat(svc,[
+      {role:'user',content:[
+        {type:'text',text:prompt},
+        {type:'image_url',image_url:{url:dataUrl}}
+      ]}
+    ],{max_tokens:900});
+    box.innerHTML='<div class="card" style="padding:10px 12px"><div style="font-weight:800;font-size:13px;margin-bottom:4px">🤖 تحلیل سرویس AI</div><div class="tiny" style="line-height:2">'+esc(t).replace(/\n/g,'<br>')+'</div></div>';
+    toast('✔ تحلیل AI آماده شد');
+  }catch(e){
+    box.innerHTML='<div class="hint warn">⚠ تحلیل AI ناموفق بود: '+esc(e.message)+'</div>';
+  }
+}
+(function shotInit(){
+  const b=$('btn-shot-run'); if(b) b.addEventListener('click',shotRun);
+  const mb=$('map-shot-open'); if(mb) mb.addEventListener('click',shotOpen);
+})();
+
+</script>
+<script>
+'use strict';
+/* ================= تحلیل خاک با عکس — نسخه ۰٫۳۴ =================
+   به خواست کاربر: امکان تحلیل و بررسی خاک با ثبت عکس.
+   عکس خاک روی همین دستگاه تحلیل می‌شود (بدون ارسال): رنگ غالب و پالت رنگ،
+   روشنایی، بافت تقریبی از تراکم لبه‌ها، مواد آلی (سهم رنگ تیره)، سفیدی سطحی
+   (نمک/آهک)، رطوبت ظاهری و گرایش pH — با توصیه عملی و ثبت در تاریخچه.
+   اگر سرویس AI ثبت شده باشد، تحلیل پیشرفته با همان عکس هم در دسترس است.
+   این تحلیل تقریبی است؛ آزمایش خاک آزمایشگاهی مرجع رسمی است. */
+
+const SOIL={cv:null,busy:false};
+const SOIL_IMG_MAX=560;
+
+function soilOpen(){
+  SOIL.cv=null;
+  $('soil-preview').innerHTML='<div class="tiny">هنوز عکسی انتخاب نشده است.</div>';
+  $('soil-result').innerHTML='';
+  $('btn-soil-run').style.display='none';
+  soilHistoryRender();
+  openModal('modal-soil');
+}
+function soilPick(file){
+  fileToDataUrl(file,d=>{
+    const im=new Image();
+    im.onload=()=>{
+      const s=Math.min(1,SOIL_IMG_MAX/Math.max(im.width,im.height));
+      const cv=document.createElement('canvas');
+      cv.width=Math.round(im.width*s); cv.height=Math.round(im.height*s);
+      cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+      SOIL.cv=cv;
+      $('soil-preview').innerHTML='<img src="'+cv.toDataURL('image/jpeg',0.82)+'" alt="" style="max-width:100%;border-radius:12px;border:1px solid var(--line)">';
+      $('btn-soil-run').style.display='';
+      $('soil-result').innerHTML='';
+    };
+    im.onerror=()=>toast('خواندن عکس ممکن نشد');
+    im.src=d;
+  });
+}
+/* ---------- تحلیل پیکسلی خاک (آفلاین) ---------- */
+function soilAnalyze(cv){
+  const N=200;
+  const tc=document.createElement('canvas'); tc.width=N; tc.height=N;
+  const tx=tc.getContext('2d'); tx.drawImage(cv,0,0,N,N);
+  const d=tx.getImageData(0,0,N,N).data;
+  let n=d.length/4, dark=0, bright=0, white=0, satSum=0, lumSum=0, brown=0, redish=0, gray=0, yellowish=0, greenish=0, edge=0, lastL=-1;
+  for(let i=0;i<d.length;i+=4){
+    const r=d[i],g=d[i+1],b=d[i+2];
+    const mx=Math.max(r,g,b), mn=Math.min(r,g,b);
+    const lum=0.299*r+0.587*g+0.114*b;
+    const sat=mx===0?0:(mx-mn)/mx;
+    lumSum+=lum; satSum+=sat;
+    if(lum<62) dark++;
+    else if(lum>196&&sat<0.16) white++;
+    else if(lum>168) bright++;
+    if(r>g&&g>=b&&sat>=0.14&&lum>=62) brown++;
+    if(r>g*1.35&&r>b*1.2&&lum>=55) redish++;
+    if(sat<0.12&&lum>=62&&lum<=196) gray++;
+    if(r>b+30&&g>r*0.8&&lum>=110&&sat>=0.18&&g>b) yellowish++;
+    if(g>r+8&&g>b+8) greenish++;
+    if(lastL>=0) edge+=Math.abs(lum-lastL);
+    lastL=lum;
+  }
+  const p=v=>v/n*100;
+  const lum=lumSum/n, sat=satSum/n, tex=edge/n;
+  /* دسته‌بندی بافت تقریبی */
+  let texture='لومی (متوسط)';
+  if(tex>26) texture='دانه‌درشت / خرده‌سنگی یا کلوخه‌ای';
+  else if(tex<11) texture='نرم و یکنواخت (سیلت/رسی فشرده)';
+  /* گرایش pH و مواد آلی */
+  const om=p(dark);
+  const phTrend=redish>18?'قلیایی/آهکی احتمالی (رنگ سرخ‌مایل — آهن بالا)':(om>32?'خنثی تا کمی اسیدی احتمالی (خاک تیره پرآلی)':(gray>30?'بی‌تفاوت تا قلیایی احتمالی (رنگ خاکستری)':'خنثی احتمالی'));
+  const moist=(om>30&&sat<0.3)||(lum<85&&sat<0.25)?'مرطوب تا نیمه‌مرطوب':(lum>150&&sat<0.2?'خشک تا نیمه‌خشک':'نیمه‌مرطوب');
+  const saline=white>9;
+  /* توصیه‌ها */
+  const rec=[];
+  if(om<12) rec.push('مواد آلی کم است — افزودن کود حیوانی پوسیده، کمپوست یا مالچ سبزی سطح خاک را بهبود می‌دهد.');
+  else rec.push('سهم مواد آلی خوب به نظر می‌رسد — با کمپوست‌دهی سالانه همین سطح را نگه دارید.');
+  if(texture.indexOf('دانه‌درشت')>=0) rec.push('بافت درشت: آب زود شسته می‌شود — آبیاری‌های سبک‌تر و پرتعداد، و مخلوط کردن کود با خاک بهتر از پخش سطحی است.');
+  if(texture.indexOf('نرم')>=0) rec.push('بافت نرم/فشرده: خطر واشدگی و کم‌هوایی ریشه — کانال‌کمی، افزودن ماسه/کمپوست درشت و پرهیز از تردد در خاک خیس.');
+  if(saline) rec.push('لکه‌های سفید سطحی نشانه نمک/آهک است — آب‌شویی با آبیاری سنگین در زمستان و پرهیز از کودهای نمکی توصیه می‌شود.');
+  if(moist.indexOf('خشک')>=0) rec.push('خاک خشک است — پیش از کاشت، پیش‌آبیاری و مالچ برای حفظ رطوبت کمک می‌کند.');
+  return {lum:lum,sat:sat,tex:tex,texture:texture,om:om,phTrend:phTrend,moist:moist,saline:saline,
+    brown:p(brown),redish:p(redish),gray:p(gray),yellowish:p(yellowish),greenish:p(greenish),dark:p(dark),white:p(white),bright:p(bright)};
+}
+function soilClassHTML(a){
+  const sw='<div class="soil-swatch">'+
+    '<i style="background:rgb(90,66,42)" title="قهوه‌ای تیره"></i>'+
+    '<i style="background:rgb(150,110,66)" title="قهوه‌ای"></i>'+
+    '<i style="background:rgb(196,142,86)" title="بژ"></i>'+
+    '<i style="background:rgb(214,92,60)" title="سرخ‌مایل"></i>'+
+    '<i style="background:rgb(168,170,172)" title="خاکستری"></i></div>';
+  return '<div class="soil-metrics">'+
+    '<div class="soil-m"><div class="k">بافت تقریبی</div><div class="v">'+a.texture+'</div></div>'+
+    '<div class="soil-m"><div class="k">مواد آلی ظاهری</div><div class="v">'+faNum(Math.round(a.om))+'٪ '+(a.om>=24?'(خوب)':(a.om>=12?'(متوسط)':'(کم)'))+'</div></div>'+
+    '<div class="soil-m"><div class="k">رطوبت ظاهری</div><div class="v">'+a.moist+'</div></div>'+
+    '<div class="soil-m"><div class="k">گرایش pH</div><div class="v">'+a.phTrend+'</div></div>'+
+    (a.saline?'<div class="soil-m" style="border-color:var(--danger)"><div class="k">نمک سطحی</div><div class="v" style="color:var(--danger)">لکه سفید دیده شد</div></div>':'<div class="soil-m"><div class="k">نمک سطحی</div><div class="v">نشانه‌ای دیده نشد</div></div>')+
+    '<div class="soil-m"><div class="k">بافت تصویر (جزئیات)</div><div class="v">'+faNum(Math.round(a.tex))+'</div></div>'+
+    '</div>'+sw+
+    '<div class="tiny" style="margin-top:6px">ترکیب رنگی دیده‌شده: قهوه‌ای '+faNum(Math.round(a.brown))+'٪ · سرخ‌مایل '+faNum(Math.round(a.redish))+'٪ · خاکستری '+faNum(Math.round(a.gray))+'٪ · زردمایل '+faNum(Math.round(a.yellowish))+'٪ · تیره '+faNum(Math.round(a.dark))+'٪'+(a.greenish>4?' · ⚠ سهم سبز '+faNum(Math.round(a.greenish))+'٪ (علف هرز یا بقایای گیاهی در کادر)':'')+'</div>'+
+    '<div class="hint" style="margin-top:8px">🧑‍🌾 توصیه: '+a.recs.join(' ')+' این نتیجه از رنگ و بافت عکس و روی همین دستگاه به‌دست آمده و تقریبی است؛ برای تصمیم کودی/اصلاحی دقیق، آزمایش خاک آزمایشگاهی را جایگزین کنید.</div>';
+}
+function soilRun(){
+  if(!SOIL.cv||SOIL.busy) return;
+  SOIL.busy=true;
+  const btn=$('btn-soil-run'); if(btn) btn.disabled=true;
+  try{
+    const a=soilAnalyze(SOIL.cv);
+    a.recs=[
+      (a.om<12?'مواد آلی کم است — افزودن کود حیوانی پوسیده، کمپوست یا مالچ سطح خاک را بهبود می‌دهد.':'سهم مواد آلی خوب است — با کمپوست‌دهی سالانه حفظش کنید.'),
+      (a.tex>26?'بافت درشت: آبیاری سبک‌تر و پرتعداد بهتر است؛ کود را با خاک مخلوط کنید.':(a.tex<11?'بافت نرم/فشرده: کانال‌کمی و افزودن کمپوست درشت؛ در خاک خیس تردد نکنید.':'بافت متوسط لومی — مدیریت متعارف آبیاری و کوددهی کافی است.')),
+      (a.saline?'لکه سفید سطحی نشانه نمک/آهک است — آب‌شویی زمستانی و پرهیز از کود نمکی توصیه می‌شود.':''),
+      (a.moist.indexOf('خشک')>=0?'خاک خشک است — پیش‌آبیاری پیش از کاشت و مالچ برای حفظ رطوبت مفید است.':'')
+    ].filter(Boolean);
+    SOIL.last=a;
+    $('soil-result').innerHTML='<div class="divider"></div><div style="font-weight:800;font-size:13px;margin-bottom:6px">🧪 نتیجه تحلیل</div>'+soilClassHTML(a)+
+      '<div class="row" style="margin-top:10px">'+(aiList().length?'<button class="btn acc sm" id="btn-soil-ai">🤖 تحلیل با AI</button>':'')+'</div>'+
+      '<div id="soil-savebox" style="margin-top:8px"></div>';
+    const ab=$('btn-soil-ai'); if(ab) ab.addEventListener('click',soilAI);
+    const sb=$('soil-savebox');
+    sb.innerHTML='<div class="row" style="gap:6px"><select id="soil-field" style="flex:1"><option value="">— بدون مکان —</option>'+farmFields().map(f=>'<option value="'+f.id+'">'+esc(f.name)+'</option>').join('')+'</select>'+
+      '<input type="text" id="soil-note" placeholder="یادداشت کوتاه" style="flex:1">'+
+      '<button class="btn sm" id="btn-soil-save">💾 ثبت</button></div>';
+    sb.querySelector('#btn-soil-save').addEventListener('click',soilSave);
+    soilHistoryRender();
+  }catch(e){
+    $('soil-result').innerHTML='<div class="hint warn">⚠ تحلیل ناموفق بود: '+esc(e.message)+'</div>';
+  }
+  SOIL.busy=false; if(btn) btn.disabled=false;
+}
+function soilThumb(cv){
+  try{
+    const tc=document.createElement('canvas'); tc.width=tc.height=112;
+    const s=Math.min(cv.width,cv.height);
+    tc.getContext('2d').drawImage(cv,(cv.width-s)/2,(cv.height-s)/2,s,s,0,0,112,112);
+    return tc.toDataURL('image/jpeg',0.62);
+  }catch(e){ return ''; }
+}
+function soilSave(){
+  if(!SOIL.cv||!SOIL.last){ toast('اول تحلیل را اجرا کنید'); return; }
+  const fid=$('soil-field')?$('soil-field').value:'';
+  const note=$('soil-note')?String($('soil-note').value||'').trim():'';
+  const a=SOIL.last;
+  DB.soil.push({id:uid(),farmId:curFarmId(),fieldId:fid||'',date:todayJ(),note:note,
+    res:{texture:a.texture,om:Math.round(a.om),phTrend:a.phTrend,moist:a.moist,saline:a.saline,tex:Math.round(a.tex)},
+    img:soilThumb(SOIL.cv)});
+  saveDB();
+  soilHistoryRender();
+  toast('✔ تحلیل خاک در تاریخچه ثبت شد');
+}
+function soilHistoryRender(){
+  const el=$('soil-history'); if(!el) return;
+  const list=DB.soil.filter(s=>inFarm(s));
+  if(!list.length){ el.innerHTML='<div class="empty">هنوز تحلیلی ثبت نشده است.</div>'; return; }
+  el.innerHTML=list.slice().reverse().slice(0,20).map(s=>{
+    const f=s.fieldId?getField(s.fieldId):null;
+    return '<div class="task"><div class="ic">'+(s.img?'<img src="'+s.img+'" alt="" style="width:34px;height:34px;border-radius:10px;object-fit:cover">':'🪨')+'</div>'+
+      '<div class="bd"><div class="tt">'+esc((s.res&&s.res.texture)||'تحلیل خاک')+' · مواد آلی '+faNum((s.res&&s.res.om)||0)+'٪</div>'+
+      '<div class="mt"><span>'+jStr(s.date)+'</span>'+(f?'<span class="badge-k gray">'+esc(f.name)+'</span>':'')+(s.note?'<span>'+esc(s.note)+'</span>':'')+'</div></div>'+
+      '<div class="act"><button class="btn warn sm" onclick="soilDel(\''+s.id+'\')">🗑</button></div></div>';
+  }).join('');
+}
+function soilDel(id){
+  confirmBox('حذف تحلیل خاک','این رکورد از تاریخچه حذف شود؟','بله، حذف کن',()=>{
+    DB.soil=DB.soil.filter(s=>s.id!==id);
+    saveDB(); soilHistoryRender(); toast('حذف شد');
+  });
+}
+async function soilAI(){
+  if(!SOIL.cv){ toast('اول عکس بگیرید'); return; }
+  const svc=aiList()[0]; if(!svc){ toast('اول سرویس AI را در تنظیمات ثبت کنید'); return; }
+  const box=$('soil-result');
+  box.insertAdjacentHTML('afterbegin','<div class="row" id="soil-ai-busy"><span class="spin"></span><span class="tiny">در حال ارسال عکس به «'+esc(svc.name)+'»… فقط با اجازه شما.</span></div>');
+  try{
+    const sc=document.createElement('canvas');
+    const s=Math.min(1,640/Math.max(SOIL.cv.width,SOIL.cv.height));
+    sc.width=Math.round(SOIL.cv.width*s); sc.height=Math.round(SOIL.cv.height*s);
+    sc.getContext('2d').drawImage(SOIL.cv,0,0,sc.width,sc.height);
+    const a=SOIL.last||soilAnalyze(SOIL.cv);
+    const prompt='عکس خاک مزرعه/باغ من را تحلیل کن. آمار تحلیل محلی دستگاه: بافت تقریبی '+a.texture+'، مواد آلی ظاهری '+Math.round(a.om)+'٪، رطوبت '+a.moist+'، گرایش pH '+a.phTrend+(a.saline?'، نشانه نمک سطحی':'')+
+      '. به فارسی ساده بنویس: ۱) برداشت تو از این خاک ۲) دو نقطه قوت و دو مشکل محتمل ۳) سه اقدام عملی برای بهبود در فصل جاری. کوتاه و بندبندی‌شده.';
+    const t=await aiChat(svc,[{role:'user',content:[
+      {type:'text',text:prompt},
+      {type:'image_url',image_url:{url:sc.toDataURL('image/jpeg',0.72)}}
+    ]}],{max_tokens:900});
+    const busy=$('soil-ai-busy'); if(busy) busy.remove();
+    box.insertAdjacentHTML('afterbegin','<div class="card" style="padding:10px 12px;margin-bottom:8px"><div style="font-weight:800;font-size:13px;margin-bottom:4px">🤖 تحلیل سرویس AI</div><div class="tiny" style="line-height:2">'+esc(t).replace(/\n/g,'<br>')+'</div></div>');
+    toast('✔ تحلیل AI آماده شد');
+  }catch(e){
+    const busy=$('soil-ai-busy'); if(busy) busy.remove();
+    box.insertAdjacentHTML('afterbegin','<div class="hint warn">⚠ تحلیل AI ناموفق بود: '+esc(e.message)+'</div>');
+  }
+}
+(function soilInit(){
+  const cam=$('soil-cam'), fil=$('soil-file'), run=$('btn-soil-run'), op=$('btn-soil-open');
+  if(cam) cam.addEventListener('change',e=>{ if(e.target.files[0]) soilPick(e.target.files[0]); });
+  if(fil) fil.addEventListener('change',e=>{ if(e.target.files[0]) soilPick(e.target.files[0]); });
+  if(run) run.addEventListener('click',soilRun);
+  if(op) op.addEventListener('click',soilOpen);
+})();
+
+</script>
+<script>
+'use strict';
+/* ================= اعلان ثابت نوار اطلاع‌رسانی — نسخه ۰٫۳۴ =================
+   به خواست کاربر: نمایش یک نوتیفیکیشن ثابت مثل برنامه «تقویم فارسی» که همیشه
+   در نوار اطلاع‌رسانی می‌ماند و برنامه را در حافظه دستگاه نگاه می‌دارد.
+   روش (بدون سرور): سرویس‌کار یک اعلان بی‌صدا با tag ثابت می‌سازد و با
+   requireInteraction روی اندروید/دسکتاپ کروم تا وقتی کاربر آن را ببندد می‌ماند.
+   محتوای اعلان (خلاصه کارهای امروز + هوا) وقتی اپ باز است به‌روز می‌شود؛
+   سرویس‌کار وضعیت روشن/خاموش را در حافظه خود نگه می‌دارد و پس از ری‌استارت
+   سرویس‌کار (activate) دوباره همان اعلان را می‌سازد.
+   محدودیت صادقانه: در iOS اعلان ثابت پشتیبانی نمی‌شود و هیچ‌راه وبی نمی‌تواند
+   مانند سرویس بومی، اندروید را از حذف برنامه از حافظه «مطمئن» کند — این اعلان
+   مانند تقویم فارسی بهترین امکان درون وب/TWA است. */
+
+function stickyPayload(){
+  const tj=todayJ(), tn=jToDayNum(tj);
+  const ft=(typeof farmTasks==='function')?farmTasks():DB.tasks;
+  const td=ft.filter(t=>!t.done&&taskDayNum(t)===tn).length;
+  const od=ft.filter(t=>!t.done&&taskDayNum(t)<tn).length;
+  let body='';
+  body+=(td||od)?('کارها: '+faNum(td)+' امروز'+(od?' · '+faNum(od)+' عقب‌افتاده':'')):'کار معوقی ندارید';
+  /* خلاصه هوا از کش موجود — بدون هیچ درخواست تازه */
+  try{
+    const d=wxDataOf('me')||((DB.settings.wxData&&Object.values(DB.settings.wxData)[0])||null);
+    if(d&&d.cur){ body+=' · هوا: '+faNum(Math.round(d.cur.t))+'° — '+(WCODE[d.cur.code]||['',''])[1]; }
+  }catch(e){}
+  return {body:body};
+}
+async function stickySync(){
+  if(!('serviceWorker' in navigator)) return;
+  try{
+    const reg=await navigator.serviceWorker.ready;
+    if(!reg||!reg.active) return;
+    const on=!!DB.settings.stickyNotif;
+    if(on&&('Notification' in window)&&Notification.permission==='granted'){
+      const p=stickyPayload();
+      reg.active.postMessage({type:'barsh-sticky',on:true,
+        title:'🌾 بارش فعال است',body:p.body,desc:'لمس = باز شدن برنامه'});
+    }else{
+      reg.active.postMessage({type:'barsh-sticky',on:false});
+    }
+  }catch(e){ if(typeof dbgLog==='function') dbgLog('info','اعلان ثابت: '+e.message); }
+}
+async function stickyToggle(on){
+  DB.settings.stickyNotif=!!on; saveDB();
+  if(on){
+    if(!('Notification' in window)){ toast('این مرورگر اعلان پشتیبانی نمی‌کند'); DB.settings.stickyNotif=false; saveDB(); return; }
+    if(Notification.permission!=='granted'){
+      const p=await Notification.requestPermission();
+      if(p!=='granted'){ DB.settings.stickyNotif=false; saveDB(); toast('بدون اجازه اعلان، اعلان ثابت ساخته نمی‌شود'); stickyPaint(); return; }
+    }
+    toast('📌 اعلان ثابت فعال شد — در نوار اطلاع‌رسانی می‌ماند');
+  }else{
+    toast('اعلان ثابت خاموش شد');
+  }
+  stickyPaint();
+  stickySync();
+}
+function stickyPaint(){
+  const sw=$('sw-sticky'); if(sw) sw.checked=!!DB.settings.stickyNotif;
+}
+function stickyInit(){
+  stickyPaint();
+  setInterval(()=>{ if(document.visibilityState==='visible') stickySync(); },3600*1000);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) stickySync(); });
+  /* پس از ثبت سرویس‌کار هم یک‌بار همگام شود */
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.ready.then(()=>setTimeout(stickySync,1200)).catch(()=>{});
+  }
+}
+
+</script>
+<script>
+'use strict';
 /* ================= آب‌وهوای مناطق انتخاب‌شده — اسلایدی + نقاط دلخواه (نسخه ۰٫۸) =================
    هر ناحیه یک اسلاید است: همه مکان‌های دارای GPS + نقطه‌های دلخواه کاربر.
    نمایش نام موقعیت با نام بین‌المللی (پرانتز) بالای هر اسلاید؛ جابه‌جایی با کشیدن انگشت، دکمه ‹ › و نقطه‌ها.
@@ -11662,7 +12763,9 @@ let WX_DAY={};       /* جزئیات روزِ بازِ هر نقطه: {ptId: ش�
    اگر «فیلتر گروه» فعال باشد فقط مکان‌های همان گروه در اسلایدها می‌آیند (نسخه ۰٫۹). */
 function wxPoints(){
   const grp=DB.settings.wxGroup||'';
-  const arr=DB.fields.filter(f=>f.lat!=null&&f.lat!==''&&isFinite(+f.lat)&&(!grp||f.groupId===grp)).map(f=>({id:'f:'+f.id,kind:'field',name:f.name,lat:+f.lat,lon:+f.lon}));
+  const arr=[];
+  /* ۰٫۳۴: نقطه خودکار «موقعیت من» — آب‌وهوا برای همه کاربرها بدون ثبت مکان */
+  if(DB.settings.wxAuto!==false) arr.push({id:'me',kind:'auto',name:'موقعیت من',lat:((DB.settings.mePos||{}).lat||35.6892),lon:((DB.settings.mePos||{}).lon||51.389)});
   (DB.settings.wxPts||[]).forEach(p=>{ if(isFinite(+p.lat)&&isFinite(+p.lon)) arr.push({id:'c:'+p.id,kind:'custom',name:p.name||'',lat:+p.lat,lon:+p.lon}); });
   return arr;
 }
@@ -11846,7 +12949,7 @@ function wxSlideHTML(pt,idx,n){
   const cw=d?(WCODE[d.cur.code]||['🌡️','—']):null;
   const nm=(pt.name||((d&&d.place)?d.place:'نقطه دلخواه'));
   let h='<div class="wx-place">📍 <b>'+esc(nm)+'</b>'+
-    '<span class="badge-k '+(pt.kind==='field'?'':'blue')+'">'+(pt.kind==='field'?'مکان ثبت‌شده':'نقطه دلخواه')+'</span>'+
+    '<span class="badge-k '+(pt.kind==='field'?'':'blue')+'">'+(pt.kind==='field'?'مکان ثبت‌شده':(pt.kind==='auto'?'موقعیت خودکار':'نقطه دلخواه'))+'</span>'+
     (d?'<span class="tiny">'+esc(wxPlaceStr(pt,d))+'</span>':'')+
     (d?' <span class="tiny">'+jStr(todayJ())+'</span>':'')+
     '<span class="tiny" style="margin-inline-start:auto">'+faNum(idx+1)+' از '+faNum(n)+'</span></div>';
@@ -12009,11 +13112,13 @@ function wxManageHTML(){
   if(!pts.length) return '';
   let h='<div class="divider"></div><div style="font-weight:800;font-size:13px;margin-bottom:2px">📋 مدیریت نقاط آب‌وهوایی</div>';
   h+=pts.map(pt=>'<div class="wx-mg">'+
-    '<span class="nm">'+(pt.kind==='field'?'🌾 ':'📌 ')+esc(pt.name||'نقطه دلخواه')+' <span class="coords" dir="ltr">'+pt.lat.toFixed(3)+', '+pt.lon.toFixed(3)+'</span>'+(wxDataOf(pt.id)?' <span class="badge-k">دارد ✔</span>':' <span class="badge-k gray">بدون داده</span>')+'</span>'+
+    '<span class="nm">'+(pt.kind==='field'?'🌾 ':(pt.kind==='auto'?'📍 ':'📌 '))+esc(pt.name||'نقطه دلخواه')+' <span class="coords" dir="ltr">'+pt.lat.toFixed(3)+', '+pt.lon.toFixed(3)+'</span>'+(wxDataOf(pt.id)?' <span class="badge-k">دارد ✔</span>':' <span class="badge-k gray">بدون داده</span>')+'</span>'+
     '<span class="act"><button class="btn sec sm" onclick="wxFetchPt(\''+pt.id+'\')">⬇️</button>'+
-    (pt.kind==='custom'
-      ?'<button class="btn ghost sm" onclick="editWxPt(\''+pt.id+'\')">✏️</button><button class="btn warn sm" onclick="delWxPt(\''+pt.id+'\')">🗑</button>'
-      :'<button class="btn ghost sm" onclick="editField(\''+pt.id.slice(2)+'\')">✏️ مکان</button>')+
+    (pt.kind==='auto'
+      ?'<button class="btn ghost sm" onclick="wxAutoFetch(true)">↺ موقعیت من</button>'
+      :(pt.kind==='custom'
+        ?'<button class="btn ghost sm" onclick="editWxPt(\''+pt.id+'\')">✏️</button><button class="btn warn sm" onclick="delWxPt(\''+pt.id+'\')">🗑</button>'
+        :'<button class="btn ghost sm" onclick="editField(\''+pt.id.slice(2)+'\')">✏️ مکان</button>'))+
     '</span></div>').join('');
   h+='<div class="tiny" style="margin-top:4px">نقاط دلخواه (📌) فقط برای آب‌وهوا هستند و با ✏️/🗑 همین‌جا ویرایش یا حذف می‌شوند. مکان‌های ثبت‌شده (🌾) مشخصاتشان (نام، مساحت، GPS) با «✏️ مکان» ویرایش می‌شود و حذف آن‌ها در تب «دفتر» است — ویرایش GPS مکان، آب‌وهوای همان اسلاید را هم به‌روز می‌کند.</div>';
   return h;
@@ -12230,7 +13335,11 @@ function wxHomeHTML(){
   const idx=DB.settings.wxSlide||0;
   if(pts[idx]&&wxDataOf(pts[idx].id)){ pt=pts[idx]; d=wxDataOf(pts[idx].id); }
   else{ for(let i=0;i<pts.length;i++){ if(wxDataOf(pts[i].id)){ pt=pts[i]; d=wxDataOf(pts[i].id); break; } } }
-  if(!pt||!d) return '';
+  if(!pt||!d){
+    return '<div class="task" style="cursor:pointer" onclick="wxAutoFetch(true)"><div class="ic" style="background:var(--blue-soft)">🌦️</div>'+
+      '<div class="bd"><div class="tt">دریافت آب‌وهوای موقعیت شما</div><div class="mt"><span>با اجازه موقعیت، هوای همین‌جا خودکار می‌آید — برای همه کاربرها</span></div></div>'+
+      '<div class="act"><button class="btn ghost sm">دریافت</button></div></div>';
+  }
   const cw=WCODE[d.cur.code]||['🌡️',''];
   const D=d.daily;
   const p=/^(\d{4})-(\d{2})-(\d{2})/.exec(D.time[0]||'');
@@ -12245,6 +13354,33 @@ function wxHomeHTML(){
     '<div class="bd"><div class="tt">آب‌وهوا — '+(pt.name?esc(pt.name):'نقطه انتخابی')+' · اکنون '+faNum(Math.round(d.cur.t))+'°</div>'+
     '<div class="mt"><span>'+(j0?jStr(j0):'')+' · بیشینه '+faNum(Math.round(D.temperature_2m_max[0]))+'° / کمینه '+faNum(Math.round(D.temperature_2m_min[0]))+'°</span><span class="badge-k blue">'+cw[1]+'</span>'+badge.join('')+'</div></div>'+
     '<div class="act"><button class="btn ghost sm">جزئیات</button></div></div>';
+}
+
+/* ---------- آب‌وهوای خودکار «موقعیت من» — نسخه ۰٫۳۴ ----------
+   برای همه کاربرها: با باز شدن برنامه، اگر اجازه موقعیت بدهد، پیش‌بینی همین
+   موقعیت بی‌سروصدا دریافت و در خانه/ماهواره نمایش داده می‌شود؛ هر ۶ ساعت و با
+   بازگشت به اپ به‌روز می‌شود. بدون اجازه موقعیت، آخرین نقطه شناخته‌شده (نقشه/
+   دریافت قبلی) و در نبود آن پیش‌فرض تهران استفاده می‌شود تا هیچ کاربری بدون
+   آب‌وهوا نماند. داده در کش محلی ذخیره می‌شود و آفلاین هم دیده می‌شود. */
+async function wxAutoFetch(manual){
+  if(DB.settings.wxAuto===false) return;
+  if(navigator.onLine===false){ if(manual) toast('اینترنت در دسترس نیست — بعداً دوباره امتحان کنید'); return; }
+  const d=wxDataOf('me');
+  const stale=!d||(Date.now()-(d.fetchedAt||0)>6*3600*1000);
+  if(!stale&&!manual) return;
+  const got=(la,lo)=>{
+    DB.settings.mePos={lat:+la,lon:+lo}; saveDB();
+    wxFetchOne({id:'me',kind:'auto',name:'موقعیت من',lat:+la,lon:+lo},null);
+  };
+  const fallback=()=>{
+    const p=DB.settings.mePos||(DB.settings.mapLast||null);
+    if(p&&isFinite(+p.lat)){ got(p.lat,p.lon); }
+    else if(manual) toast('موقعیت در دسترس نبود — پیش‌بینی پیش‌فرض (تهران) فعال است؛ مکان‌های خودتان را هم از «دریافت همه» بگیرید');
+    else got(35.6892,51.389);
+  };
+  if(!navigator.geolocation){ fallback(); return; }
+  navigator.geolocation.getCurrentPosition(p=>got(p.coords.latitude,p.coords.longitude),fallback,
+    {enableHighAccuracy:false,timeout:8000,maximumAge:600000});
 }
 
 </script>
@@ -13286,7 +14422,7 @@ const HELP={
   crops:{icon:'🏡',name:'باغ من',go:'crops',
     one:'همه‌چیز در یک مقصد: زبانه «گیاهان» (محصولات زمین + گیاهان خانه) و زبانه «زمین‌ها» با صفحه جزئیات کامل.',
     steps:[
-      'باغ من دو زبانه دارد (۰٫۳۱): «🪴 گیاهان» برای محصولات زمین و گیاهان خانه و «🌍 زمین‌ها» برای مکان‌های دارای GPS. جست‌وجو و چیپ فیلتر گروه/محل بالای فهرست است — سوئیچ حالت حذف شده و هر آن‌چه ثبت کرده باشید در همین دو زبانه دیده می‌شود.',
+      'باغ من دو زبانه دارد: «🪴 گیاهان» برای محصولات زمین و گیاهان خانه و «🌍 زمین‌ها» برای مکان‌های دارای GPS. جست‌وجو و چیپ فیلتر گروه/محل بالای فهرست است — سوئیچ حالت حذف شده و هر آن‌چه ثبت کرده باشید در همین دو زبانه دیده می‌شود.',
       'دکمه «＋ افزودن» را بزنید، نوع محصول را از آیکون‌ها انتخاب کنید، نام و تاریخ کاشت را وارد و ذخیره کنید.',
       'حدود ۱۱ محصول رایج پیش‌فرض دارد؛ هر کدام زمان‌بندی مرحله‌های رشد، آبیاری و سمپاشی را خودکار می‌سازد و همه قابل ویرایش است.',
       'دکمه «📄 جزئیات» هر محصول/گیاه، صفحه کامل آن را باز می‌کند: وضعیت نگهداری با تیک «انجام شد»، برنامه نگهداری، رشد و کارنامه، ژورنال عکس، رویدادها و (برای محصول زمین) پایش ماهواره و مالی — همه درباره همان یک مورد.',
@@ -13300,7 +14436,7 @@ const HELP={
       'گیاهان خانه در «باغ من ← گیاهان» بخش «🪴 گیاهان خانه» هستند؛ اگر حالت برنامه را «باغبانی خانگی» بگذارید بخش محصولات مزرعه پنهان و بخش‌های مزرعه‌ای ماهواره پنهان می‌شود.',
       '«📚 گیاه‌نامه» را باز کنید؛ گیاه را از سه دسته (آپارتمانی/سبزی گلدانی/درخت باغچه) انتخاب و کارت نگهداری آن را بخوانید: نور، آبیاری، رطوبت، دما، خاک، کود، هرس، سمی بودن و مشکلات رایج.',
       'با «➕ افزودن به گیاهان من» گیاه را با نام دلخواه و «محل» (اتاق، بالکن، حیاط) ثبت کنید — یادآور آبیاری، کوددهی، هرس و تعویض گلدان خودکار در زمان‌بندی ساخته می‌شود.',
-      'افزودن ساده‌شده (۰٫۲۵): دکمه بزرگ «➕ افزودن گیاه جدید» بالای تب؛ ابزارها (پیشنهاد کاشت، تقویم هرس، عیاریاب) در بخش بازشدنی «🧰 امکانات بیشتر — مثل یک باغبان یا حرفه‌ای» انتهای همین تب جمع شده‌اند؛ داخل فرم هم دو گام «۱ · کدام گیاه؟ / ۲ · کجا و چه‌جور؟» و بخش بازشدنی «⚙️ حرفه‌ای» برای فاصله آبیاری دستی و یادداشت هست.',
+      'افزودن ساده‌شده: دکمه بزرگ «➕ افزودن گیاه جدید» بالای تب؛ ابزارها (پیشنهاد کاشت، تقویم هرس، عیاریاب) در بخش بازشدنی «🧰 امکانات بیشتر — مثل یک باغبان یا حرفه‌ای» انتهای همین تب جمع شده‌اند؛ داخل فرم هم دو گام «۱ · کدام گیاه؟ / ۲ · کجا و چه‌جور؟» و بخش بازشدنی «⚙️ حرفه‌ای» برای فاصله آبیاری دستی و یادداشت هست.',
       'در فهرست «گیاهان من» با «💧 ثبت آبیاری» آبیاری امروز انجام‌شده می‌شود و آبیاری بعدی خودکار جلو می‌رود؛ «بروزرسانی یادآورها» هم برنامه آن گیاه را دوباره می‌سازد.',
       'فاصله آبیاری هر گیاه (تابستان/زمستان) در ویرایش گیاه قابل تنظیم دستی است؛ ۰ یعنی در آن فصل یادآور ساخته نمی‌شود (مثل درختان در زمستان بارانی).',
       'سبزی‌های فصلی (کاهو و اسفناج پاییزی، گوجه و ریحان بهاری) فقط در فصل رشدشان یادآور آبیاری دارند و بیرون فصل «خارج فصل» نشان داده می‌شوند.',
@@ -13323,10 +14459,10 @@ const HELP={
   photo:{icon:'📷',name:'بررسی برگ',go:'photo',
     one:'تحلیل عکس برگ/بوته روی خود دستگاه: کمبود عناصر، تنش آب و بیماری قارچی.',
     steps:[
-      '«📱 گرفتن عکس» دوربین را باز می‌کند و باز می‌ماند تا چند زاویه پشت‌سرهم بگیرید (تا ۱۰ عکس — ۰٫۲۷)؛ «🖼️ از گالری (چندتایی)» هم چند عکس را با هم می‌گیرد. عکس در نور یکنواخت و از فاصله نزدیک بهتر تحلیل می‌شود؛ نوار بندانگشتی زیر پیش‌نمایش: با لمس، عکس فعال عوض می‌شود و با ✕ حذف می‌شود («🗑 حذف همه» هم هست).',
-      'کادر «🎯 ناحیه هدف» (۰٫۲۶): با کشیدن انگشت روی پیش‌نمایش، فقط بخش موردنظر برگ را کادر بزنید تا تحلیل دقیق‌تر شود؛ کشیدن داخل کادر آن را جابه‌جا می‌کند و «↺ حذف کادر» یعنی تحلیل کل عکس — کادر برای هر عکس جداگانه است.',
+      '«📱 گرفتن عکس» دوربین را باز می‌کند و باز می‌ماند تا چند زاویه پشت‌سرهم بگیرید (تا ۱۰ عکس)؛ «🖼️ از گالری (چندتایی)» هم چند عکس را با هم می‌گیرد. عکس در نور یکنواخت و از فاصله نزدیک بهتر تحلیل می‌شود؛ نوار بندانگشتی زیر پیش‌نمایش: با لمس، عکس فعال عوض می‌شود و با ✕ حذف می‌شود («🗑 حذف همه» هم هست).',
+      'کادر «🎯 ناحیه هدف»: با کشیدن انگشت روی پیش‌نمایش، فقط بخش موردنظر برگ را کادر بزنید تا تحلیل دقیق‌تر شود؛ کشیدن داخل کادر آن را جابه‌جا می‌کند و «↺ حذف کادر» یعنی تحلیل کل عکس — کادر برای هر عکس جداگانه است.',
       'دکمه «🔍 تحلیل» را بزنید؛ با چند عکس، نوار پیشرفت «تحلیل عکس i از n» می‌بینید و نتیجه تجمیع می‌شود (علامتی که در چند عکس دیده شود قوی‌تر است). محاسبه کامل روی همین دستگاه انجام می‌شود و هیچ عکسی جایی ارسال نمی‌گردد.',
-      'اگر در تنظیمات «🤖 سرویس‌های هوش مصنوعی» ثبت کرده باشید، دکمه «🌐 تحلیل پیشرفته با سرویس AI» هم در نتیجه ظاهر می‌شود (۰٫۲۷) — ارسال عکس فقط با اجازه صریح شما انجام می‌شود.',
+      'اگر در تنظیمات «🤖 سرویس‌های هوش مصنوعی» ثبت کرده باشید، دکمه «🌐 تحلیل پیشرفته با سرویس AI» هم در نتیجه ظاهر می‌شود — ارسال عکس فقط با اجازه صریح شما انجام می‌شود.',
       'گزارش شاخص‌های رنگ (VARI/GLI/ExG)، درصد پوشش سبز و حدس‌های احتمالی را می‌بینید؛ می‌توانید محصول مرتبط را انتخاب و نتیجه را در «روند رشد» ثبت کنید.',
       'در «🗂️ تاریخچه بررسی‌ها» همه تحلیل‌های قبلی با تاریخ و عکس ذخیره می‌شود.'],
     tips:['اگر دوربین زنده در دسترس نباشد (مجوز یا https)، با همان دکمه «گرفتن عکس» دوربین سیستم گوشی باز می‌شود؛ دکمه «از گالری» همیشه گالری است.']},
@@ -13335,7 +14471,7 @@ const HELP={
     steps:[
       'ثبت تصویر دستی: عکس هوایی/ماهواره‌ای (Google Earth، پهپاد…) را انتخاب کنید؛ بزرگ‌نمایی با دو انگشت و تحلیل با «نقشه وضعیت رشد».',
       'Sentinel-2: مکان را از فهرست انتخاب کنید (یا مختصات را با 📍/🗺️ بدهید)، بازه را تعیین و «جست‌وجو» بزنید؛ هر صحنه را می‌توانید تحلیل و در روند رشد ثبت کنید.',
-      'ساده‌سازی صفحه (۰٫۲۵): کنترل‌های کم‌استفاده در بخش‌های بازشدنی هستند — «🖼️ ثبت تصویر دستی» برای بارگذاری عکس هوایی/پهپاد، «⚙️ پیشرفته» برای حد ابر، فیلتر گروه، بازه دلخواه و منحنی رشد، و «📊 مقایسه روند چند مکان — پیشرفته»؛ کار روزمره فقط مکان + بازه + «🔍 جست‌وجو» است.',
+      'ساده‌سازی صفحه: کنترل‌های کم‌استفاده در بخش‌های بازشدنی هستند — «🖼️ ثبت تصویر دستی» برای بارگذاری عکس هوایی/پهپاد، «⚙️ پیشرفته» برای حد ابر، فیلتر گروه، بازه دلخواه و منحنی رشد، و «📊 مقایسه روند چند مکان — پیشرفته»؛ کار روزمره فقط مکان + بازه + «🔍 جست‌وجو» است.',
       '«📈 منحنی رشد از صحنه‌ها» روند چند صحنه کم‌ابر را در یک نمودار می‌کشد؛ «📊 مقایسه روند چند مکان» هم تا ۴ نقطه را با هم مقایسه می‌کند.',
       '🧪 «لایه‌های باندی واقعی» در کارت تحلیل صحنه: «NDVI واقعی» با باند مادون قرمز نزدیک (B08) و قرمز (B04) از سرویس رایگان Planetary Computer گرفته می‌شود — سبز تیره یعنی پوشش متراکم؛ آمار میانگین/بیشینه/کمینه و تفسیر هم نمایش داده می‌شود؛ «رنگ کاذب NIR» گیاه سالم را قرمز تیره نشان می‌دهد و برای دیدن تنش پیش از چشم عالی است.',
       '💧 «برنامه آبیاری هفته» در کارت آب‌وهوا: محصول، منطقه، خاک و روش آبیاری را انتخاب کنید؛ نیاز آبیاری از ET0 پیش‌بینی (هارگریوز) × ضریب گیاه Kc بر اساس مرحله رشد منهای آب مفید بارش محاسبه و نوبت‌های پیشنهادی با یک لمس به زمان‌بندی اضافه می‌شود.',
@@ -13368,9 +14504,9 @@ const HELP={
   log:{icon:'📒',name:'دفتر رویدادها',go:'log',
     one:'تاریخچه عملیات واقعی مزرعه با تاریخ شمسی + هزینه و درآمد محصول. مکان‌ها اکنون در «باغ من ← زمین‌ها» هستند.',
     steps:[
-      'مکان‌ها و زمین‌ها (۰٫۳۱) به «باغ من ← زمین‌ها» منتقل شدند؛ این صفحه فقط دفتر رویدادها و مالی است. «＋ رویداد» را از دکمه (+) سراسری یا دفتر باز کنید.',
+      'مکان‌ها و زمین‌ها به «باغ من ← زمین‌ها» منتقل شدند؛ این صفحه فقط دفتر رویدادها و مالی است. «＋ رویداد» را از دکمه (+) سراسری یا دفتر باز کنید.',
       '🧭 مرز مکان: در هر مکان دکمه «مرز» را بزنید — یا پیاده دور ملک راه بروید تا GPS گوشی رأس‌ها را ثبت کند، یا رأس‌ها را روی نقشه بزنید؛ مساحت تقریبی محاسبه و می‌تواند مستقیم «مساحت مکان» شود.',
-      'گروه‌بندی (۰٫۳۱ ساده‌تر شد): در مودال مکان یا گیاه یک گروه بسازید (مثلاً «مزرعه شمال» یا «اتاق»)؛ چیپ‌های بالای باغ من فقط همان گروه را نشان می‌دهند و همین فیلتر در آب‌وهوا و ماهواره هم کار می‌کند. با چیپ «＋ گروه جدید» بسازید و با چیپ «✏️» نام گروه فعال را عوض کنید — حذف گروه، مکان‌ها و گیاهان را حذف نمی‌کند، فقط بی‌گروه می‌شوند.',
+      'گروه‌بندی: در مودال مکان یا گیاه یک گروه بسازید (مثلاً «مزرعه شمال» یا «اتاق»)؛ چیپ‌های بالای باغ من فقط همان گروه را نشان می‌دهند و همین فیلتر در آب‌وهوا و ماهواره هم کار می‌کند. با چیپ «＋ گروه جدید» بسازید و با چیپ «✏️» نام گروه فعال را عوض کنید — حذف گروه، مکان‌ها و گیاهان را حذف نمی‌کند، فقط بی‌گروه می‌شوند.',
       'موقعیت را یا با «📍 GPS» از محل فعلی بگیرید یا با «🗺️ نقشه» روی زمین ضربه بزنید — این مختصات در ماهواره، آب‌وهوا و مقایسه روند خودکار استفاده می‌شود.',
       'در «دفتر رویدادهای مزرعه» با «＋ رویداد» عملیات واقعی (کاشت، کوددهی، سمپاشی، برداشت…) را با تاریخ ثبت کنید؛ در سمپاشی کارنس را فراموش نکنید.',
       '💰 هزینه و درآمد: با «＋ هزینه / درآمد» خرید نهاده، دستمزد، فروش و… را به محصول ربط دهید؛ مجموع هزینه، درآمد، سود و «سود هر هکتار» آفلاین محاسبه می‌شود و در کارنامه محصول هم می‌آید.',
@@ -13379,8 +14515,8 @@ const HELP={
 };
 
 const HELP_FAQ=[
-  {q:'چطور چند مزرعه را جدا مدیریت کنم؟ (تازه ۰٫۳۱)',
-   a:'از چیپ مزرعه بالای «باغ من ← گیاهان» یا تنظیمات ← «🌾 مزرعه‌ها»: با «＋ افزودن» مزرعه جدید بسازید و با «فعال‌سازی» جابه‌جا شوید. محصولات، مکان‌ها، گروه‌ها، دفتر رویدادها، پایش ماهواره‌ای و کارهای هر مزرعه جدا نگه‌داری می‌شود؛ گیاهان خانگی، گفتگوها و ژورنال رشد بین مزرعه‌ها مشترک است و یادآورها همه مزرعه‌ها را پوشش می‌دهند. نسخه رایگان ۱ مزرعه دارد و مزرعه‌های نامحدود جزو «💎 نسخه حرفه‌ای» است (فعال‌سازی آزمایشی: ۳ ضربه روی «بارش ۰٫۳۱» در تنظیمات).'},
+  {q:'چطور چند مزرعه را جدا مدیریت کنم؟',
+   a:'از چیپ مزرعه بالای «باغ من ← گیاهان» یا تنظیمات ← «🌾 مزرعه‌ها»: با «＋ افزودن» مزرعه جدید بسازید و با «فعال‌سازی» جابه‌جا شوید. محصولات، مکان‌ها، گروه‌ها، دفتر رویدادها، پایش ماهواره‌ای و کارهای هر مزرعه جدا نگه‌داری می‌شود؛ گیاهان خانگی، گفتگوها و ژورنال رشد بین مزرعه‌ها مشترک است و یادآورها همه مزرعه‌ها را پوشش می‌دهند. نسخه رایگان ۱ مزرعه دارد و مزرعه‌های نامحدود جزو «💎 نسخه حرفه‌ای» است (فعال‌سازی آزمایشی: ۳ ضربه روی نام برنامه در تنظیمات).'},
   {q:'آیا برنامه بدون اینترنت کار می‌کند؟',
    a:'بله. هسته برنامه (محصول‌ها، زمان‌بندی، دفتر، تحلیل عکس و توالی‌ها) کاملاً آفلاین و روی همین دستگاه است. فقط چهار کار اینترنت می‌خواهد: دریافت صحنه‌های Sentinel-2، نمایش کاشی‌های نقشه، دریافت آب‌وهوا و جست‌وجوی وبِ دستیار (فقط با اجازه شما). نتیجه همه این‌ها برای استفاده آفلاین ذخیره می‌شود.'},
   {q:'چطور برنامه را مثل یک اپ روی گوشی نصب کنم؟',
@@ -13396,7 +14532,7 @@ const HELP_FAQ=[
   {q:'گروه‌بندی مکان‌ها چه کاربردی دارد و چطور انجام می‌شود؟',
    a:'اگر چند مزرعه در شهرستان‌های مختلف دارید، به هر مکان در مودال ویرایش یک «گروه» بدهید (مثلاً «شهرستان رشت»). بعد با چیپ‌های بالای فهرست مکان‌ها، فیلتر گروهِ آب‌وهوا و فیلتر گروهِ ماهواره، همه‌چیز فقط برای همان مزرعه/شهرستان نمایش داده می‌شود. ساخت/تغییرنام/حذف گروه هم از «⚙ مدیریت گروه‌ها» در تب دفتر است؛ حذف گروه، مکان‌ها را حذف نمی‌کند.'},
   {q:'حالت «باغبانی خانگی» چیست و چطور فعال می‌شود؟',
-   a:'از نسخه ۰٫۱۰ در تنظیمات، «حالت برنامه» سه گزینه دارد: کشاورزی، باغبانی خانگی یا هر دو. در حالت خانگی تب محصولات به «گیاهان» تبدیل می‌شود: گیاه‌نامه ۱۳۰ گیاه پرکاربرد (گل آپارتمانی، سبزی و صیفی و سبزی‌های خوراکی گلدانی، درخت میوه باغچه) با کارت نگهداری ساده برای کسانی که دید علمی باغبانی ندارند؛ هر گیاه را با نام و محل (اتاق/بالکن/حیاط) ثبت می‌کنید و یادآور آبیاری، کوددهی، هرس و تعویض گلدان خودکار ساخته می‌شود؛ از ۰٫۱۵ جست‌وجوی سریع با نام‌های جایگزین، ثبت گیاه دلخواه و شناسایی با عکس هم اضافه شد. در حالت خانگی بخش‌های مزرعه‌ای ماهواره پنهان و فقط آب‌وهوا نمایش داده می‌شود؛ داده‌های کشاورزی قبلی دست‌نخورده می‌ماند و با برگشتن به حالت کشاورزی همه‌چیز سر جای خودش است.'},
+   a:'در تنظیمات، «حالت برنامه» سه گزینه دارد: کشاورزی، باغبانی خانگی یا هر دو. در حالت خانگی تب محصولات به «گیاهان» تبدیل می‌شود: گیاه‌نامه ۱۳۰ گیاه پرکاربرد (گل آپارتمانی، سبزی و صیفی و سبزی‌های خوراکی گلدانی، درخت میوه باغچه) با کارت نگهداری ساده برای کسانی که دید علمی باغبانی ندارند؛ هر گیاه را با نام و محل (اتاق/بالکن/حیاط) ثبت می‌کنید و یادآور آبیاری، کوددهی، هرس و تعویض گلدان خودکار ساخته می‌شود؛ جست‌وجوی سریع با نام‌های جایگزین، ثبت گیاه دلخواه و شناسایی با عکس هم اضافه شد. در حالت خانگی بخش‌های مزرعه‌ای ماهواره پنهان و فقط آب‌وهوا نمایش داده می‌شود؛ داده‌های کشاورزی قبلی دست‌نخورده می‌ماند و با برگشتن به حالت کشاورزی همه‌چیز سر جای خودش است.'},
   {q:'یادآور آبیاری گیاهان خانگی چطور کار می‌کند؟',
    a:'هر گیاه در گیاه‌نامه فاصله آبیاری پیش‌فرض تابستان و زمستان دارد (مثلاً پوتوس ۶ و ۱۲ روز). وقتی گیاه را ثبت می‌کنید، یادآورهای آبیاری ۸۰ روز آینده به‌صورت خودکار در زمان‌بندی ساخته می‌شود؛ با «💧 ثبت آبیاری» امروز انجام می‌شود و یادآور بعدی جلو می‌رود. اگر برنامه‌ها به پایان رسید یا فاصله را تغییر دادید، دکمه «بروزرسانی یادآورها» در جزئیات گیاه همه را دوباره می‌سازد. فاصله دستی ۰ یعنی در آن فصل آبیاری یادآوری نشود (مثل درخت زمین‌شده در زمستان).'},
   {q:'هر وقت بخواهم بین حالت کشاورزی و باغبانی خانگی سوییچ کنم چه کنم؟',
@@ -13419,31 +14555,31 @@ const HELP_FAQ=[
    a:'کنار فایل برنامه، پوشه «pwa-package» آماده است: index.html، manifest.json، sw.js، آیکون‌ها و راهنمای فارسی. سه قدم: ۱) محتویات پوشه را رایگان میزبانی کنید (GitHub Pages یا Netlify Drop)؛ ۲) آدرس https را در pwabuilder.com وارد و Test کنید؛ ۳) «Package for stores» ← Android را بزنید تا APK/AAB (با signing خودکار یا کلید خودتان) دانلود شود. همین بسته روی هر دو مخاطب (کشاورزی و باغبانی خانگی) پوشش دارد؛ نسخه نصب مستقیم PWA از خود مرورگر هم با دکمه «📲 نصب روی گوشی» در تنظیمات است.'},
   {q:'نسخه وب با QR چطور کار می‌کند و واقعاً بدون سرور است؟',
    a:'بله — هیچ سروری در کار نیست. گوشی (میزبان داده) از تنظیمات «🌐 پایش در مرورگر» یک اتصال مستقیم WebRTC می‌سازد و کد اتصال را به‌صورت QR می‌دهد؛ روی کامپیوتر همان فایل برنامه را با افزودن #web-view به انتهای آدرس باز کنید و کد را اسکن (یا دستی بچسبانید) کنید؛ مرورگر کد پاسخ می‌سازد و گوشی آن را اسکن می‌کند — اتصال مستقیم و رمزنگاری‌شده برقرار می‌شود و داده‌ها در داشبورد فقط‌خواندنی نمایش داده می‌شوند. شرط: هر دو دستگاه در یک Wi-Fi (یا هات‌اسپات گوشی). داده از مرورگر حذف‌ناپذیر نیست — پنجره را ببندید، پاک است.'},
-  {q:'چطور نقطه GPS را روی نقشه جابه‌جا یا هم‌رسانی کنم؟ (تازه ۰٫۱۴)',
+  {q:'چطور نقطه GPS را روی نقشه جابه‌جا یا هم‌رسانی کنم؟',
    a:'در نقشه، ضربه روی زمین نقطه را می‌گذارد؛ حالا پین 📍 را می‌توانید با انگشت «بکشید» تا نقطه دقیق‌تر شود — هنگام کشیدن پین، نقشه جابه‌جا نمی‌شود و فقط خود نقطه حرکت می‌کند (کشیدن بیرون پین همچنان نقشه را جابه‌جا می‌کند). بعد از انتخاب نقطه، در نوار پایین نقشه دکمه‌های «📤 هم‌رسانی»، «📋 کپی»، «💬 پیامک» و «🗺 گوگل‌مپ» ظاهر می‌شوند: مختصات + لینک گوگل‌مپ را می‌توانید با پنجره اشتراک گوشی به تلگرام/واتس‌اپ بفرستید، کپی کنید، پیامک بدهید یا مستقیم در گوگل‌مپ باز کنید. همه‌چیز اختیاری است و هیچ داده‌ای خودکار جایی ارسال نمی‌شود.'},
-  {q:'منابع پاسخ‌های اینترنتی دستیار چیست و درصد مرتبط‌بودن چطور محاسبه می‌شود؟ (تازه ۰٫۱۴)',
+  {q:'منابع پاسخ‌های اینترنتی دستیار چیست و درصد مرتبط‌بودن چطور محاسبه می‌شود؟',
    a:'دستیار ابتدا دانش‌نامه محلی (۷۵ مطلب + ۲۳ مقاله باغبانی) را روی همین دستگاه می‌گردد؛ اگر پاسخ کامل نبود و شما اجازه دهید، به‌جای تکیه فقط بر ویکی‌پدیای فارسی، هم‌زمان از چند منبع معتبر می‌پرسد: ویکی‌پدیای فارسی، ویکی‌پدیای انگلیسی (با کلیدواژه انگلیسی ساخته‌شده روی دستگاه) و پایگاه مقالات علمی Semantic Scholar و OpenAlex. همه قطعه‌های برگشتی با مدل روی دستگاه (EmbeddingGemma یا TF-IDF) نسبت به سؤال شما نمره می‌گیرند و به‌صورت «درصد مرتبط‌بودن» از بالا به پایین مرتب می‌شوند — هر آیتم منبع و لینک خودش را دارد. سرویس‌های علمی گاهی در دسترس نیستند (محدودیت نرخ)؛ در آن صورت دستیار بی‌صدا از منابع در دسترس جواب می‌دهد.'},
   {q:'حافظه آفلاین نقشه و تصاویر ماهواره چگونه کار می‌کند؟',
    a:'هر کاشی نقشه (هر منبعی به‌جز منبع دلخواه) و هر لایه NDVI/NIR/RGB که یک‌بار می‌بینید، در حافظه IndexedDB مرورگر (بیش از یک گیگابایت) ذخیره می‌شود؛ در قطعی بعدی اینترنت، همان کاشی‌ها و لایه‌ها از حافظه محلی باز می‌شوند و پیام «نسخه آفلاین» می‌بینید. سقف کش حدود ۱۴۰۰ کاشی است و قدیمی‌ها خودکار حذف می‌شوند. آمار و پاک‌سازی از ⚙️ تنظیمات ← «💾 حافظه آفلاین» است.'},
-  {q:'جست‌وجوی گیاه در فرم افزودن و گیاه‌نامه چطور کار می‌کند؟ (تازه ۰٫۱۵)',
+  {q:'جست‌وجوی گیاه در فرم افزودن و گیاه‌نامه چطور کار می‌کند؟',
    a:'هر دو جا کادر «🔍 جست‌وجوی سریع» اضافه شد: با نوشتن نام یا نام‌های جایگزین فارسی، فهرست در لحظه فیلتر می‌شود — مثلاً «لیراتا» همان فیکوس لیراتا (انجیر لیره) را می‌آورد، «لکی» بامبو خوشبخت، «برگ بیدی» فیکوس بنجامین و «زبانه مار» سانسوریا. اگر چیزی یافت نشد، می‌توانید «🌱 گیاه دلخواه — ثبت دستی» را انتخاب و نام گیاه را خودتان بنویسید یا «📷 شناسایی گیاه با عکس» را بزنید. جست‌وجو کاملاً روی دستگاه است و به اینترنت نیاز ندارد.'},
-  {q:'شناسایی گیاه با عکس چطور کار می‌کند و عکس کجا می‌رود؟ (تازه ۰٫۱۵)',
+  {q:'شناسایی گیاه با عکس چطور کار می‌کند و عکس کجا می‌رود؟',
    a:'از گیاه‌نامه یا فرم «افزودن گیاه»، «📷 شناسایی گیاه با عکس» را بزنید؛ عکس را با دوربین بگیرید یا از گالری بدهید. برنامه مدل تصویری CLIP گوگل را (فقط بار اول، حدود ۱۵۰ مگابایت، با نوار پیشرفت) دانلود و در حافظه مرورگر کش می‌کند و سپس عکس را روی همین دستگاه با نام انگلیسی همه گیاهان گیاه‌نامه مقایسه می‌کند — نتیجه با درصد اطمینان و چند گزینه بعدی می‌آید و با «＋ ثبت همین گیاه» مستقیم به فرم افزودن گیاه می‌رود. هیچ عکسی هرگز ارسال نمی‌شود؛ همه‌چیز آفلاین است. اگر مدل دانلود نشود، تحلیل رنگی سلامت برگ (سبز/زرد/قهوه‌ای) همان‌جا اجرا می‌شود و می‌توانید گیاه را دستی ثبت کنید.'},
-  {q:'«گیاه دلخواه» چیست و دستیار چطور گیاه اضافه‌شده را تحلیل می‌کند؟ (تازه ۰٫۱۵)',
+  {q:'«گیاه دلخواه» چیست و دستیار چطور گیاه اضافه‌شده را تحلیل می‌کند؟',
    a:'در فرم «افزودن گیاه»، گزینه اول «🌱 گیاه دلخواه — ثبت دستی» است: نام گیاه (الزامی) و نام علمی (اختیاری) را بنویسید؛ یادآور آبیاری طبق فاصله پیش‌فرض/دستی ساخته می‌شود. در جزئیات این گیاه، دکمه «🤖 تحلیل این گیاه با دستیار» یک پرسش گیاه‌محور در دستیار می‌سازد؛ دستیار با قانون‌های عمومی نگهداری (قانون انگشت آبیاری، نور، دما) پاسخ می‌دهد و اگر نام علمی را نوشته باشید، جست‌وجوی اینترنتی (با اجازه شما) با همان نام علمی دقیق‌تر انجام می‌شود. گیاه‌های دلخواه هم در گفتگوی عادی شناسایی می‌شوند: اگر نامشان را در سؤال بنویسید، پاسخ گیاه‌محور می‌گیرید.'},
-  {q:'دستیار قبلاً به سؤالات گیاهی جواب‌های بی‌ربط می‌داد — چه تغییر کرد؟ (تازه ۰٫۱۵)',
+  {q:'دستیار قبلاً به سؤالات گیاهی جواب‌های بی‌ربط می‌داد — چه تغییر کرد؟',
    a:'سه چیز: ۱) دستیار حالا نام گیاه را در سؤال می‌شناسد — از گیاه‌نامه ۱۳۰ گیاهی، نام‌های جایگزین فارسی، گیاهان دلخواه خود شما و فهرست درختان/درختچه‌های رایج ایران (عرعر، گز، تاغ، سرو، کاج، چنار، بید مجنون، ارس، بنه، داغداغان، اقاقیا، زبان گنجشک، کنار، شب‌بو) — و پاسخ ساختاریافته مبتنی بر کارت نگهداری همان گیاه می‌دهد (آبیاری، نور، دما، خاک، مشکلات رایج)؛ مثلاً برای «درخت عرعر را چطور خشک کنم؟» راهنمای درست کنترل عرعر (Ailanthus) را می‌آورد. ۲) در جست‌وجوی اینترنتی «کف مرتبط‌بودن» گذاشته شد: قطعه‌هایی که با سؤال تطابق معنایی کافی ندارند نمایش داده نمی‌شوند و اگر هیچ نتیجه مرتبطی نباشد، دستیار صادقانه می‌گوید پیدانکردم و راه‌نمایی می‌کند. ۳) کلیدواژه جست‌وجو پاک‌سازی می‌شود (کلمات ربط و حروف اضافه مثل «تونم، میخوام» حذف) و برای گیاه شناخته‌شده، کلیدواژه انگلیسی/نام علمی همان گیاه به منابع علمی داده می‌شود.'},
-  {q:'در متن پاسخ دستیار عبارت‌هایی مثل <br> یا </b> دیده می‌شد — رفع شد؟ (تازه ۰٫۱۶)',
+  {q:'در متن پاسخ دستیار عبارت‌هایی مثل <br> یا </b> دیده می‌شد — رفع شد؟',
    a:'بله. علت این بود که برخی متن‌ها (مخصوصاً قطعه‌های اینترنتی و پاسخ‌های ذخیره‌شده قدیمی) برچسب HTML داشتند و متن قبل از نمایش «امنیتی» می‌شد؛ نتیجه این‌که برچسب‌ها به‌جای اجرا، به‌صورت متن دیده می‌شدند. حالا قبل از نمایش همه برچسب‌ها پاک‌سازی می‌شوند: &lt;br&gt; و &lt;/br&gt; به خط جدید تبدیل می‌شود و بقیه برچسب‌ها حذف؛ برچسب ابتدای هر خط گلوله‌ای (مثل «نور:» و «آبیاری:») هم خودکار پررنگ می‌شود. متن کپی/ویرایش هم از همین متن تمیز ساخته می‌شود — اگر پیام قدیمی با برچسب ذخیره شده باشد، در نمایش هم تمیز دیده می‌شود.'},
-  {q:'ویرایش دوطرفه پایش وب چطور کار می‌کند و امنیتش چیست؟ (تازه ۰٫۱۶)',
+  {q:'ویرایش دوطرفه پایش وب چطور کار می‌کند و امنیتش چیست؟',
    a:'در تنظیمات ← «🌐 پایش در مرورگر» یک تیک «✍️ ویرایش دوطرفه (اختیاری)» هست (پیش‌فرض روشن). اگر فعال باشد، در داشبورد مرورگر: دکمه «✔ انجام شد» کنار هر کارِ بازیادآور، و فرم «ثبت کار از مرورگر» (نوع کار + مقصد: محصول یا گیاه + یادداشت) ظاهر می‌شود. هر فرمان مستقیم و رمزنگاری‌شده (همان WebRTC) به گوشی می‌آید، آنجا اجرا و ذخیره می‌شود و اسنپ‌شات تازه به همه مرورگرهای متصل تازه‌سازی می‌شود. برای «آبیاری» گیاه، یادآور بعدی همان‌طور که در خود برنامه است جلو می‌رود. اگر تیک را بردارید، مرورگر فقط پایش است و فرمان‌های ویرایش رد می‌شوند.'},
-  {q:'چند مرورگر هم‌زمان می‌توانند به گوشی وصل شوند؟ (تازه ۰٫۱۶)',
+  {q:'چند مرورگر هم‌زمان می‌توانند به گوشی وصل شوند؟',
    a:'بله — پس از اتصال اول، در پنجره اتصال گوشی دکمه «＋ اتصال مرورگر دیگر» است: هر بار یک کد QR تازه برای مرورگر بعدی ساخته می‌شود و جلسه‌های قبلی باز می‌مانند. همه مرورگرها همان داده را می‌بینند؛ اگر ویرایش دوطرفه فعال باشد، ثبت کار از هر مرورگر بلافاصله روی گوشی ذخیره و در بقیه مرورگرها تازه‌سازی می‌شود. وضعیت همه اتصال‌ها در همان پنجره لیست می‌شود و «بستن همه اتصال‌ها» همه را یک‌جا قطع می‌کند.'},
-  {q:'همگام‌سازی دو دستگاه چطور انجام می‌شود و کدام داده‌ها ادغام می‌شوند؟ (تازه ۰٫۱۶)',
+  {q:'همگام‌سازی دو دستگاه چطور انجام می‌شود و کدام داده‌ها ادغام می‌شوند؟',
    a:'از تنظیمات ← «🔄 همگام‌سازی دو دستگاه». هر دو دستگاه باید به همان Wi-Fi (یا هات‌اسپات یکی) وصل باشند و برنامه روی هر دو باز باشد. دستگاه اول «کد اتصال» می‌سازد، دستگاه دوم آن را اسکن/درج می‌کند و کد پاسخ می‌سازد، دستگاه اول کد پاسخ را اسکن می‌کند — بعد هر دو به‌طور خودکار «کل داده» را برای همدیگر می‌فرستند (قطعه‌قطعه با کنترل جریان) و با یک تابع ادغام قطعی نتیجه یکسان می‌گیرند: همه فهرست‌ها (مکان، محصول، گیاه، کار، دفتر، مالی، رشد، پایش ماهواره، عکس‌های بررسی، گفتگوها) بر اساس شناسه اجتماع می‌شوند؛ رکورد تازه‌تر (زمان ذخیره) برنده است و در نبود زمان، رکورد کامل‌تر. هیچ رکوردی حذف نمی‌شود — فقط اضافه یا به‌روزرسانی. پیش از ذخیره، خلاصه تعداد موارد جدید/مشترک را تأیید می‌کنید. تنظیمات ظاهری از دستگاه فعلی می‌ماند و نقاط دلخواه آب‌وهوا اجتماع می‌شوند. سپس هر دو صفحه خودکار بازآلودی می‌شود.'}
 ];
 
-/* ---------- نقشه راه: انجام‌شده‌ها و موارد باقی‌مانده (بروزرسانی نسخه ۰٫۱۶) ---------- */
+/* ---------- نقشه راه: انجام‌شده‌ها و موارد باقی‌مانده (بروزرسانی) ---------- */
 const ROADMAP={
   done:[
     ['۰٫۱۰','حالت برنامه سه‌گانه (کشاورزی / باغبانی خانگی / هر دو) + ویزارد شروع برای کاربر تازه‌کار'],
@@ -13498,7 +14634,7 @@ const ROADMAP={
     ['۰٫۳۰','✨ شروع بازطراحی «بارش مینیمال» (فاز R1 — اسکلت ساده): نوار پایین از ۸ تب به ۴ مقصد ساده (خانه · باغ من · کارها · دستیار) با آیکون خطی یکدست + خانه تازه «امروز» (سلام روز، کارت هوا با یادآور هواآگاه، کارت‌های امروز، ۴ دسترسی سریع، یک خط آمار) + دکمه (+) سراسری با شیت «ثبت سریع» (کار جدید، رویداد دفتر، هزینه و درآمد، عکس برگ) + نگاشت نرم: همه بخش‌های قبلی با بنر کوتاه «اکنون در کجا هستند» همان‌طور کار می‌کنند (تصویر و ماهواره و دفتر از دسترسی سریع خانه، راهنما از تنظیمات) — هیچ قابلیتی حذف نشده است']
   ],
   todo:[
-    ['🎨','فازهای بعدی بازطراحی مینیمال: R2 (۰٫۳۱) ادغام محصولات/مکان‌ها در «باغ من» با جزئیات گیاه و زمین · R3 (۰٫۳۲) صفحه «ابزارها» و خط زمان کارها · R4 (۰٫۳۳) تنظیمات مینیمال + چند مزرعه بارش پرو.'],
+    ['🎨','فازهای بعدی بازطراحی مینیمال: R2 ادغام محصولات/مکان‌ها در «باغ من» با جزئیات گیاه و زمین · R3 صفحه «ابزارها» و خط زمان کارها · R4 تنظیمات مینیمال + چند مزرعه بارش پرو.'],
     ['📱','ساخت نهایی APK/AAB در PWABuilder + تمام‌صفحه شدن (حذف نوار آدرس): راهنمای کامل «روش ۴» در پوشه pwa-package اضافه شد — انتشار assetlinks.json در مخزن سایت ریشه دامنه (نام‌کاربری.github.io) و نصب مجدد APK.'],
     ['📷','ادامه بهبود «شناسایی گل و گیاه با عکس»: گام بعدی: افزودن بانک مرجع تصویری برای گیاهان تازه ۰٫۲۹ (آفتابگردان، گل کاغذی و…) و مدل اختصاصی چندبرچسبی با نمونه‌های واقعی هر گیاه — پس از بازخورد میدانی.'],
     ['🔑','سرور لایسنس و مرحله دوم «انتقال کد یکتا» (توسعه-۸): فعلاً فرم پشتیبانی فعال است؛ سرور با حساب کاربری و محدودیت انتقال سالانه در نسخه‌های بعد.'],
@@ -13510,19 +14646,18 @@ const ROADMAP={
   ]
 };
 function renderRoadmap(){
+  /* ۰٫۳۴: فقط «موارد باقی‌مانده» نمایش داده می‌شود — تاریخچه نسخه‌ها از رابط کاربری حذف شد */
   const el=$('help-roadmap'); if(!el) return;
-  let h='<div class="card"><div style="font-weight:800;font-size:13px;margin-bottom:6px">✅ انجام‌شده تا نسخه ۰٫۳۱</div>'+
-    ROADMAP.done.map(d=>'<div class="rm-item"><span class="ic">✅</span><span><b class="rm-done">v'+d[0]+'</b> — '+d[1]+'</span></div>').join('')+'</div>';
-  h+='<div class="card"><div style="font-weight:800;font-size:13px;margin-bottom:6px">⏳ موارد باقی‌مانده (نسخه‌های بعد)</div>'+
+  const h='<div class="card"><div style="font-weight:800;font-size:13px;margin-bottom:6px">⏳ موارد باقی‌مانده و کارهای پیش روی برنامه</div>'+
     ROADMAP.todo.map(d=>'<div class="rm-item"><span class="ic">'+d[0]+'</span><span>'+d[1]+'</span></div>').join('')+
-    '<div class="tiny" style="margin-top:8px">این فهرست با هر نسخه بروزرسانی می‌شود — ویرایش دوطرفه پایش وب، اتصال چند مرورگر، همگام‌سازی دو دستگاه و رفع فرمت پاسخ دستیار در نسخه ۰٫۱۶ انجام شد؛ فهرست کامل در فایل «agri-next-versions.txt» کنار برنامه هم هست.</div></div>';
+    '<div class="tiny" style="margin-top:8px">این فهرست با پیشرفت برنامه به‌روز می‌شود.</div></div>';
   el.innerHTML=h;
 }
 function renderHelpTab(){
   const intro=$('help-intro');
   if(intro) intro.innerHTML='<h3>🌧 راهنمای «بارش» — دانش، به وسعت باران</h3>'+
     '<div class="muted" style="margin-bottom:6px">این برنامه <b>تک‌صفحه‌ای، رایگان و مستقل از سرور</b> است؛ همه داده‌ها فقط روی همین گوشی ذخیره می‌شود و تقویم آن هجری شمسی است. دو مخاطب دارد: <b>کشاورزی</b> (محصولات، ماهواره، دفتر مزرعه) و <b>باغبانی خانگی</b> (گیاه‌نامه ۱۲۶ گیاهی با جست‌وجو و شناسایی با عکس، پیشنهاد کاشت، عیاریاب، تقویم هرس و یادآور آبیاری) — انتخاب حالت از تنظیمات یا پنجره شروع.</div>'+
-    '<div class="hint" style="margin-top:6px">شروع سریع (۰٫۳۱): ۱) در «باغ من ← زمین‌ها» مکان (زمین) خود را با GPS ثبت کنید ← ۲) در «باغ من ← گیاهان» محصول یا گیاه بسازید ← ۳) با «📄 جزئیات» هر مورد، کارها و رشد همان گیاه/زمین را دنبال کنید ← ۴) کارهای روزانه در تب «کارها»؛ هر ثبت جدید با دکمه (+) گوشه صفحه. هر جا گیر کردید دکمه «؟ راهنمای همین بخش» بالای همان صفحه است.</div>';
+    '<div class="hint" style="margin-top:6px">شروع سریع: ۱) در «باغ من ← زمین‌ها» مکان (زمین) خود را با GPS ثبت کنید ← ۲) در «باغ من ← گیاهان» محصول یا گیاه بسازید ← ۳) با «📄 جزئیات» هر مورد، کارها و رشد همان گیاه/زمین را دنبال کنید ← ۴) کارهای روزانه در تب «کارها»؛ هر ثبت جدید با دکمه (+) گوشه صفحه. هر جا گیر کردید دکمه «؟ راهنمای همین بخش» بالای همان صفحه است.</div>';
   const list=$('help-list');
   if(list){
     list.innerHTML=Object.keys(HELP).map(k=>{
@@ -15389,6 +16524,22 @@ function boot(){
   $('l-kind').addEventListener('change',logKindChange);
   remindInit();
   pwaInit();
+  /* ---------- ۰٫۳۴: خانه هاب · اعلان ثابت · آب‌وهوای خودکار ---------- */
+  cyInit();
+  stickyInit();
+  const swst=$('sw-sticky');
+  if(swst) swst.addEventListener('change',e=>stickyToggle(e.target.checked));
+  const swx=$('sw-wxauto');
+  if(swx){
+    swx.checked=DB.settings.wxAuto!==false;
+    swx.addEventListener('change',e=>{
+      DB.settings.wxAuto=e.target.checked; saveDB();
+      wxRender(); renderHome();
+      toast(e.target.checked?'🌤 آب‌وهوای خودکار «موقعیت من» فعال شد — برای همه کاربرها':'آب‌وهوای خودکار خاموش شد — مکان‌های ثبت‌شده خودتان در فهرست می‌ماند');
+    });
+  }
+  setTimeout(()=>{ try{ wxAutoFetch(false); }catch(e){} },3200);
+  setInterval(()=>{ try{ wxAutoFetch(false); }catch(e){} },6*3600*1000);
   /* فاز R4 (۰٫۳۳): سوییچ تم با select سه‌حالته + کلید اعداد فارسی — جایگزین سوییچ شب/روز تنظیمات */
   const sth=$('set-theme');
   if(sth) sth.addEventListener('change',e=>{ DB.settings.theme=e.target.value; saveDB(); applyTheme(DB.settings.theme); });
@@ -15605,18 +16756,17 @@ boot();
       • با لمس کاربر: حذف سرویس‌ورکر + پاک‌کردن همه کش‌ها + بارگذاری مجدد با نشانی
         بدون‌کش (?upd=زمان) تا HTTP cache هم دور زده شود.
    بررسی خودکار: ۴ ثانیه پس از باز شدن، هر ۳۰ دقیقه و با بازگشت به برنامه (visibility).
-   بررسی دستی: تنظیمات ← «بررسی بروزرسانی نسخه».
    هیچ داده‌ای جایی ارسال نمی‌شود؛ فقط یک فایل JSON از همان مخزن برنامه خوانده می‌شود. */
-const APP_BUILD=33, APP_FA='۰٫۳۳';
+const APP_BUILD=34, APP_FA='۰٫۳۴';
 /* فاز R4: نام نسخه در همه نقاط ثابت (تنظیمات، دیباگ) از همین ثابت رنگ می‌شود — دیگر رشته قدیمی جا نمی‌ماند */
 function paintAppVersion(){
-  const an=$('set-appname'); if(an) an.textContent='بارش '+APP_FA;
-  const dv=$('dbg-appname'); if(dv) dv.textContent='بارش '+APP_FA;
+  const an=$('set-appname'); if(an) an.textContent='بارش';   /* ۰٫۳۴: شماره نسخه در رابط کاربری نمایش داده نمی‌شود */
+  const dv=$('dbg-appname'); if(dv) dv.textContent='بارش';
 }
 let UPD_INFO=null;
 async function checkAppUpdate(manual){
   if(location.protocol==='file:'){
-    if(manual) toast('در حالت باز کردن فایل، بروزرسانی یعنی جایگزینی فایل جدید — نسخه فعلی: بارش '+APP_FA);
+    if(manual) toast('در حالت باز کردن فایل، بروزرسانی یعنی جایگزینی فایل جدید');
     return false;
   }
   try{
@@ -15627,11 +16777,11 @@ async function checkAppUpdate(manual){
     if(v>APP_BUILD){
       UPD_INFO=j;
       showUpdBar(true);
-      if(manual) toast('🔄 نسخه '+esc(j.fa||'جدید')+' آماده است — دکمه «بروزرسانی» را بزنید');
+      if(manual) toast('🔄 به‌روزرسانی جدید آماده است — دکمه «بروزرسانی» را بزنید');
       if(typeof dbgLog==='function') dbgLog('info','بروزرسانی یافت شد: نسخه مخزن v'+v+' / برنامه v'+APP_BUILD);
       return true;
     }
-    if(manual) toast('✔ برنامه به‌روز است — بارش '+APP_FA);
+    if(manual) toast('✔ برنامه به‌روز است');
     return false;
   }catch(e){
     if(manual) toast('بررسی بروزرسانی نشد — اینترنت را چک کنید و دوباره بزنید');
@@ -15643,7 +16793,7 @@ function showUpdBar(on){
   const b=$('upd-bar'); if(!b) return;
   if(on&&UPD_INFO&&UPD_INFO.fa){
     const t=b.querySelector('.t');
-    if(t) t.textContent='🔄 نسخه جدید بارش ('+UPD_INFO.fa+') آماده است — با لمس، کش پاک و نسخه تازه بارگذاری می‌شود';
+    if(t) t.textContent='🔄 به‌روزرسانی جدید بارش آماده است — با لمس نصب می‌شود';
   }
   b.style.display=on?'flex':'none';
 }
@@ -15668,8 +16818,7 @@ function applyAppUpdate(){
 function updInit(){
   paintAppVersion();
   const bn=$('btn-upd-now'); if(bn) bn.addEventListener('click',applyAppUpdate);
-  const bl=$('btn-upd-later'); if(bl) bl.addEventListener('click',()=>{ showUpdBar(false); toast('بعداً از تنظیمات ← «بررسی بروزرسانی نسخه» هم می‌توانید بروزرسانی کنید'); });
-  const bc=$('btn-upd-check'); if(bc) bc.addEventListener('click',()=>checkAppUpdate(true));
+  const bl=$('btn-upd-later'); if(bl) bl.addEventListener('click',()=>{ showUpdBar(false); toast('باشه — با باز کردن دوباره برنامه هم خودکار بررسی می‌شود'); });
   setTimeout(()=>checkAppUpdate(false),4500);
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') checkAppUpdate(false); });
   setInterval(()=>checkAppUpdate(false),30*60*1000);
